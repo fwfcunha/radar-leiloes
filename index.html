@@ -317,7 +317,19 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
   <p class="eyebrow">Copart e Superbid</p>
   <h1 class="sm">Carros de leilão: SW4, Corolla Cross e avarias de transporte</h1>
   <p class="lead">Lances lidos da Copart em 17/12/2026. O percentual compara o lance atual com a tabela FIPE.</p>
-  <div class="mods" id="c-mods"></div>
+  <div class="panel" id="c-busca">
+    <div class="ph"><h2>Busca de carros</h2><button class="pill" id="c-limpar" type="button">Limpar filtros</button></div>
+    <p class="lbl">Atalhos</p>
+    <div class="mods" id="c-mods" style="margin:0 0 14px"></div>
+    <div class="fg">
+      <div class="f"><label for="c-marca"><svg class="i"><use href="#ic-car"/></svg>Marca</label><select id="c-marca"></select></div>
+      <div class="f"><label for="c-modelo"><svg class="i"><use href="#ic-car"/></svg>Modelo</label><select id="c-modelo"></select></div>
+      <div class="f"><label for="c-ano"><svg class="i"><use href="#ic-cal"/></svg>Ano</label><select id="c-ano"></select></div>
+      <div class="f"><label for="c-monta"><svg class="i"><use href="#ic-tag"/></svg>Tipo de monta</label><select id="c-monta"></select></div>
+      <div class="f"><label for="c-cond"><svg class="i"><use href="#ic-tag"/></svg>Condição</label><select id="c-cond"></select></div>
+    </div>
+  </div>
+  <div class="rh"><h2 id="c-count">Carros</h2></div>
   <div class="grid" id="c-lista"></div>
   <h2 style="margin:30px 0 12px;font-size:20px">Buscas prontas</h2>
   <div class="links">
@@ -562,17 +574,32 @@ function render(){
   renderCarros();
 }
 
+const MARCAS=['Caoa Chery','Mercedes-Benz','Land Rover','Toyota','Volkswagen','Chevrolet','Nissan','Fiat','Ford','Honda','Hyundai','Jeep','Renault','BMW','Audi','Mitsubishi','Peugeot','Citroën','Kia','BYD'];
+const marcaDe=c=>c.marca||MARCAS.find(m=>c.modelo.startsWith(m+' '))||c.modelo.split(' ')[0];
+const modeloDe=c=>{const m=marcaDe(c);let r=c.modelo.startsWith(m)?c.modelo.slice(m.length).trim():c.modelo;return /SW4/i.test(r)?'SW4':r};
+const montaDe=c=>c.monta||c.doc||'Não informado';
+function opcoesSel(id,vals,todos){const el=$(id),cur=el.value;el.innerHTML=`<option value="">${todos}</option>`+vals.map(v=>`<option${String(v)===cur?' selected':''}>${esc(v)}</option>`).join('');if(cur&&!vals.map(String).includes(cur))el.value=''}
 function renderCarros(){
   const f=st.carro,ok=(c,k)=>!k||c.modelo.includes(k)||c.condicao===k;
   const ops=[['','Todos'],['SW4','SW4'],['Corolla Cross','Corolla Cross'],['Avarias em transporte','Avarias em transporte']];
-  const r=CARROS.filter(c=>ok(c,f)).sort((a,b)=>(b.condicao==='Avarias em transporte')-(a.condicao==='Avarias em transporte')||b.ano-a.ano);
-  $('c-mods').innerHTML=ops.map(([k,n])=>`<button class="mod" type="button" aria-pressed="${f===k}" data-carro="${k}">${n}<span>${CARROS.filter(c=>ok(c,k)).length}</span></button>`).join('');
+  const uniq=(a)=>[...new Set(a)].sort((x,y)=>String(x).localeCompare(String(y),'pt',{numeric:true}));
+  opcoesSel('c-marca',uniq(CARROS.map(marcaDe)),'Todas as marcas');
+  const mk=$('c-marca').value;
+  opcoesSel('c-modelo',uniq(CARROS.filter(c=>!mk||marcaDe(c)===mk).map(modeloDe)),'Todos os modelos');
+  opcoesSel('c-ano',uniq(CARROS.map(c=>c.ano)).reverse(),'Todos os anos');
+  opcoesSel('c-monta',uniq(CARROS.map(montaDe)),'Todas');
+  opcoesSel('c-cond',uniq(CARROS.map(c=>c.condicao)),'Todas as condições');
+  const md=$('c-modelo').value,an=$('c-ano').value,mt=$('c-monta').value,cd=$('c-cond').value;
+  const passa=c=>(!mk||marcaDe(c)===mk)&&(!md||modeloDe(c)===md)&&(!an||String(c.ano)===an)&&(!mt||montaDe(c)===mt)&&(!cd||c.condicao===cd);
+  const r=CARROS.filter(c=>ok(c,f)&&passa(c)).sort((a,b)=>(b.condicao==='Avarias em transporte')-(a.condicao==='Avarias em transporte')||b.ano-a.ano);
+  $('c-mods').innerHTML=ops.map(([k,n])=>`<button class="mod" type="button" aria-pressed="${f===k}" data-carro="${k}">${n}<span>${CARROS.filter(c=>ok(c,k)&&passa(c)).length}</span></button>`).join('');
+  $('c-count').textContent=r.length+(r.length===1?' carro encontrado':' carros encontrados');
   $('c-lista').innerHTML=r.map(c=>{const pf=c.fipe&&c.lance?Math.round(c.lance/c.fipe*100):null,av=c.condicao==='Avarias em transporte';
    return `<article class="card" style="cursor:default">${FOTOS.has('car-'+c.id)?`<div class="cover Copart has-ph">${ph('fotos/car-'+c.id+'.jpg',c.modelo+' '+c.ano)}`:`<div class="cover Copart">${ic('car','i big')}`}<div class="badge"><span class="b${av?' hot':''}">${esc(c.condicao)}</span></div>${c.patio?`<span class="city">${ic('pin')}${esc(c.patio)}</span>`:''}<span class="src-n">Copart</span></div>
-   <div class="body"><span class="type">Lote ${esc(c.id)}${c.doc?' · '+esc(c.doc):''}</span><h3>${esc(c.modelo)} ${esc(c.ano)}</h3>
+   <div class="body"><span class="type">Lote ${esc(c.id)} · ${esc(marcaDe(c))}</span><h3>${esc(c.modelo)} ${esc(c.ano)}</h3>
    <div class="prices"><div><div class="aval">FIPE ${brl(c.fipe)}</div><div class="price">${c.lance?brl(c.lance):'Sem lance ainda'}</div></div>${pf?`<span class="dp${pf<=60?' hot':''}">${pf}% da FIPE</span>`:''}</div>
    <div class="pay">${ic('pay')}<span class="pl">Pagamento</span><span class="pc">À vista</span><span class="car-pay">prazo e taxas no lote</span></div>
-   ${c.obs?`<div class="tags"><span class="t">${esc(c.obs)}</span></div>`:''}
+   <div class="tags"><span class="t">Monta: ${esc(montaDe(c))}</span>${c.obs?`<span class="t">${esc(c.obs)}</span>`:''}</div>
    <a class="btn sm" style="margin-top:auto" href="https://www.copart.com.br/lot/${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Ver lote na Copart</a></div></article>`}).join('')||'<div class="empty">Nenhum carro nesse filtro.</div>';
 }
 
@@ -686,6 +713,8 @@ $('limpar').addEventListener('click',()=>{$('f-regiao').value='minhas';$('f-uf')
 ['f-regiao','f-uf'].forEach(id=>$(id).addEventListener('input',()=>{opcoesCidade();st.limite=12;render()}));
 ['f-cidade','f-tipo','f-max','f-desc','f-ord','q'].forEach(id=>$(id).addEventListener('input',()=>{st.limite=12;render()}));
 $('simf').addEventListener('input',simular);
+['c-marca','c-modelo','c-ano','c-monta','c-cond'].forEach(id=>$(id).addEventListener('input',renderCarros));
+$('c-limpar').addEventListener('click',()=>{['c-marca','c-modelo','c-ano','c-monta','c-cond'].forEach(id=>$(id).value='');st.carro='';renderCarros()});
 $('arq').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
   try{const t=await f.text();const d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));carregar(d);render();
