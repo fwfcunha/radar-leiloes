@@ -281,6 +281,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
       <div class="f"><label for="f-cidade"><svg class="i"><use href="#ic-pin"/></svg>Cidade</label><select id="f-cidade"><option value="">Todas as cidades</option></select></div>
       <div class="f"><label for="f-tipo"><svg class="i"><use href="#ic-house"/></svg>Tipo de imóvel</label><select id="f-tipo"><option value="">Todos os tipos</option><option>Casa</option><option>Apartamento</option><option>Terreno</option></select></div>
       <div class="f"><label for="f-max"><svg class="i"><use href="#ic-tag"/></svg>Preço máximo</label><select id="f-max"><option value="">Sem limite</option><option value="100000">Até R$ 100 mil</option><option value="200000">Até R$ 200 mil</option><option value="300000">Até R$ 300 mil</option><option value="500000">Até R$ 500 mil</option><option value="1000000">Até R$ 1 milhão</option></select></div>
+      <div class="f"><label for="f-pag"><svg class="i"><use href="#ic-pay"/></svg>Forma de pagamento</label><select id="f-pag"><option value="">Todas</option><option value="vista">Só à vista</option><option value="parc">Parcelado</option><option value="fin">Financiamento bancário</option><option value="fgts">Aceita FGTS</option><option value="prazo">Parcelado ou financiado</option></select></div>
       <div class="f"><label for="f-desc"><svg class="i"><use href="#ic-down"/></svg>Desconto mínimo</label><div class="rng"><input type="range" id="f-desc" min="0" max="80" step="5" value="30"><b id="f-desc-v">30%</b></div></div>
     </div>
     <div class="adv">
@@ -327,6 +328,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
       <div class="f"><label for="c-ano"><svg class="i"><use href="#ic-cal"/></svg>Ano</label><select id="c-ano"></select></div>
       <div class="f"><label for="c-monta"><svg class="i"><use href="#ic-tag"/></svg>Tipo de monta</label><select id="c-monta"></select></div>
       <div class="f"><label for="c-cond"><svg class="i"><use href="#ic-tag"/></svg>Condição</label><select id="c-cond"></select></div>
+      <div class="f"><label for="c-pag"><svg class="i"><use href="#ic-pay"/></svg>Forma de pagamento</label><select id="c-pag"><option value="">Todas</option><option value="vista">À vista</option><option value="prazo">Parcelado ou financiado</option></select></div>
     </div>
   </div>
   <div class="rh"><h2 id="c-count">Carros</h2></div>
@@ -484,7 +486,7 @@ const CXP=['total','condominio','iptu'];
 function filtrar(ignorar){
   const q=norm($('q').value),reg=$('f-regiao').value,uf=$('f-uf').value,cid=$('f-cidade').value,tipo=$('f-tipo').value,dmin=st.s50?50:+$('f-desc').value,max=+$('f-max').value||Infinity;
   return IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)&&(!cid||i.cidade===cid)&&(!tipo||i.tipo===tipo)&&(i.desconto==null||i.desconto>=dmin)&&i.preco<=max
-    &&(!st.cx||CXP.includes(i.caixaPaga)||i.caixaPaga==='parcial')&&(!st.fin||aceitaPrazo(i))
+    &&(!st.cx||CXP.includes(i.caixaPaga)||i.caixaPaga==='parcial')&&(!st.fin||aceitaPrazo(i))&&temPag(i,$('f-pag').value)
     &&(!q||norm([i.cidade,i.bairro,i.endereco,i.tipo].join(' ')).includes(q))
     &&(ignorar==='src'||!st.src||i.vend===st.src)&&(ignorar==='cat'||!st.cat||i.cat===st.cat));
 }
@@ -508,6 +510,7 @@ const pagChips=i=>{const p=i.pag;if(!p)return'<span class="pc">Ver edital</span>
  if(i.fonte==='Caixa'){c.push(`<span class="pc ${p.fgts?'ok':'no'}">FGTS</span>`,`<span class="pc ${p.fin?'ok':'no'}">Financiamento</span>`)}
  return c.join('')};
 const pagLinha=i=>`<div class="pay" aria-label="Forma de pagamento">${ic('pay')}<span class="pl">Pagamento</span>${pagChips(i)}</div>`;
+const temPag=(i,f)=>{if(!f)return true;const p=i.pag||{};return f==='vista'?!!p.av&&!/edital/i.test(p.av)&&!p.parc&&!p.fin:f==='parc'?!!p.parc:f==='fin'?!!p.fin:f==='fgts'?!!p.fgts:f==='prazo'?!!(p.parc||p.fin):true};
 const aceitaPrazo=i=>!!(i.pag&&(i.pag.fin||i.pag.parc));
 const capa=i=>i.fonte==='Caixa'||i.fonte==='Zuk'?i.fonte:'Outro';
 
@@ -592,7 +595,8 @@ function renderCarros(){
   opcoesSel('c-monta',uniq(CARROS.map(montaDe)),'Todas');
   opcoesSel('c-cond',uniq(CARROS.map(c=>c.condicao)),'Todas as condições');
   const md=$('c-modelo').value,an=$('c-ano').value,mt=$('c-monta').value,cd=$('c-cond').value;
-  const passa=c=>(!mk||marcaDe(c)===mk)&&(!md||modeloDe(c)===md)&&(!an||String(c.ano)===an)&&(!mt||montaDe(c)===mt)&&(!cd||c.condicao===cd);
+  const cpag=$('c-pag').value,pagC=c=>c.pag||'vista';
+  const passa=c=>(!cpag||pagC(c)===cpag)&&(!mk||marcaDe(c)===mk)&&(!md||modeloDe(c)===md)&&(!an||String(c.ano)===an)&&(!mt||montaDe(c)===mt)&&(!cd||c.condicao===cd);
   const r=CARROS.filter(c=>ok(c,f)&&passa(c)).sort((a,b)=>(b.condicao==='Avarias em transporte')-(a.condicao==='Avarias em transporte')||b.ano-a.ano);
   $('c-mods').innerHTML=ops.map(([k,n])=>`<button class="mod" type="button" aria-pressed="${f===k}" data-carro="${k}">${n}<span>${CARROS.filter(c=>ok(c,k)&&passa(c)).length}</span></button>`).join('');
   $('c-count').textContent=r.length+(r.length===1?' carro encontrado':' carros encontrados');
@@ -711,12 +715,12 @@ $('f-cx').addEventListener('click',()=>{st.cx=!st.cx;st.limite=12;render()});
 $('f-50').addEventListener('click',()=>{st.s50=!st.s50;st.limite=12;render()});
 $('f-fin').addEventListener('click',()=>{st.fin=!st.fin;st.limite=12;render()});
 $('mais').addEventListener('click',()=>{st.limite+=12;render()});
-$('limpar').addEventListener('click',()=>{$('f-regiao').value='minhas';$('f-uf').value='';$('f-tipo').value='';$('f-max').value='';$('f-desc').value=30;$('q').value='';Object.assign(st,{src:'',cat:'',cx:false,s50:false,fin:false,limite:12});opcoesCidade();$('f-cidade').value='';render()});
+$('limpar').addEventListener('click',()=>{$('f-regiao').value='minhas';$('f-uf').value='';$('f-tipo').value='';$('f-max').value='';$('f-pag').value='';$('f-desc').value=30;$('q').value='';Object.assign(st,{src:'',cat:'',cx:false,s50:false,fin:false,limite:12});opcoesCidade();$('f-cidade').value='';render()});
 ['f-regiao','f-uf'].forEach(id=>$(id).addEventListener('input',()=>{opcoesCidade();st.limite=12;render()}));
-['f-cidade','f-tipo','f-max','f-desc','f-ord','q'].forEach(id=>$(id).addEventListener('input',()=>{st.limite=12;render()}));
+['f-cidade','f-tipo','f-max','f-pag','f-desc','f-ord','q'].forEach(id=>$(id).addEventListener('input',()=>{st.limite=12;render()}));
 $('simf').addEventListener('input',simular);
-['c-marca','c-modelo','c-ano','c-monta','c-cond'].forEach(id=>$(id).addEventListener('input',renderCarros));
-$('c-limpar').addEventListener('click',()=>{['c-marca','c-modelo','c-ano','c-monta','c-cond'].forEach(id=>$(id).value='');st.carro='';renderCarros()});
+['c-marca','c-modelo','c-ano','c-monta','c-cond','c-pag'].forEach(id=>$(id).addEventListener('input',renderCarros));
+$('c-limpar').addEventListener('click',()=>{['c-marca','c-modelo','c-ano','c-monta','c-cond','c-pag'].forEach(id=>$(id).value='');st.carro='';renderCarros()});
 $('arq').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
   try{const t=await f.text();const d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));carregar(d);render();
