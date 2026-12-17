@@ -463,7 +463,7 @@ const tipoIc=t=>t==='Apartamento'?'apt':t==='Terreno'?'land':'house';
 const FOTOS=new Set(["car-1106695","car-1115426","car-1139119","car-1165310","car-1188457","car-1188639","car-1191198","car-1197281","car-1203066","car-1208303","car-375566","car-666644","car-672827","car-949234","zuk-239135","zuk-239392","zuk-239773","zuk-239828","zuk-239852","zuk-239937","zuk-239953","zuk-239954","zuk-239999","zuk-240151","zuk-240551","zuk-240628","zuk-241117","zuk-241256","zuk-241284","zuk-241432","zuk-241435"]);
 const fotoImovel=i=>i.foto||(FOTOS.has(i.id)?'fotos/'+i.id+'.jpg':'');
 const ph=(src,alt)=>src?`<img class="ph" referrerpolicy="no-referrer" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.parentNode.classList.remove('has-ph');this.remove()">`:'';
-const fotoCaixa=i=>FOTOS.has('caixa-'+i.id)?'fotos/caixa-'+i.id+'.jpg':(location.protocol.startsWith('http')&&!/claude/.test(location.hostname)?'https://venda-imoveis.caixa.gov.br/fotos/F'+i.id+'21.jpg':'');
+const fotoCaixa=i=>FOTOS.has('caixa-'+i.id)?'fotos/caixa-'+i.id+'.jpg':(location.protocol.startsWith('http')&&!/claude/.test(location.hostname)?'https://venda-imoveis.caixa.gov.br/fotos/F'+String(i.id).replace(/^0+/,'').padStart(13,'0')+'21.jpg':'');
 const capaImovel=i=>{const f=fotoImovel(i)||(i.fonte==='Caixa'?fotoCaixa(i):'');return `<div class="cover ${capa(i)}${f?' has-ph':''}">${ic(tipoIc(i.tipo),'i big')+(i.fonte==='Caixa'?'<span class="nofoto">Foto no site da Caixa</span>':'')}${f?ph(f,i.tipo+' em '+i.cidade):''}`};
 const pagChips=i=>{const p=i.pag;if(!p)return'<span class="pc">Ver edital</span>';const c=[`<span class="pc">${esc(p.av)}</span>`];
  if(p.parc)c.push(`<span class="pc ok">${esc(p.parc)}</span>`);
