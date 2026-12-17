@@ -627,10 +627,10 @@ function desenharMapa(){
     LLAYER.clearLayers();
     const r=filtrar();let n=0,sem=0;
     r.forEach(i=>{const c=COORD(i);if(!c){sem++;return}n++;
-      const aprox=c.prec!=='numero',hot=i.desconto>=50;
+      const aprox=c.prec==='bairro'||c.prec==='cidade',hot=i.desconto>=50;
       const m=L.circleMarker([c.lat,c.lng],{radius:hot?10:8,color:aprox?'#5b6b82':'#fff',weight:2,dashArray:aprox?'3 3':null,fillColor:hot?'#d1243b':'#1d5bd8',fillOpacity:.9});
       m.bindTooltip(`${i.desconto}% · ${brl(i.preco)}`);
-      m.bindPopup(`<div class="pop"><b>${esc(i.tipo)} · ${esc(i.bairro||i.cidade)}</b><br><small>${esc(i.endereco)}, ${esc(i.cidade)}</small><div class="pp">${brl(i.preco)} <span class="pd">-${esc(i.desconto)}%</span></div><small>${esc(i.vend)}${i.pag?' · '+esc(i.pag.parc||i.pag.av||''):''}</small>${aprox?'<br><small>Local aproximado (pela rua ou bairro)</small>':''}<div class="pa"><button type="button" data-open="${esc(i.k)}">Ver ficha</button><a href="${gmapsUrl(i)}" target="_blank" rel="noopener">Google Maps</a></div></div>`);
+      m.bindPopup(`<div class="pop"><b>${esc(i.tipo)} · ${esc(i.bairro||i.cidade)}</b><br><small>${esc(i.endereco)}, ${esc(i.cidade)}</small><div class="pp">${brl(i.preco)} <span class="pd">-${esc(i.desconto)}%</span></div><small>${esc(i.vend)}${i.pag?' · '+esc(i.pag.parc||i.pag.av||''):''}</small>${aprox?'<br><small>Local aproximado (pelo bairro). Use o Google Maps para o endereço exato.</small>':c.prec==='rua'?'<br><small>Ponto na rua do imóvel. O Google Maps mostra o número exato.</small>':''}<div class="pa"><button type="button" data-open="${esc(i.k)}">Ver ficha</button><a href="${gmapsUrl(i)}" target="_blank" rel="noopener">Google Maps</a></div></div>`);
       LLAYER.addLayer(m)});
     $('mapa-info').textContent=`${n} imóveis no mapa${sem?` (${sem} ainda sem localização)`:''}. O mapa segue os filtros da busca de imóveis.`;
     setTimeout(()=>{LMAP.invalidateSize();if(n)LMAP.fitBounds(LLAYER.getBounds(),{padding:[30,30],maxZoom:15})},60);
