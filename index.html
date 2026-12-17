@@ -98,7 +98,7 @@ select,.num{width:100%;min-height:46px;border:1px solid var(--line);border-radiu
 .cover.Zuk{background:linear-gradient(135deg,#0d6b4c,#22a77a)}
 .cover.Copart{background:linear-gradient(135deg,#1b2a52,#34539e)}
 .cover.Outro{background:linear-gradient(135deg,#4b3a8c,#7b5cd6)}
-.cover{overflow:hidden}.cover img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover{overflow:hidden}.cover.has-ph>svg.big,.cover.has-ph>.nofoto{display:none}.cover img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover.has-ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 38%,rgba(0,0,0,0) 60%,rgba(0,0,0,.5))}
 .cover>*:not(img){z-index:1}.cover.has-ph::after{z-index:0}
 .card .cover .nofoto{display:none}.cover .nofoto{position:absolute;top:50%;margin-top:40px;font-size:12px;font-weight:600;opacity:.85}
@@ -381,9 +381,9 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
     <a href="https://www.portalzuk.com.br/leilao-de-imoveis/r/todos-imoveis/sp/grande-sao-paulo" target="_blank" rel="noopener"><b>Zuk: Grande São Paulo</b><span>Judiciais e bancos</span></a>
     <a href="https://www.portalzuk.com.br/leilao-de-imoveis/r/todos-imoveis/sp/litoral" target="_blank" rel="noopener"><b>Zuk: litoral</b><span>Inclui terrenos</span></a>
     <a href="https://www.superbid.net/" target="_blank" rel="noopener"><b>Superbid</b><span>Imóveis e veículos</span></a>
-    <a href="https://www.leilaoimovel.com.br/banco_leilao_de_imoveis/banco-do-brasil" target="_blank" rel="noopener"><b>Banco do Brasil</b><span>Lista completa do banco</span></a>
+    <a href="https://seuimovelbb.com.br/catalogo/estado/SP" target="_blank" rel="noopener"><b>Banco do Brasil</b><span>Seu Imóvel BB, imóveis em SP</span></a>
   </div>
-  <div class="panel" style="margin-top:18px"><h3 style="margin-top:0">Banco do Brasil</h3><p style="margin:0">Em 17/12/2026, o Banco do Brasil tinha 129 imóveis à venda no país. Nas suas regiões, eram só prédios comerciais (antigas agências alugadas, de R$ 4 a 28 milhões) em Cotia, Guarujá e na capital. Como você pediu para excluir prédios comerciais, nenhum entrou na lista. Os imóveis de BB Consórcios que aparecem na Zuk continuam na busca, marcados como "BB Consórcios".</p></div>
+  <div class="panel" style="margin-top:18px"><h3 style="margin-top:0">Banco do Brasil</h3><p style="margin:0">Lidos do site oficial Seu Imóvel BB em 17/12/2026. Em SP havia 82 imóveis. Nas suas regiões entraram 2 apartamentos: Osasco (leilão em 18/12, 44% abaixo do 1º leilão) e Guarujá (venda direta, sem valor de avaliação). Ficaram de fora os prédios comerciais (antigas agências em Cotia, Guarujá e na capital) e um apartamento em Guaianazes, na capital, com só 10% de desconto.</p></div>
 </section>
 
 <p class="foot">Desconto calculado sobre o valor de avaliação divulgado. Leilão tem riscos (ocupação, dívidas, ações judiciais): leia o edital e a matrícula antes de qualquer lance. Isto não é recomendação de investimento.</p>
@@ -436,6 +436,7 @@ function categoria(i){
 }
 function vendedorCurto(i){
   if(i.fonte==='Caixa')return'Caixa';
+  if(/Banco do Brasil/.test(i.vendedor||i.fonte))return'Banco do Brasil';
   const v=i.vendedor||i.fonte;if(/TJ|judicial/i.test(v))return'TJSP';
   return v.replace(/^Banco\s+/,'').replace(/\s*\(.*\)/,'');
 }
@@ -483,7 +484,7 @@ const CXP=['total','condominio','iptu'];
 
 function filtrar(ignorar){
   const q=norm($('q').value),reg=$('f-regiao').value,uf=$('f-uf').value,cid=$('f-cidade').value,tipo=$('f-tipo').value,dmin=st.s50?50:+$('f-desc').value,max=+$('f-max').value||Infinity;
-  return IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)&&(!cid||i.cidade===cid)&&(!tipo||i.tipo===tipo)&&(i.desconto||0)>=dmin&&i.preco<=max
+  return IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)&&(!cid||i.cidade===cid)&&(!tipo||i.tipo===tipo)&&(i.desconto==null||i.desconto>=dmin)&&i.preco<=max
     &&(!st.cx||CXP.includes(i.caixaPaga)||i.caixaPaga==='parcial')&&(!st.fin||aceitaPrazo(i))
     &&(!q||norm([i.cidade,i.bairro,i.endereco,i.tipo].join(' ')).includes(q))
     &&(ignorar==='src'||!st.src||i.vend===st.src)&&(ignorar==='cat'||!st.cat||i.cat===st.cat));
@@ -523,7 +524,7 @@ function card(i){
     <span class="type">${ic(tipoIc(i.tipo))}${esc(i.tipo)} · ${esc(i.cat)}</span>
     <h3>${esc(i.bairro||i.cidade)}</h3>
     <div class="addr">${esc(i.endereco)}</div>
-    <div class="prices"><div><div class="aval">Avaliação <s>${brl(i.avaliacao)}</s></div><div class="price">${brl(i.preco)}</div></div><span class="dp${hot?' hot':''}">${ic('down')}${esc(i.desconto)}%</span></div>
+    <div class="prices"><div><div class="aval">${i.avaliacao?`${esc(i.avalLabel||'Avaliação')} <s>${brl(i.avaliacao)}</s>`:'Avaliação não informada'}</div><div class="price">${brl(i.preco)}</div></div>${i.desconto!=null?`<span class="dp${hot?' hot':''}">${ic('down')}${esc(i.desconto)}%</span>`:'<span class="dp">sem %</span>'}</div>
     ${pagLinha(i)}
     <div class="feats">${i.quartos?`<span>${ic('bed')}${esc(i.quartos)} ${i.quartos>1?'quartos':'quarto'}</span>`:''}${i.area?`<span>${ic('area')}${esc(i.area.toLocaleString('pt-BR'))} m²</span>`:''}${i.area?`<span>${brl(i.preco/i.area)}/m²</span>`:''}</div>
     <div class="tags">${caixaTag(i)}${i.obs?`<span class="t">${esc(i.obs)}</span>`:''}</div>
@@ -614,9 +615,9 @@ function abrir(k){
    ${capaImovel(i)}<div class="badge"><span class="b">${esc(i.modalidade||i.cat)}</span></div><span class="city">${ic('pin')}${esc(i.cidade)} · ${esc(i.uf)}</span><span class="src-n">${esc(i.vend)}</span></div>
    <div class="sh">
     <div><span class="type">${ic(tipoIc(i.tipo))}${esc(i.tipo)} · ${esc(i.cat)}</span><h2 id="m-h">${esc(i.bairro||i.cidade)}</h2><div class="addr" style="-webkit-line-clamp:4">${esc(i.endereco)}, ${esc(i.cidade)} · ${esc(i.uf)}</div></div>
-    <div class="box"><div class="aval">Valor de avaliação <s>${brl(i.avaliacao)}</s></div><div class="row"><span class="bigv">${brl(i.preco)}</span><span class="dp${i.desconto>=50?' hot':''}">${ic('down')}${esc(i.desconto)}%</span></div>
+    <div class="box"><div class="aval">${i.avaliacao?`${esc(i.avalLabel||'Valor de avaliação')} <s>${brl(i.avaliacao)}</s>`:'Valor de avaliação não informado pelo vendedor'}</div><div class="row"><span class="bigv">${brl(i.preco)}</span>${i.desconto!=null?`<span class="dp${i.desconto>=50?' hot':''}">${ic('down')}${esc(i.desconto)}%</span>`:''}</div>
      <div class="tags" style="margin-top:10px">${caixaTag(i)}${i.obs?`<span class="t">${esc(i.obs)}</span>`:''}</div>
-     <div class="acts"><a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">Ver no site ${i.fonte==='Caixa'?'da Caixa':'do leiloeiro'}</a><a class="btn ghost" href="${gmapsUrl(i)}" target="_blank" rel="noopener">${ic('pin')}Abrir no Google Maps</a><button class="btn ghost" type="button" data-sim="${esc(i.k)}">${ic('calc')}Simular este imóvel</button><button class="btn ghost" type="button" data-fav="${esc(i.k)}" aria-pressed="${favs.has(i.k)}">${ic('heart')}${favs.has(i.k)?'Nos favoritos':'Favoritar'}</button></div></div>
+     <div class="acts"><a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">Ver no site ${i.fonte==='Caixa'?'da Caixa':i.fonte==='Banco do Brasil'?'do BB':'do leiloeiro'}</a><a class="btn ghost" href="${gmapsUrl(i)}" target="_blank" rel="noopener">${ic('pin')}Abrir no Google Maps</a><button class="btn ghost" type="button" data-sim="${esc(i.k)}">${ic('calc')}Simular este imóvel</button><button class="btn ghost" type="button" data-fav="${esc(i.k)}" aria-pressed="${favs.has(i.k)}">${ic('heart')}${favs.has(i.k)?'Nos favoritos':'Favoritar'}</button></div></div>
     <div class="box paybox"><h3>${ic('pay')} Forma de pagamento</h3>${pagLinha(i)}<ul>${(i.pag?i.pag.det:['Confira as condições no edital']).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><p class="car-pay" style="margin:8px 0 0">Condições informadas pelo vendedor no site do leilão em 17/12/2026. Confirme no edital antes do lance.</p></div>
     <div class="box"><h3>Ficha do imóvel</h3><div class="kv">${ficha.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div></div>
     ${i.fonte==='Caixa'?`<div class="box"><h3>Condomínio e IPTU</h3><p>${i.trecho?esc(i.trecho):i.caixaPaga==='parcial'?'Condomínio: o comprador paga até 10% do valor de avaliação e a Caixa quita o que passar disso. IPTU e tributos: ficam com o comprador quando a dívida é menor que 10% da avaliação. Informação do LeilãoMap em 17/12/2026.':i.caixaPaga==null?'Ainda não lido. Rode o coletor no seu Mac ou abra o site da Caixa e veja os campos Condomínio e Tributos.':'Regra lida no site da Caixa.'}</p></div>`:''}
