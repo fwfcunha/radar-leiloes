@@ -1,0 +1,58 @@
+"""Gera coords.js com latitude/longitude de cada imóvel de dados.js (OpenStreetMap Nominatim)."""
+import json, re, time, urllib.parse, urllib.request, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+UA = "radar-leiloes/1.0 (github.com/fwfcunha/radar-leiloes)"
+
+def carregar_dados():
+    import subprocess
+    js = "global.window={};eval(require('fs').readFileSync('dados.js','utf8'));process.stdout.write(JSON.stringify(window.DADOS_BASE))"
+    return json.loads(subprocess.check_output(["node", "-e", js], cwd=ROOT))
+
+def consulta(params):
+    url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode({**params, "format": "jsonv2", "limit": 1, "countrycodes": "br"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "pt-BR"})
+    time.sleep(1.2)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        res = json.load(r)
+    return res[0] if res else None
+
+def limpar_rua(endereco):
+    rua = re.split(r",\s*(ap\.|unid\.|bl|casa)|\(", endereco, flags=re.I)[0]
+    m = re.match(r"(.+?),\s*(\d+)", rua)
+    if m:
+        return f"{m.group(2)} {m.group(1).strip()}", m.group(1).strip()
+    return rua.split(",")[0].strip(), rua.split(",")[0].strip()
+
+def main():
+    dados = carregar_dados()
+    saida_p = ROOT / "coords.js"
+    antigos = {}
+    if saida_p.exists():
+        t = saida_p.read_text(encoding="utf-8")
+        antigos = json.loads(t[t.index("{"): t.rindex("}") + 1])
+    coords = {}
+    for i in dados["imoveis"]:
+        k = i["id"]
+        if k in antigos:
+            coords[k] = antigos[k]; continue
+        cidade, bairro = i.get("cidade", ""), i.get("bairro", "")
+        com_num, so_rua = limpar_rua(i.get("endereco", ""))
+        tentativas = [
+            ("numero", {"street": com_num, "city": cidade, "state": "São Paulo"}),
+            ("rua", {"street": so_rua, "city": cidade, "state": "São Paulo"}),
+            ("bairro", {"q": f"{bairro}, {cidade}, São Paulo"}),
+            ("cidade", {"city": cidade, "state": "São Paulo"}),
+        ]
+        for prec, p in tentativas:
+            try:
+                r = consulta(p)
+            except Exception as e:
+                print("erro", k, e); r = None
+            if r:
+                coords[k] = {"lat": round(float(r["lat"]), 6), "lng": round(float(r["lon"]), 6), "prec": prec}
+                print(k, prec, r.get("display_name", "")[:90]); break
+    saida_p.write_text("window.COORDS=" + json.dumps(coords, ensure_ascii=False, indent=0) + ";\n", encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
