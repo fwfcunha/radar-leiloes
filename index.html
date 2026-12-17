@@ -402,8 +402,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-h"><div class="scrim" data-close></div><div class="sheet" id="sheet"></div></div>
 
-<script src="dados.js"></script>
-<script src="coords.js" onerror="window.COORDS={}"></script>
+<script>/* evita versão antiga em cache: renova a cada 5 minutos */var V=Math.floor(Date.now()/300000);document.write('<script src="dados.js?v='+V+'"><\/script><script src="coords.js?v='+V+'" onerror="window.COORDS={}"><\/script>')</script>
 <script src="dados-caixa.js" onerror="void 0"></script>
 <script>
 {
