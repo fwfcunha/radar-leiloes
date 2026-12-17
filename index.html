@@ -208,6 +208,9 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
 .pop{font-family:inherit;min-width:220px}.pop b{font-size:15px}.pop .pp{font-size:18px;font-weight:800;margin:4px 0}.pop .pd{color:#d1243b;font-weight:800}
 .pop .pa{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.pop .pa a,.pop .pa button{font:inherit;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid #1d5bd8;cursor:pointer;text-decoration:none}
 .pop .pa button{background:#1d5bd8;color:#fff}.pop .pa a{background:#fff;color:#1d5bd8}.pop small{color:#5b6b82}
+.dot.eu{background:#16a34a}
+.eu-ic span{display:block;width:22px;height:22px;border-radius:50%;background:#16a34a;border:3px solid #fff;box-shadow:0 0 0 2px rgba(22,163,74,.45),0 0 0 8px rgba(22,163,74,.18)}
+.eu-btn{width:34px;height:34px;border-radius:4px;border:2px solid rgba(0,0,0,.2);background:#fff;color:#16a34a;font-size:20px;font-weight:800;cursor:pointer;line-height:1}
 </style>
 </head>
 <body>
@@ -299,8 +302,9 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
 <section class="view" id="v-mapa" hidden>
   <p class="eyebrow">Localização</p>
   <h1 class="sm">Mapa dos imóveis</h1>
+  <p class="cap" id="mapa-eu" style="margin:0"></p>
   <p class="lead" id="mapa-info">Cada ponto é um imóvel. O mapa segue os filtros da busca de imóveis.</p>
-  <div class="mapwrap"><div id="gmap" role="application" aria-label="Mapa com os imóveis"></div><div class="maplegend"><span><i class="dot hot"></i>50% ou mais</span><span><i class="dot"></i>30% a 49%</span><span><i class="dot aprox"></i>local aproximado</span></div></div>
+  <div class="mapwrap"><div id="gmap" role="application" aria-label="Mapa com os imóveis"></div><div class="maplegend"><span><i class="dot hot"></i>50% ou mais</span><span><i class="dot"></i>30% a 49%</span><span><i class="dot aprox"></i>local aproximado</span><span><i class="dot eu"></i>você</span></div></div>
 </section>
 <section class="view" id="v-favoritos" hidden>
   <p class="eyebrow">Gestão</p>
@@ -613,27 +617,40 @@ function simularImovel(k){
 const COORD=i=>(window.COORDS||{})[i.id];
 const gmapsUrl=i=>{const c=COORD(i);return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c&&c.prec==='numero'?c.lat+','+c.lng:[i.endereco.replace(/,?\s*(ap\.|unid\.|bl\b).*$/i,''),i.bairro,i.cidade,'SP'].join(', '))};
 const NO_ARTIFACT=location.protocol.startsWith('http')&&!/claude/.test(location.hostname);
-let LMAP=null,LLAYER=null,leafletP=null;
+let LMAP=null,LLAYER=null,leafletP=null,EU=null,EU_LAYER=null;
+const distKm=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r,h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const fmtKm=d=>d<1?Math.round(d*1000)+' m':(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km';
+function minhaLocalizacao(centralizar){
+  if(!navigator.geolocation){$('mapa-eu').textContent='Seu navegador não informa a localização.';return}
+  $('mapa-eu').textContent='Pedindo sua localização ao navegador…';
+  navigator.geolocation.getCurrentPosition(p=>{
+    EU={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};
+    if(EU_LAYER)EU_LAYER.remove();
+    EU_LAYER=L.layerGroup([L.circle([EU.lat,EU.lng],{radius:Math.min(EU.acc,2000),color:'#16a34a',weight:1,fillOpacity:.12}),L.marker([EU.lat,EU.lng],{icon:L.divIcon({className:'eu-ic',html:'<span></span>',iconSize:[22,22]}),zIndexOffset:1000}).bindTooltip('Você está aqui',{permanent:true,direction:'top',offset:[0,-10]})]).addTo(LMAP);
+    $('mapa-eu').textContent='Ponto verde: você. A distância até cada imóvel aparece ao clicar nele.';
+    desenharMapa(centralizar?'eu':null);
+  },e=>{$('mapa-eu').textContent=e.code===1?'Você não permitiu a localização. Para ativar, libere a localização deste site nas configurações do navegador.':'Não consegui obter sua localização agora.'},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
 function carregarLeaflet(){
   if(window.L)return Promise.resolve();
   if(!leafletP)leafletP=new Promise((ok,err)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='lib/leaflet/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='lib/leaflet/leaflet.js';s.onload=ok;s.onerror=err;document.head.appendChild(s)});
   return leafletP;
 }
-function desenharMapa(){
+function desenharMapa(foco){
   const box=$('gmap');
   if(!NO_ARTIFACT){box.innerHTML='<div class="mapmsg">O mapa interativo abre na versão do site no GitHub: <a href="https://fwfcunha.github.io/radar-leiloes/#mapa" target="_blank" rel="noopener">fwfcunha.github.io/radar-leiloes</a>. Na ficha de cada imóvel há o botão "Abrir no Google Maps".</div>';return}
   carregarLeaflet().then(()=>{
-    if(!LMAP){LMAP=L.map(box,{scrollWheelZoom:true}).setView([-23.6,-46.6],9);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LMAP);LLAYER=L.featureGroup().addTo(LMAP);LMAP.on('popupopen',e=>{const b=e.popup.getElement().querySelector('[data-open]');if(b)b.onclick=()=>{LMAP.closePopup();abrir(b.dataset.open)}})}
+    if(!LMAP){LMAP=L.map(box,{scrollWheelZoom:true}).setView([-23.6,-46.6],9);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LMAP);LLAYER=L.featureGroup().addTo(LMAP);L.Control.Eu=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','eu-btn');b.type='button';b.title='Mostrar minha localização';b.setAttribute('aria-label','Mostrar minha localização');b.innerHTML='◎';L.DomEvent.disableClickPropagation(b);b.onclick=()=>minhaLocalizacao(true);return b}});new L.Control.Eu({position:'topleft'}).addTo(LMAP);setTimeout(()=>minhaLocalizacao(false),300);LMAP.on('popupopen',e=>{const b=e.popup.getElement().querySelector('[data-open]');if(b)b.onclick=()=>{LMAP.closePopup();abrir(b.dataset.open)}})}
     LLAYER.clearLayers();
     const r=filtrar();let n=0,sem=0;
     r.forEach(i=>{const c=COORD(i);if(!c){sem++;return}n++;
       const aprox=c.prec==='bairro'||c.prec==='cidade',hot=i.desconto>=50;
       const m=L.circleMarker([c.lat,c.lng],{radius:hot?10:8,color:aprox?'#5b6b82':'#fff',weight:2,dashArray:aprox?'3 3':null,fillColor:hot?'#d1243b':'#1d5bd8',fillOpacity:.9});
       m.bindTooltip(`${i.desconto}% · ${brl(i.preco)}`);
-      m.bindPopup(`<div class="pop"><b>${esc(i.tipo)} · ${esc(i.bairro||i.cidade)}</b><br><small>${esc(i.endereco)}, ${esc(i.cidade)}</small><div class="pp">${brl(i.preco)} <span class="pd">-${esc(i.desconto)}%</span></div><small>${esc(i.vend)}${i.pag?' · '+esc(i.pag.parc||i.pag.av||''):''}</small>${aprox?'<br><small>Local aproximado (pelo bairro). Use o Google Maps para o endereço exato.</small>':c.prec==='rua'?'<br><small>Ponto na rua do imóvel. O Google Maps mostra o número exato.</small>':''}<div class="pa"><button type="button" data-open="${esc(i.k)}">Ver ficha</button><a href="${gmapsUrl(i)}" target="_blank" rel="noopener">Google Maps</a></div></div>`);
+      m.bindPopup(`<div class="pop"><b>${esc(i.tipo)} · ${esc(i.bairro||i.cidade)}</b><br><small>${esc(i.endereco)}, ${esc(i.cidade)}</small><div class="pp">${brl(i.preco)} <span class="pd">-${esc(i.desconto)}%</span></div><small>${esc(i.vend)}${i.pag?' · '+esc(i.pag.parc||i.pag.av||''):''}</small>${EU?`<br><small><b>${fmtKm(distKm(EU,c))}</b> de você em linha reta</small>`:''}${aprox?'<br><small>Local aproximado (pelo bairro). Use o Google Maps para o endereço exato.</small>':c.prec==='rua'?'<br><small>Ponto na rua do imóvel. O Google Maps mostra o número exato.</small>':''}<div class="pa"><button type="button" data-open="${esc(i.k)}">Ver ficha</button><a href="${gmapsUrl(i)}" target="_blank" rel="noopener">Google Maps</a></div></div>`);
       LLAYER.addLayer(m)});
     $('mapa-info').textContent=`${n} imóveis no mapa${sem?` (${sem} ainda sem localização)`:''}. O mapa segue os filtros da busca de imóveis.`;
-    setTimeout(()=>{LMAP.invalidateSize();if(n)LMAP.fitBounds(LLAYER.getBounds(),{padding:[30,30],maxZoom:15})},60);
+    setTimeout(()=>{LMAP.invalidateSize();if(foco==='eu'&&EU)LMAP.setView([EU.lat,EU.lng],13);else if(n&&foco!==null)LMAP.fitBounds(LLAYER.getBounds(),{padding:[30,30],maxZoom:15})},60);
   }).catch(()=>{box.innerHTML='<div class="mapmsg">Não consegui carregar o mapa agora. Tente recarregar a página.</div>'});
 }
 function ir(v){
