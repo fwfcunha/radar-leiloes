@@ -197,6 +197,17 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
  .f label{font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(15,23,42,.12)}}
+.mapwrap{position:relative;margin-top:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh);background:var(--panel)}
+#gmap{height:min(72vh,720px);width:100%;background:var(--soft)}
+.maplegend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.maplegend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--blue);display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.dot.hot{background:#d1243b}.dot.aprox{background:transparent;border:2px dashed var(--mute);box-shadow:none}
+.mapmsg{padding:40px 20px;text-align:center;color:var(--mute)}
+.lnk{background:none;border:0;padding:0;color:var(--blue2);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.pop{font-family:inherit;min-width:220px}.pop b{font-size:15px}.pop .pp{font-size:18px;font-weight:800;margin:4px 0}.pop .pd{color:#d1243b;font-weight:800}
+.pop .pa{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.pop .pa a,.pop .pa button{font:inherit;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid #1d5bd8;cursor:pointer;text-decoration:none}
+.pop .pa button{background:#1d5bd8;color:#fff}.pop .pa a{background:#fff;color:#1d5bd8}.pop small{color:#5b6b82}
 </style>
 </head>
 <body>
@@ -226,6 +237,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
   <div class="brand"><span class="logo"><svg class="i"><use href="#ic-search"/></svg></span><span>Radar <b>Leilões</b></span></div>
   <div class="grp">Principal</div>
   <button class="nav" type="button" data-v="inicio" aria-current="page"><svg class="i"><use href="#ic-home"/></svg>Imóveis<span class="n" id="n-imo"></span></button>
+  <button class="nav" type="button" data-v="mapa"><svg class="i"><use href="#ic-map"/></svg>Mapa dos imóveis</button>
   <button class="nav" type="button" data-v="carros"><svg class="i"><use href="#ic-car"/></svg>Leilão de carros<span class="n" id="n-car"></span></button>
   <button class="nav" type="button" data-v="simulador"><svg class="i"><use href="#ic-calc"/></svg>Simulador de viabilidade</button>
   <div class="grp">Gestão</div>
@@ -252,7 +264,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
     </div>
     <div class="mapbox">
       <svg id="map" viewBox="0 0 640 400" role="img" aria-label="Mapa das cidades com oportunidades"></svg>
-      <p class="cap">Toque numa cidade para filtrar. O tamanho mostra a quantidade; vermelho indica 50% ou mais de desconto.</p>
+      <p class="cap"><button class="lnk" type="button" data-v="mapa">Ver cada imóvel no mapa</button> · Toque numa cidade para filtrar. O tamanho mostra a quantidade; vermelho indica 50% ou mais de desconto.</p>
     </div>
   </div>
 
@@ -284,6 +296,12 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
   <div class="pager"><button class="btn ghost" id="mais" type="button" hidden>Mostrar mais</button></div>
 </section>
 
+<section class="view" id="v-mapa" hidden>
+  <p class="eyebrow">Localização</p>
+  <h1 class="sm">Mapa dos imóveis</h1>
+  <p class="lead" id="mapa-info">Cada ponto é um imóvel. O mapa segue os filtros da busca de imóveis.</p>
+  <div class="mapwrap"><div id="gmap" role="application" aria-label="Mapa com os imóveis"></div><div class="maplegend"><span><i class="dot hot"></i>50% ou mais</span><span><i class="dot"></i>30% a 49%</span><span><i class="dot aprox"></i>local aproximado</span></div></div>
+</section>
 <section class="view" id="v-favoritos" hidden>
   <p class="eyebrow">Gestão</p>
   <h1 class="sm">Meus favoritos</h1>
@@ -357,6 +375,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
 
 <nav class="tabbar" aria-label="Seções">
   <button type="button" data-v="inicio" aria-current="page"><svg class="i"><use href="#ic-home"/></svg>Imóveis</button>
+  <button type="button" data-v="mapa"><svg class="i"><use href="#ic-map"/></svg>Mapa</button>
   <button type="button" data-v="carros"><svg class="i"><use href="#ic-car"/></svg>Carros</button>
   <button type="button" data-v="simulador"><svg class="i"><use href="#ic-calc"/></svg>Simulador</button>
   <button type="button" data-v="favoritos"><svg class="i"><use href="#ic-heart"/></svg>Favoritos</button>
@@ -366,6 +385,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-h"><div class="scrim" data-close></div><div class="sheet" id="sheet"></div></div>
 
 <script src="dados.js"></script>
+<script src="coords.js" onerror="window.COORDS={}"></script>
 <script src="dados-caixa.js" onerror="void 0"></script>
 <script>
 {
@@ -375,7 +395,7 @@ const brl=n=>n==null||isNaN(n)?'—':n.toLocaleString('pt-BR',{style:'currency',
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const ic=(n,c='i')=>`<svg class="${c}"><use href="#ic-${n}"/></svg>`;
 const fmtData=s=>{if(!s)return'';const [y,m,d]=String(s).slice(0,10).split('-');return d?`${d}/${m}/${y}`:s};
-const VIEWS=['inicio','carros','simulador','favoritos','fontes'];
+const VIEWS=['inicio','mapa','carros','simulador','favoritos','fontes'];
 
 const CIDADES={
  'sao paulo':{n:'São Paulo',r:'gsp',lat:-23.55,lon:-46.63},'osasco':{n:'Osasco',r:'gsp',lat:-23.53,lon:-46.79},
@@ -563,7 +583,7 @@ function abrir(k){
     <div><span class="type">${ic(tipoIc(i.tipo))}${esc(i.tipo)} · ${esc(i.cat)}</span><h2 id="m-h">${esc(i.bairro||i.cidade)}</h2><div class="addr" style="-webkit-line-clamp:4">${esc(i.endereco)}, ${esc(i.cidade)} · ${esc(i.uf)}</div></div>
     <div class="box"><div class="aval">Valor de avaliação <s>${brl(i.avaliacao)}</s></div><div class="row"><span class="bigv">${brl(i.preco)}</span><span class="dp${i.desconto>=50?' hot':''}">${ic('down')}${esc(i.desconto)}%</span></div>
      <div class="tags" style="margin-top:10px">${caixaTag(i)}${i.obs?`<span class="t">${esc(i.obs)}</span>`:''}</div>
-     <div class="acts"><a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">Ver no site ${i.fonte==='Caixa'?'da Caixa':'do leiloeiro'}</a><button class="btn ghost" type="button" data-sim="${esc(i.k)}">${ic('calc')}Simular este imóvel</button><button class="btn ghost" type="button" data-fav="${esc(i.k)}" aria-pressed="${favs.has(i.k)}">${ic('heart')}${favs.has(i.k)?'Nos favoritos':'Favoritar'}</button></div></div>
+     <div class="acts"><a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">Ver no site ${i.fonte==='Caixa'?'da Caixa':'do leiloeiro'}</a><a class="btn ghost" href="${gmapsUrl(i)}" target="_blank" rel="noopener">${ic('pin')}Abrir no Google Maps</a><button class="btn ghost" type="button" data-sim="${esc(i.k)}">${ic('calc')}Simular este imóvel</button><button class="btn ghost" type="button" data-fav="${esc(i.k)}" aria-pressed="${favs.has(i.k)}">${ic('heart')}${favs.has(i.k)?'Nos favoritos':'Favoritar'}</button></div></div>
     <div class="box paybox"><h3>${ic('pay')} Forma de pagamento</h3>${pagLinha(i)}<ul>${(i.pag?i.pag.det:['Confira as condições no edital']).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><p class="car-pay" style="margin:8px 0 0">Condições informadas pelo vendedor no site do leilão em 17/12/2026. Confirme no edital antes do lance.</p></div>
     <div class="box"><h3>Ficha do imóvel</h3><div class="kv">${ficha.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div></div>
     ${i.fonte==='Caixa'?`<div class="box"><h3>Condomínio e IPTU</h3><p>${i.trecho?esc(i.trecho):i.caixaPaga==='parcial'?'Condomínio: o comprador paga até 10% do valor de avaliação e a Caixa quita o que passar disso. IPTU e tributos: ficam com o comprador quando a dívida é menor que 10% da avaliação. Informação do LeilãoMap em 17/12/2026.':i.caixaPaga==null?'Ainda não lido. Rode o coletor no seu Mac ou abra o site da Caixa e veja os campos Condomínio e Tributos.':'Regra lida no site da Caixa.'}</p></div>`:''}
@@ -590,11 +610,38 @@ function simularImovel(k){
   fechar();ir('simulador');simular();
 }
 
+const COORD=i=>(window.COORDS||{})[i.id];
+const gmapsUrl=i=>{const c=COORD(i);return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c&&c.prec==='numero'?c.lat+','+c.lng:[i.endereco.replace(/,?\s*(ap\.|unid\.|bl\b).*$/i,''),i.bairro,i.cidade,'SP'].join(', '))};
+const NO_ARTIFACT=location.protocol.startsWith('http')&&!/claude/.test(location.hostname);
+let LMAP=null,LLAYER=null,leafletP=null;
+function carregarLeaflet(){
+  if(window.L)return Promise.resolve();
+  if(!leafletP)leafletP=new Promise((ok,err)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='lib/leaflet/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='lib/leaflet/leaflet.js';s.onload=ok;s.onerror=err;document.head.appendChild(s)});
+  return leafletP;
+}
+function desenharMapa(){
+  const box=$('gmap');
+  if(!NO_ARTIFACT){box.innerHTML='<div class="mapmsg">O mapa interativo abre na versão do site no GitHub: <a href="https://fwfcunha.github.io/radar-leiloes/#mapa" target="_blank" rel="noopener">fwfcunha.github.io/radar-leiloes</a>. Na ficha de cada imóvel há o botão "Abrir no Google Maps".</div>';return}
+  carregarLeaflet().then(()=>{
+    if(!LMAP){LMAP=L.map(box,{scrollWheelZoom:true}).setView([-23.6,-46.6],9);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LMAP);LLAYER=L.featureGroup().addTo(LMAP);LMAP.on('popupopen',e=>{const b=e.popup.getElement().querySelector('[data-open]');if(b)b.onclick=()=>abrir(b.dataset.open)})}
+    LLAYER.clearLayers();
+    const r=filtrar();let n=0,sem=0;
+    r.forEach(i=>{const c=COORD(i);if(!c){sem++;return}n++;
+      const aprox=c.prec!=='numero',hot=i.desconto>=50;
+      const m=L.circleMarker([c.lat,c.lng],{radius:hot?10:8,color:aprox?'#5b6b82':'#fff',weight:2,dashArray:aprox?'3 3':null,fillColor:hot?'#d1243b':'#1d5bd8',fillOpacity:.9});
+      m.bindTooltip(`${i.desconto}% · ${brl(i.preco)}`);
+      m.bindPopup(`<div class="pop"><b>${esc(i.tipo)} · ${esc(i.bairro||i.cidade)}</b><br><small>${esc(i.endereco)}, ${esc(i.cidade)}</small><div class="pp">${brl(i.preco)} <span class="pd">-${esc(i.desconto)}%</span></div><small>${esc(i.vend)}${i.pag?' · '+esc(i.pag.parc||i.pag.av||''):''}</small>${aprox?'<br><small>Local aproximado (pela rua ou bairro)</small>':''}<div class="pa"><button type="button" data-open="${esc(i.k)}">Ver ficha</button><a href="${gmapsUrl(i)}" target="_blank" rel="noopener">Google Maps</a></div></div>`);
+      LLAYER.addLayer(m)});
+    $('mapa-info').textContent=`${n} imóveis no mapa${sem?` (${sem} ainda sem localização)`:''}. O mapa segue os filtros da busca de imóveis.`;
+    setTimeout(()=>{LMAP.invalidateSize();if(n)LMAP.fitBounds(LLAYER.getBounds(),{padding:[30,30],maxZoom:15})},60);
+  }).catch(()=>{box.innerHTML='<div class="mapmsg">Não consegui carregar o mapa agora. Tente recarregar a página.</div>'});
+}
 function ir(v){
   if(!VIEWS.includes(v))v='inicio';
   VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
   document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);
+  if(v==='mapa')desenharMapa();
   scrollTo({top:0});
 }
 
