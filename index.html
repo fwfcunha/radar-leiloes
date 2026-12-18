@@ -262,7 +262,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
     <div>
       <p class="eyebrow">Seu radar de oportunidades</p>
       <h1 id="hero-h">Imóveis de leilão com grandes descontos nas suas regiões</h1>
-      <p class="lead">Casas, apartamentos e terrenos a partir de 30% abaixo da avaliação em São Paulo, Osasco, Carapicuíba, Santana de Parnaíba, Barueri, Cotia, Itapevi, Guarulhos e no litoral. Na capital, foco em Pirituba, Butantã, Jaguaré e Vila São Francisco, sem Mongaguá e Praia Grande.</p>
+      <p class="lead">Casas, apartamentos e terrenos a partir de 30% abaixo da avaliação em São Paulo, Osasco, Carapicuíba, Santana de Parnaíba, Barueri, Cotia, Itapevi, Guarulhos e no litoral (Santos, São Vicente, Bertioga, Guarujá, São Sebastião, Ilhabela, Peruíbe e outras), sem Mongaguá e Praia Grande. Na capital, foco em Pirituba, Butantã, Jaguaré e Vila São Francisco.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="mapbox">
@@ -424,10 +424,10 @@ const CIDADES={
  'carapicuiba':{n:'Carapicuíba',r:'gsp',lat:-23.52,lon:-46.84,esq:1},'santana de parnaiba':{n:'Santana de Parnaíba',r:'gsp',lat:-23.44,lon:-46.92},
  'cotia':{n:'Cotia',r:'gsp',lat:-23.60,lon:-46.92},'barueri':{n:'Barueri',r:'gsp',lat:-23.51,lon:-46.88},'guarulhos':{n:'Guarulhos',r:'gsp',lat:-23.46,lon:-46.53,esq:1},'itapevi':{n:'Itapevi',r:'gsp',lat:-23.55,lon:-46.93,esq:1},
  'ubatuba':{n:'Ubatuba',r:'lit',lat:-23.43,lon:-45.07},'caraguatatuba':{n:'Caraguatatuba',r:'lit',lat:-23.62,lon:-45.41},
- 'ilhabela':{n:'Ilhabela',r:'lit',lat:-23.78,lon:-45.36},'sao sebastiao':{n:'São Sebastião',r:'lit',lat:-23.76,lon:-45.41},
- 'bertioga':{n:'Bertioga',r:'lit',lat:-23.85,lon:-46.14},'guaruja':{n:'Guarujá',r:'lit',lat:-23.99,lon:-46.26},
- 'santos':{n:'Santos',r:'lit',lat:-23.96,lon:-46.33},'sao vicente':{n:'São Vicente',r:'lit',lat:-23.96,lon:-46.39,esq:1},
- 'itanhaem':{n:'Itanhaém',r:'lit',lat:-24.18,lon:-46.79},'peruibe':{n:'Peruíbe',r:'lit',lat:-24.32,lon:-47.0},
+ 'ilhabela':{n:'Ilhabela',r:'lit',lat:-23.78,lon:-45.36,z:1},'sao sebastiao':{n:'São Sebastião',r:'lit',lat:-23.76,lon:-45.41,z:1},
+ 'bertioga':{n:'Bertioga',r:'lit',lat:-23.85,lon:-46.14,z:1},'guaruja':{n:'Guarujá',r:'lit',lat:-23.99,lon:-46.26},
+ 'santos':{n:'Santos',r:'lit',lat:-23.96,lon:-46.33,z:1},'sao vicente':{n:'São Vicente',r:'lit',lat:-23.96,lon:-46.39,esq:1,z:1},
+ 'itanhaem':{n:'Itanhaém',r:'lit',lat:-24.18,lon:-46.79},'peruibe':{n:'Peruíbe',r:'lit',lat:-24.32,lon:-47.0,z:1},
  'iguape':{n:'Iguape',r:'lit',lat:-24.71,lon:-47.55},'ilha comprida':{n:'Ilha Comprida',r:'lit',lat:-24.73,lon:-47.54},
  'cananeia':{n:'Cananéia',r:'lit',lat:-25.01,lon:-47.93}
 };
@@ -477,7 +477,7 @@ const noReg=(i,reg)=>reg==='minhas'?(i.regiao==='gsp'||i.regiao==='lit'):(!reg||
 function opcoesCidade(){
   const reg=$('f-regiao').value,uf=$('f-uf').value;
   const base=IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)),cnt={};base.forEach(i=>cnt[i.cidade]=(cnt[i.cidade]||0)+1);
-  if(!uf||uf==='SP')Object.values(CIDADES).forEach(c=>{if(c.r==='gsp'&&noReg({regiao:c.r},reg))cnt[c.n]??=0});
+  if(!uf||uf==='SP')Object.values(CIDADES).forEach(c=>{if((c.r==='gsp'||c.z)&&noReg({regiao:c.r},reg))cnt[c.n]??=0});
   const cid=Object.keys(cnt).sort((a,b)=>a.localeCompare(b,'pt'));
   const sel=$('f-cidade'),cur=sel.value;
   sel.innerHTML='<option value="">Todas as cidades</option>'+cid.map(c=>`<option value="${esc(c)}">${esc(c)} (${cnt[c]})</option>`).join('');
