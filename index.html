@@ -622,7 +622,7 @@ function renderCarros(){
    <div class="body"><span class="type">Lote ${esc(c.id)} · ${esc(marcaDe(c))}</span><h3>${esc(c.modelo)} ${esc(c.ano)}</h3>
    <div class="prices"><div><div class="aval">FIPE ${brl(c.fipe)}</div><div class="price">${c.lance?brl(c.lance):'Sem lance ainda'}</div></div>${pf?`<span class="dp${pf<=60?' hot':''}">${pf}% da FIPE</span>`:''}</div>
    <div class="pay">${ic('pay')}<span class="pl">Pagamento</span><span class="pc">À vista</span><span class="car-pay">prazo e taxas no lote</span></div>
-   <div class="tags"><span class="t">Monta: ${esc(montaDe(c))}</span>${c.obs?`<span class="t">${esc(c.obs)}</span>`:''}</div>
+   <div class="tags"><span class="t">${c.km!=null?`Km: ${Number(c.km).toLocaleString('pt-BR')}`:'Km não informado'}</span><span class="t">Monta: ${esc(montaDe(c))}</span>${c.obs?`<span class="t">${esc(c.obs)}</span>`:''}</div>
    <a class="btn sm" style="margin-top:auto" href="https://www.copart.com.br/lot/${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Ver lote na Copart</a></div></article>`}).join('')||'<div class="empty">Nenhum carro nesse filtro.</div>';
 }
 
