@@ -503,10 +503,18 @@ function ordenar(r){
 
 function disputa(i){
   if(i.lance>0)return{forte:true,curto:'Em disputa',txt:`Em disputa · maior lance ${brl(i.lance)}${i.nlances?` (${i.nlances} lances)`:''}`};
-  if(i.fonte==='Caixa'&&/licita|venda online/i.test(i.modalidade||'')&&!/direta/i.test(i.modalidade||''))return{forte:false,curto:i.pag&&i.pag.fin?'Disputa provável':'Disputa aberta',txt:i.pag&&i.pag.fin?'Disputa provável: aceita financiamento (a Caixa não mostra os lances)':'Disputa aberta: a Caixa não mostra os lances'};
+  if(i.emDisputa)return{forte:true,curto:'Em disputa',txt:'Em disputa: já recebeu proposta (valor não divulgado)'};
   return null;
 }
-const dispTag=i=>{const d=disputa(i);return d?`<span class="t disp${d.forte?' forte':''}">${ic('down')}${esc(d.txt)}</span>`:''};
+function vendaInfo(i){
+  if(disputa(i)||i.fonte!=='Caixa')return'';
+  const m=i.modalidade||'';
+  if(/direta/i.test(m))return'<span class="t">Compra direta: sem disputa, leva quem fechar primeiro</span>';
+  if(/licita/i.test(m))return'<span class="t">Licitação: propostas fechadas, nenhum lance público</span>';
+  if(/online/i.test(m))return'<span class="t">Venda online: nenhum lance conhecido</span>';
+  return'';
+}
+const dispTag=i=>{const d=disputa(i);return d?`<span class="t disp${d.forte?' forte':''}">${ic('down')}${esc(d.txt)}</span>`:vendaInfo(i)};
 function caixaTag(i){
   if(i.fonte!=='Caixa')return'';
   return {total:'<span class="t g">Caixa paga condomínio e IPTU</span>',condominio:'<span class="t g">Caixa paga condomínio</span>',iptu:'<span class="t g">Caixa paga IPTU</span>',parcial:'<span class="t a">Caixa paga o que passar de 10%</span>'}[i.caixaPaga]||(i.caixaPaga===false?'<span class="t">Dívidas: comprador</span>':'<span class="t">Dívidas: ver na Caixa</span>');
