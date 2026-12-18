@@ -262,7 +262,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
     <div>
       <p class="eyebrow">Seu radar de oportunidades</p>
       <h1 id="hero-h">Imóveis de leilão com grandes descontos nas suas regiões</h1>
-      <p class="lead">Casas, apartamentos e terrenos a partir de 30% abaixo da avaliação em São Paulo, Osasco, Carapicuíba, Santana de Parnaíba, Cotia, Itapevi e no litoral, sem Mongaguá e Praia Grande.</p>
+      <p class="lead">Casas, apartamentos e terrenos a partir de 30% abaixo da avaliação em São Paulo, Osasco, Carapicuíba, Santana de Parnaíba, Barueri, Cotia, Itapevi, Guarulhos e no litoral. Na capital, foco em Pirituba, Butantã, Jaguaré e Vila São Francisco, sem Mongaguá e Praia Grande.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="mapbox">
@@ -279,6 +279,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
       <div class="f"><label for="f-regiao"><svg class="i"><use href="#ic-map"/></svg>Região</label><select id="f-regiao"><option value="minhas">Minhas regiões</option><option value="gsp">Capital e Grande SP</option><option value="lit">Litoral de SP</option><option value="">Todas</option></select></div>
       <div class="f"><label for="f-uf"><svg class="i"><use href="#ic-pin"/></svg>Estado</label><select id="f-uf"><option value="">Todos os estados</option></select></div>
       <div class="f"><label for="f-cidade"><svg class="i"><use href="#ic-pin"/></svg>Cidade</label><select id="f-cidade"><option value="">Todas as cidades</option></select></div>
+      <div class="f"><label for="f-bairro"><svg class="i"><use href="#ic-pin"/></svg>Bairro em São Paulo</label><select id="f-bairro"><option value="">Todos os bairros</option></select></div>
       <div class="f"><label for="f-tipo"><svg class="i"><use href="#ic-house"/></svg>Tipo de imóvel</label><select id="f-tipo"><option value="">Todos os tipos</option><option>Casa</option><option>Apartamento</option><option>Terreno</option></select></div>
       <div class="f"><label for="f-max"><svg class="i"><use href="#ic-tag"/></svg>Preço máximo</label><select id="f-max"><option value="">Sem limite</option><option value="100000">Até R$ 100 mil</option><option value="200000">Até R$ 200 mil</option><option value="300000">Até R$ 300 mil</option><option value="500000">Até R$ 500 mil</option><option value="1000000">Até R$ 1 milhão</option></select></div>
       <div class="f"><label for="f-venda"><svg class="i"><use href="#ic-tag"/></svg>Tipo de venda</label><select id="f-venda"><option value="">Todos</option></select></div>
@@ -421,7 +422,7 @@ const VIEWS=['inicio','mapa','carros','simulador','favoritos','fontes'];
 const CIDADES={
  'sao paulo':{n:'São Paulo',r:'gsp',lat:-23.55,lon:-46.63},'osasco':{n:'Osasco',r:'gsp',lat:-23.53,lon:-46.79},
  'carapicuiba':{n:'Carapicuíba',r:'gsp',lat:-23.52,lon:-46.84,esq:1},'santana de parnaiba':{n:'Santana de Parnaíba',r:'gsp',lat:-23.44,lon:-46.92},
- 'cotia':{n:'Cotia',r:'gsp',lat:-23.60,lon:-46.92},'itapevi':{n:'Itapevi',r:'gsp',lat:-23.55,lon:-46.93,esq:1},
+ 'cotia':{n:'Cotia',r:'gsp',lat:-23.60,lon:-46.92},'barueri':{n:'Barueri',r:'gsp',lat:-23.51,lon:-46.88},'guarulhos':{n:'Guarulhos',r:'gsp',lat:-23.46,lon:-46.53,esq:1},'itapevi':{n:'Itapevi',r:'gsp',lat:-23.55,lon:-46.93,esq:1},
  'ubatuba':{n:'Ubatuba',r:'lit',lat:-23.43,lon:-45.07},'caraguatatuba':{n:'Caraguatatuba',r:'lit',lat:-23.62,lon:-45.41},
  'ilhabela':{n:'Ilhabela',r:'lit',lat:-23.78,lon:-45.36},'sao sebastiao':{n:'São Sebastião',r:'lit',lat:-23.76,lon:-45.41},
  'bertioga':{n:'Bertioga',r:'lit',lat:-23.85,lon:-46.14},'guaruja':{n:'Guarujá',r:'lit',lat:-23.99,lon:-46.26},
@@ -431,6 +432,7 @@ const CIDADES={
  'cananeia':{n:'Cananéia',r:'lit',lat:-25.01,lon:-47.93}
 };
 const EXCLUIR=['mongagua','praia grande'];
+const BAIRROS_SP=['Pirituba','Butantã','Jaguaré','Vila São Francisco'];
 
 function categoria(i){
   if(/judicial|tj|trt|tribunal/i.test(i.vendedor||'')&&!/extra/i.test(i.modalidade||''))return'Judicial';
@@ -474,9 +476,11 @@ function carregar(extra){
 const noReg=(i,reg)=>reg==='minhas'?(i.regiao==='gsp'||i.regiao==='lit'):(!reg||i.regiao===reg);
 function opcoesCidade(){
   const reg=$('f-regiao').value,uf=$('f-uf').value;
-  const cid=[...new Set(IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)).map(i=>i.cidade))].sort((a,b)=>a.localeCompare(b,'pt'));
+  const base=IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)),cnt={};base.forEach(i=>cnt[i.cidade]=(cnt[i.cidade]||0)+1);
+  if(!uf||uf==='SP')Object.values(CIDADES).forEach(c=>{if(c.r==='gsp'&&noReg({regiao:c.r},reg))cnt[c.n]??=0});
+  const cid=Object.keys(cnt).sort((a,b)=>a.localeCompare(b,'pt'));
   const sel=$('f-cidade'),cur=sel.value;
-  sel.innerHTML='<option value="">Todas as cidades</option>'+cid.map(c=>`<option>${esc(c)}</option>`).join('');
+  sel.innerHTML='<option value="">Todas as cidades</option>'+cid.map(c=>`<option value="${esc(c)}">${esc(c)} (${cnt[c]})</option>`).join('');
   sel.value=cid.includes(cur)?cur:'';
 }
 
@@ -487,9 +491,9 @@ const CXP=['total','condominio','iptu'];
 
 function filtrar(ignorar){
   const q=norm($('q').value),reg=$('f-regiao').value,uf=$('f-uf').value,cid=$('f-cidade').value,tipo=$('f-tipo').value,dmin=st.s50?50:+$('f-desc').value,max=+$('f-max').value||Infinity;
-  return IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)&&(!cid||i.cidade===cid)&&(!tipo||i.tipo===tipo)&&(i.desconto==null||i.desconto>=dmin)&&i.preco<=max
+  return IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)&&(!cid||i.cidade===cid)&&(!$('f-bairro').value||i.distrito===$('f-bairro').value)&&(!tipo||i.tipo===tipo)&&(i.desconto==null||i.desconto>=dmin)&&i.preco<=max
     &&(!st.cx||CXP.includes(i.caixaPaga)||i.caixaPaga==='parcial')&&(!st.fin||aceitaPrazo(i))&&(!st.disp||disputa(i))&&temPag(i,$('f-pag').value)&&(!$('f-venda').value||tipoVenda(i)===$('f-venda').value)
-    &&(!q||norm([i.cidade,i.bairro,i.endereco,i.tipo].join(' ')).includes(q))
+    &&(!q||norm([i.cidade,i.distrito,i.bairro,i.endereco,i.tipo].join(' ')).includes(q))
     &&(ignorar==='src'||!st.src||i.vend===st.src)&&(ignorar==='cat'||!st.cat||i.cat===st.cat));
 }
 function ordenar(r){
@@ -568,6 +572,7 @@ function desenhaMapa(lista){
 }
 
 function render(){
+  {const el=$('f-bairro'),cur=el.value,b=IMOVEIS.filter(i=>i.distrito);el.innerHTML='<option value="">Todos os bairros</option>'+BAIRROS_SP.map(d=>`<option value="${d}"${d===cur?' selected':''}>${d} (${b.filter(i=>i.distrito===d&&i.desconto>=30).length})</option>`).join('')}
   {const el=$('f-venda'),cur=el.value,base=IMOVEIS.filter(i=>noReg(i,$('f-regiao').value));el.innerHTML='<option value="">Todos</option>'+TIPOS_VENDA.filter(t=>base.some(i=>tipoVenda(i)===t)).map(t=>`<option${t===cur?' selected':''}>${t}</option>`).join('')}
   $('f-desc-v').textContent=(st.s50?50:$('f-desc').value)+'%';
   const semSrc=filtrar('src'),semCat=filtrar('cat'),r=ordenar(filtrar());
@@ -728,9 +733,9 @@ $('f-50').addEventListener('click',()=>{st.s50=!st.s50;st.limite=12;render()});
 $('f-fin').addEventListener('click',()=>{st.fin=!st.fin;st.limite=12;render()});
 $('f-disp').addEventListener('click',()=>{st.disp=!st.disp;st.limite=12;render()});
 $('mais').addEventListener('click',()=>{st.limite+=12;render()});
-$('limpar').addEventListener('click',()=>{$('f-regiao').value='minhas';$('f-uf').value='';$('f-tipo').value='';$('f-max').value='';$('f-pag').value='';$('f-venda').value='';$('f-desc').value=30;$('q').value='';Object.assign(st,{src:'',cat:'',cx:false,s50:false,fin:false,disp:false,limite:12});opcoesCidade();$('f-cidade').value='';render()});
+$('limpar').addEventListener('click',()=>{$('f-regiao').value='minhas';$('f-uf').value='';$('f-tipo').value='';$('f-max').value='';$('f-pag').value='';$('f-venda').value='';$('f-bairro').value='';$('f-desc').value=30;$('q').value='';Object.assign(st,{src:'',cat:'',cx:false,s50:false,fin:false,disp:false,limite:12});opcoesCidade();$('f-cidade').value='';render()});
 ['f-regiao','f-uf'].forEach(id=>$(id).addEventListener('input',()=>{opcoesCidade();st.limite=12;render()}));
-['f-cidade','f-tipo','f-max','f-pag','f-venda','f-desc','f-ord','q'].forEach(id=>$(id).addEventListener('input',()=>{st.limite=12;render()}));
+['f-bairro','f-cidade','f-tipo','f-max','f-pag','f-venda','f-desc','f-ord','q'].forEach(id=>$(id).addEventListener('input',()=>{st.limite=12;render()}));
 $('simf').addEventListener('input',simular);
 ['c-marca','c-modelo','c-ano','c-monta','c-cond','c-pag'].forEach(id=>$(id).addEventListener('input',renderCarros));
 $('c-limpar').addEventListener('click',()=>{['c-marca','c-modelo','c-ano','c-monta','c-cond','c-pag'].forEach(id=>$(id).value='');st.carro='';renderCarros()});
