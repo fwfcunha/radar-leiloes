@@ -320,7 +320,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
 <section class="view" id="v-carros" hidden>
   <p class="eyebrow">Copart e Superbid</p>
   <h1 class="sm">Carros de leilão: SW4, Corolla Cross e avarias de transporte</h1>
-  <p class="lead">Lances lidos da Copart em 17/12/2026. O percentual compara o lance atual com a tabela FIPE.</p>
+  <p class="lead">Lances lidos da Copart em 17/12/2026 e da Superbid/Sold em 18/12/2026. O percentual compara o lance atual com a tabela FIPE.</p>
   <div class="panel" id="c-busca">
     <div class="ph"><h2>Busca de carros</h2><button class="pill" id="c-limpar" type="button">Limpar filtros</button></div>
     <p class="lbl">Atalhos</p>
@@ -618,12 +618,13 @@ function renderCarros(){
   $('c-mods').innerHTML=ops.map(([k,n])=>`<button class="mod" type="button" aria-pressed="${f===k}" data-carro="${k}">${n}<span>${CARROS.filter(c=>ok(c,k)&&passa(c)).length}</span></button>`).join('');
   $('c-count').textContent=r.length+(r.length===1?' carro encontrado':' carros encontrados');
   $('c-lista').innerHTML=r.map(c=>{const pf=c.fipe&&c.lance?Math.round(c.lance/c.fipe*100):null,av=c.condicao==='Avarias em transporte';
-   return `<article class="card" style="cursor:default">${FOTOS.has('car-'+c.id)?`<div class="cover Copart has-ph">${ph('fotos/car-'+c.id+'.jpg',c.modelo+' '+c.ano)}`:`<div class="cover Copart">${ic('car','i big')}`}<div class="badge"><span class="b${av?' hot':''}">${esc(c.condicao)}</span></div>${c.patio?`<span class="city">${ic('pin')}${esc(c.patio)}</span>`:''}<span class="src-n">Copart</span></div>
+   const fnt=c.fonte||'Copart',fotoR=c.foto&&!/claude/.test(location.hostname)?c.foto:'';
+   return `<article class="card" style="cursor:default">${FOTOS.has('car-'+c.id)?`<div class="cover Copart has-ph">${ph('fotos/car-'+c.id+'.jpg',c.modelo+' '+c.ano)}`:fotoR?`<div class="cover Copart has-ph">${ic('car','i big')}${ph(fotoR,c.modelo+' '+c.ano)}`:`<div class="cover Copart">${ic('car','i big')}`}<div class="badge"><span class="b${av?' hot':''}">${esc(c.condicao)}</span></div>${c.patio?`<span class="city">${ic('pin')}${esc(c.patio)}</span>`:''}<span class="src-n">${esc(fnt)}</span></div>
    <div class="body"><span class="type">Lote ${esc(c.id)} · ${esc(marcaDe(c))}</span><h3>${esc(c.modelo)} ${esc(c.ano)}</h3>
-   <div class="prices"><div><div class="aval">FIPE ${brl(c.fipe)}</div><div class="price">${c.lance?brl(c.lance):'Sem lance ainda'}</div></div>${pf?`<span class="dp${pf<=60?' hot':''}">${pf}% da FIPE</span>`:''}</div>
+   <div class="prices"><div><div class="aval">${c.fipe?'FIPE '+brl(c.fipe):'FIPE não informada'}</div><div class="price">${c.lance?brl(c.lance):'Sem lance ainda'}</div>${c.lanceLabel?`<div class="aval">${esc(c.lanceLabel)}</div>`:''}</div>${pf?`<span class="dp${pf<=60?' hot':''}">${pf}% da FIPE</span>`:''}</div>
    <div class="pay">${ic('pay')}<span class="pl">Pagamento</span><span class="pc">À vista</span><span class="car-pay">prazo e taxas no lote</span></div>
    <div class="tags"><span class="t">${c.km!=null?`Km: ${Number(c.km).toLocaleString('pt-BR')}`:'Km não informado'}</span><span class="t">Monta: ${esc(montaDe(c))}</span>${c.obs?`<span class="t">${esc(c.obs)}</span>`:''}</div>
-   <a class="btn sm" style="margin-top:auto" href="https://www.copart.com.br/lot/${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Ver lote na Copart</a></div></article>`}).join('')||'<div class="empty">Nenhum carro nesse filtro.</div>';
+   <a class="btn sm" style="margin-top:auto" href="${esc(c.url||'https://www.copart.com.br/lot/'+encodeURIComponent(c.id))}" target="_blank" rel="noopener">Ver lote ${fnt==='Copart'?'na Copart':'no '+esc(fnt)}</a></div></article>`}).join('')||'<div class="empty">Nenhum carro nesse filtro.</div>';
 }
 
 let ultimoFoco=null;
