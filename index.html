@@ -281,6 +281,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
       <div class="f"><label for="f-cidade"><svg class="i"><use href="#ic-pin"/></svg>Cidade</label><select id="f-cidade"><option value="">Todas as cidades</option></select></div>
       <div class="f"><label for="f-tipo"><svg class="i"><use href="#ic-house"/></svg>Tipo de imóvel</label><select id="f-tipo"><option value="">Todos os tipos</option><option>Casa</option><option>Apartamento</option><option>Terreno</option></select></div>
       <div class="f"><label for="f-max"><svg class="i"><use href="#ic-tag"/></svg>Preço máximo</label><select id="f-max"><option value="">Sem limite</option><option value="100000">Até R$ 100 mil</option><option value="200000">Até R$ 200 mil</option><option value="300000">Até R$ 300 mil</option><option value="500000">Até R$ 500 mil</option><option value="1000000">Até R$ 1 milhão</option></select></div>
+      <div class="f"><label for="f-venda"><svg class="i"><use href="#ic-tag"/></svg>Tipo de venda</label><select id="f-venda"><option value="">Todos</option></select></div>
       <div class="f"><label for="f-pag"><svg class="i"><use href="#ic-pay"/></svg>Forma de pagamento</label><select id="f-pag"><option value="">Todas</option><option value="vista">À vista, sem parcelar</option><option value="parc">Parcelado</option><option value="fin">Financiamento bancário</option><option value="fgts">Aceita FGTS</option><option value="prazo">Parcelado ou financiado</option></select></div>
       <div class="f"><label for="f-desc"><svg class="i"><use href="#ic-down"/></svg>Desconto mínimo</label><div class="rng"><input type="range" id="f-desc" min="0" max="80" step="5" value="30"><b id="f-desc-v">30%</b></div></div>
     </div>
@@ -487,7 +488,7 @@ const CXP=['total','condominio','iptu'];
 function filtrar(ignorar){
   const q=norm($('q').value),reg=$('f-regiao').value,uf=$('f-uf').value,cid=$('f-cidade').value,tipo=$('f-tipo').value,dmin=st.s50?50:+$('f-desc').value,max=+$('f-max').value||Infinity;
   return IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)&&(!cid||i.cidade===cid)&&(!tipo||i.tipo===tipo)&&(i.desconto==null||i.desconto>=dmin)&&i.preco<=max
-    &&(!st.cx||CXP.includes(i.caixaPaga)||i.caixaPaga==='parcial')&&(!st.fin||aceitaPrazo(i))&&(!st.disp||disputa(i))&&temPag(i,$('f-pag').value)
+    &&(!st.cx||CXP.includes(i.caixaPaga)||i.caixaPaga==='parcial')&&(!st.fin||aceitaPrazo(i))&&(!st.disp||disputa(i))&&temPag(i,$('f-pag').value)&&(!$('f-venda').value||tipoVenda(i)===$('f-venda').value)
     &&(!q||norm([i.cidade,i.bairro,i.endereco,i.tipo].join(' ')).includes(q))
     &&(ignorar==='src'||!st.src||i.vend===st.src)&&(ignorar==='cat'||!st.cat||i.cat===st.cat));
 }
@@ -517,6 +518,9 @@ const pagChips=i=>{const p=i.pag;if(!p)return'<span class="pc">Ver edital</span>
  if(i.fonte==='Caixa'){c.push(`<span class="pc ${p.fgts?'ok':'no'}">FGTS</span>`,`<span class="pc ${p.fin?'ok':'no'}">Financiamento</span>`)}
  return c.join('')};
 const pagLinha=i=>`<div class="pay" aria-label="Forma de pagamento">${ic('pay')}<span class="pl">Pagamento</span>${pagChips(i)}</div>`;
+const tipoVenda=i=>{const m=i.modalidade||'';if(i.fonte==='Caixa'){if(/licita/i.test(m))return'Licitação aberta (Caixa)';if(/sfi|leil/i.test(m))return'Leilão SFI';if(/direta/i.test(m))return'Venda direta online';if(/online/i.test(m))return'Venda online';return'Venda direta'}
+  if(i.cat==='Judicial')return'Leilão judicial';if(i.cat==='Venda direta')return'Venda direta';return'Leilão SFI (extrajudicial)'};
+const TIPOS_VENDA=['Leilão judicial','Leilão SFI (extrajudicial)','Leilão SFI','Licitação aberta (Caixa)','Venda online','Venda direta online','Venda direta'];
 const temPag=(i,f)=>{if(!f)return true;const p=i.pag||{};return f==='vista'?!!p.av&&!/edital/i.test(p.av)&&!p.parc&&!p.fin:f==='parc'?!!p.parc:f==='fin'?!!p.fin:f==='fgts'?!!p.fgts:f==='prazo'?!!(p.parc||p.fin):true};
 const aceitaPrazo=i=>!!(i.pag&&(i.pag.fin||i.pag.parc));
 const capa=i=>i.fonte==='Caixa'||i.fonte==='Zuk'?i.fonte:'Outro';
@@ -564,6 +568,7 @@ function desenhaMapa(lista){
 }
 
 function render(){
+  {const el=$('f-venda'),cur=el.value,base=IMOVEIS.filter(i=>noReg(i,$('f-regiao').value));el.innerHTML='<option value="">Todos</option>'+TIPOS_VENDA.filter(t=>base.some(i=>tipoVenda(i)===t)).map(t=>`<option${t===cur?' selected':''}>${t}</option>`).join('')}
   $('f-desc-v').textContent=(st.s50?50:$('f-desc').value)+'%';
   const semSrc=filtrar('src'),semCat=filtrar('cat'),r=ordenar(filtrar());
   const vs=[...new Set(semSrc.map(i=>i.vend))].sort((a,b)=>a==='Caixa'?-1:b==='Caixa'?1:a.localeCompare(b,'pt'));
@@ -620,7 +625,7 @@ let ultimoFoco=null;
 function abrir(k){
   const i=IMOVEIS.find(x=>x.k===k);if(!i)return;
   if(!$('modal').classList.contains('on'))ultimoFoco=document.activeElement;
-  const ficha=[['Modalidade',i.modalidade||i.cat],['Vendedor',i.vendedor||i.fonte],['Tipo',i.tipo],['Cidade',i.cidade+' · '+i.uf],['Bairro',i.bairro],['Área',i.area?i.area.toLocaleString('pt-BR')+' m²':''],['Quartos',i.quartos],['Preço por m²',i.area?brl(i.preco/i.area):''],['Data do leilão',fmtData(i.data)],['Código',i.id]].filter(x=>x[1]);
+  const ficha=[['Tipo de venda',tipoVenda(i)],['Modalidade',i.modalidade||i.cat],['Vendedor',i.vendedor||i.fonte],['Tipo',i.tipo],['Cidade',i.cidade+' · '+i.uf],['Bairro',i.bairro],['Área',i.area?i.area.toLocaleString('pt-BR')+' m²':''],['Quartos',i.quartos],['Preço por m²',i.area?brl(i.preco/i.area):''],['Data do leilão',fmtData(i.data)],['Código',i.id]].filter(x=>x[1]);
   $('sheet').innerHTML=`<button class="x" type="button" data-close aria-label="Fechar">×</button>
    ${capaImovel(i)}<div class="badge"><span class="b">${esc(i.modalidade||i.cat)}</span></div><span class="city">${ic('pin')}${esc(i.cidade)} · ${esc(i.uf)}</span><span class="src-n">${esc(i.vend)}</span></div>
    <div class="sh">
@@ -723,9 +728,9 @@ $('f-50').addEventListener('click',()=>{st.s50=!st.s50;st.limite=12;render()});
 $('f-fin').addEventListener('click',()=>{st.fin=!st.fin;st.limite=12;render()});
 $('f-disp').addEventListener('click',()=>{st.disp=!st.disp;st.limite=12;render()});
 $('mais').addEventListener('click',()=>{st.limite+=12;render()});
-$('limpar').addEventListener('click',()=>{$('f-regiao').value='minhas';$('f-uf').value='';$('f-tipo').value='';$('f-max').value='';$('f-pag').value='';$('f-desc').value=30;$('q').value='';Object.assign(st,{src:'',cat:'',cx:false,s50:false,fin:false,disp:false,limite:12});opcoesCidade();$('f-cidade').value='';render()});
+$('limpar').addEventListener('click',()=>{$('f-regiao').value='minhas';$('f-uf').value='';$('f-tipo').value='';$('f-max').value='';$('f-pag').value='';$('f-venda').value='';$('f-desc').value=30;$('q').value='';Object.assign(st,{src:'',cat:'',cx:false,s50:false,fin:false,disp:false,limite:12});opcoesCidade();$('f-cidade').value='';render()});
 ['f-regiao','f-uf'].forEach(id=>$(id).addEventListener('input',()=>{opcoesCidade();st.limite=12;render()}));
-['f-cidade','f-tipo','f-max','f-pag','f-desc','f-ord','q'].forEach(id=>$(id).addEventListener('input',()=>{st.limite=12;render()}));
+['f-cidade','f-tipo','f-max','f-pag','f-venda','f-desc','f-ord','q'].forEach(id=>$(id).addEventListener('input',()=>{st.limite=12;render()}));
 $('simf').addEventListener('input',simular);
 ['c-marca','c-modelo','c-ano','c-monta','c-cond','c-pag'].forEach(id=>$(id).addEventListener('input',renderCarros));
 $('c-limpar').addEventListener('click',()=>{['c-marca','c-modelo','c-ano','c-monta','c-cond','c-pag'].forEach(id=>$(id).value='');st.carro='';renderCarros()});
