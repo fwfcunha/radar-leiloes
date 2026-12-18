@@ -135,7 +135,7 @@ select,.num{width:100%;min-height:46px;border:1px solid var(--line);border-radiu
 .paybox ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px}
 .car-pay{font-size:12.5px;color:var(--mute)}
 .t{font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:var(--soft);color:var(--ink)}
-.t.g{background:var(--green-s);color:var(--green)}.t.a{background:var(--amber-s);color:var(--amber)}
+.t.g{background:var(--green-s);color:var(--green)}.t.disp{background:#fde047;color:#422006;display:inline-flex;align-items:center;gap:4px}.t.disp .i{width:13px;height:13px;transform:rotate(180deg)}.t.disp.forte{background:#facc15;box-shadow:0 0 0 2px #ca8a04 inset}.badge .b.disp{background:#facc15;color:#422006}.t.a{background:var(--amber-s);color:var(--amber)}
 .date{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}.date svg.i{width:15px;height:15px}
 .more{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--blue2);font-size:15px;padding-top:6px}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:18px;padding:40px 20px}
@@ -288,6 +288,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
       <button class="pill cx" type="button" id="f-cx" aria-pressed="false">Caixa paga condomínio/IPTU</button>
       <button class="pill" type="button" id="f-50" aria-pressed="false">Só 50% ou mais</button>
       <button class="pill" type="button" id="f-fin" aria-pressed="false">Parcela ou financia</button>
+      <button class="pill" type="button" id="f-disp" aria-pressed="false">Em disputa</button>
     </div>
   </div>
 
@@ -486,7 +487,7 @@ const CXP=['total','condominio','iptu'];
 function filtrar(ignorar){
   const q=norm($('q').value),reg=$('f-regiao').value,uf=$('f-uf').value,cid=$('f-cidade').value,tipo=$('f-tipo').value,dmin=st.s50?50:+$('f-desc').value,max=+$('f-max').value||Infinity;
   return IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)&&(!cid||i.cidade===cid)&&(!tipo||i.tipo===tipo)&&(i.desconto==null||i.desconto>=dmin)&&i.preco<=max
-    &&(!st.cx||CXP.includes(i.caixaPaga)||i.caixaPaga==='parcial')&&(!st.fin||aceitaPrazo(i))&&temPag(i,$('f-pag').value)
+    &&(!st.cx||CXP.includes(i.caixaPaga)||i.caixaPaga==='parcial')&&(!st.fin||aceitaPrazo(i))&&(!st.disp||disputa(i))&&temPag(i,$('f-pag').value)
     &&(!q||norm([i.cidade,i.bairro,i.endereco,i.tipo].join(' ')).includes(q))
     &&(ignorar==='src'||!st.src||i.vend===st.src)&&(ignorar==='cat'||!st.cat||i.cat===st.cat));
 }
@@ -495,6 +496,12 @@ function ordenar(r){
   return r.sort(ord==='preco'?(a,b)=>a.preco-b.preco:ord==='data'?(a,b)=>(a.data||'9').localeCompare(b.data||'9'):ord==='m2'?(a,b)=>m2(a)-m2(b):(a,b)=>(b.desconto||0)-(a.desconto||0));
 }
 
+function disputa(i){
+  if(i.lance>0)return{forte:true,curto:'Em disputa',txt:`Em disputa · maior lance ${brl(i.lance)}${i.nlances?` (${i.nlances} lances)`:''}`};
+  if(i.fonte==='Caixa'&&/licita|venda online/i.test(i.modalidade||'')&&!/direta/i.test(i.modalidade||''))return{forte:false,curto:i.pag&&i.pag.fin?'Disputa provável':'Disputa aberta',txt:i.pag&&i.pag.fin?'Disputa provável: aceita financiamento (a Caixa não mostra os lances)':'Disputa aberta: a Caixa não mostra os lances'};
+  return null;
+}
+const dispTag=i=>{const d=disputa(i);return d?`<span class="t disp${d.forte?' forte':''}">${ic('down')}${esc(d.txt)}</span>`:''};
 function caixaTag(i){
   if(i.fonte!=='Caixa')return'';
   return {total:'<span class="t g">Caixa paga condomínio e IPTU</span>',condominio:'<span class="t g">Caixa paga condomínio</span>',iptu:'<span class="t g">Caixa paga IPTU</span>',parcial:'<span class="t a">Caixa paga o que passar de 10%</span>'}[i.caixaPaga]||(i.caixaPaga===false?'<span class="t">Dívidas: comprador</span>':'<span class="t">Dívidas: ver na Caixa</span>');
@@ -518,7 +525,7 @@ function card(i){
   const hot=(i.desconto||0)>=50;
   return `<article class="card" data-open="${esc(i.k)}" tabindex="0" aria-label="${esc(i.tipo)} em ${esc(i.cidade)}, ${esc(i.desconto)}% de desconto">
    ${capaImovel(i)}
-    <div class="badge"><span class="b">${esc(i.modalidade||i.cat)}</span>${hot?'<span class="b hot">50% ou mais</span>':''}</div>
+    <div class="badge"><span class="b">${esc(i.modalidade||i.cat)}</span>${hot?'<span class="b hot">50% ou mais</span>':''}${disputa(i)?`<span class="b disp">${esc(disputa(i).curto)}</span>`:''}</div>
     <span class="city">${ic('pin')}${esc(i.cidade)} · ${esc(i.uf)}</span><span class="src-n">${esc(i.vend)}</span>
     <button class="fav" type="button" aria-label="Favoritar" aria-pressed="${favs.has(i.k)}" data-fav="${esc(i.k)}"><svg class="i"><use href="#ic-heart"/></svg></button>
    </div>
@@ -529,7 +536,7 @@ function card(i){
     <div class="prices"><div><div class="aval">${i.avaliacao?`${esc(i.avalLabel||'Avaliação')} <s>${brl(i.avaliacao)}</s>`:'Avaliação não informada'}</div><div class="price">${brl(i.preco)}</div></div>${i.desconto!=null?`<span class="dp${hot?' hot':''}">${ic('down')}${esc(i.desconto)}%</span>`:'<span class="dp">sem %</span>'}</div>
     ${pagLinha(i)}
     <div class="feats">${i.quartos?`<span>${ic('bed')}${esc(i.quartos)} ${i.quartos>1?'quartos':'quarto'}</span>`:''}${i.area?`<span>${ic('area')}${esc(i.area.toLocaleString('pt-BR'))} m²</span>`:''}${i.area?`<span>${brl(i.preco/i.area)}/m²</span>`:''}</div>
-    <div class="tags">${caixaTag(i)}${i.obs?`<span class="t">${esc(i.obs)}</span>`:''}</div>
+    <div class="tags">${dispTag(i)}${caixaTag(i)}${i.obs?`<span class="t">${esc(i.obs)}</span>`:''}</div>
     ${i.data?`<div class="date">${ic('cal')}Leilão em ${fmtData(i.data)}</div>`:''}
     <div class="more">Ver detalhes ${ic('arrow')}</div>
    </div></article>`;
@@ -573,7 +580,7 @@ function render(){
   $('stats').innerHTML=`<div class="stat"><b>${mine.length}</b><span>imóveis no seu perfil</span></div><div class="stat r"><b>${mine.filter(i=>i.desconto>=50).length}</b><span>com 50% ou mais</span></div><div class="stat g"><b>${cp}</b><span>Caixa paga dívidas</span></div><div class="stat"><b>${new Set(mine.map(i=>i.cidade)).size}</b><span>cidades</span></div>`;
   $('n-imo').textContent=mine.length;$('n-car').textContent=CARROS.length;$('n-fav').textContent=favs.size||'';
   $('stamp').textContent=stamp;
-  [['f-cx',st.cx],['f-50',st.s50],['f-fin',st.fin]].forEach(([id,v])=>$(id).setAttribute('aria-pressed',v));
+  [['f-cx',st.cx],['f-50',st.s50],['f-fin',st.fin],['f-disp',st.disp]].forEach(([id,v])=>$(id).setAttribute('aria-pressed',v));
   const fv=IMOVEIS.filter(i=>favs.has(i.k));
   $('lista-fav').innerHTML=fv.length?fv.map(card).join(''):'<div class="empty"><b>Nenhum favorito ainda.</b><br>Toque no coração de um imóvel para guardar aqui.</div>';
   renderCarros();
@@ -619,7 +626,7 @@ function abrir(k){
    <div class="sh">
     <div><span class="type">${ic(tipoIc(i.tipo))}${esc(i.tipo)} · ${esc(i.cat)}</span><h2 id="m-h">${esc(i.bairro||i.cidade)}</h2><div class="addr" style="-webkit-line-clamp:4">${esc(i.endereco)}, ${esc(i.cidade)} · ${esc(i.uf)}</div></div>
     <div class="box"><div class="aval">${i.avaliacao?`${esc(i.avalLabel||'Valor de avaliação')} <s>${brl(i.avaliacao)}</s>`:'Valor de avaliação não informado pelo vendedor'}</div><div class="row"><span class="bigv">${brl(i.preco)}</span>${i.desconto!=null?`<span class="dp${i.desconto>=50?' hot':''}">${ic('down')}${esc(i.desconto)}%</span>`:''}</div>
-     <div class="tags" style="margin-top:10px">${caixaTag(i)}${i.obs?`<span class="t">${esc(i.obs)}</span>`:''}</div>
+     <div class="tags" style="margin-top:10px">${dispTag(i)}${caixaTag(i)}${i.obs?`<span class="t">${esc(i.obs)}</span>`:''}</div>
      <div class="acts"><a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">Ver no site ${i.fonte==='Caixa'?'da Caixa':i.fonte==='Banco do Brasil'?'do BB':'do leiloeiro'}</a><a class="btn ghost" href="${gmapsUrl(i)}" target="_blank" rel="noopener">${ic('pin')}Abrir no Google Maps</a><button class="btn ghost" type="button" data-sim="${esc(i.k)}">${ic('calc')}Simular este imóvel</button><button class="btn ghost" type="button" data-fav="${esc(i.k)}" aria-pressed="${favs.has(i.k)}">${ic('heart')}${favs.has(i.k)?'Nos favoritos':'Favoritar'}</button></div></div>
     <div class="box paybox"><h3>${ic('pay')} Forma de pagamento</h3>${pagLinha(i)}<ul>${(i.pag?i.pag.det:['Confira as condições no edital']).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><p class="car-pay" style="margin:8px 0 0">Condições informadas pelo vendedor no site do leilão em 17/12/2026. Confirme no edital antes do lance.</p></div>
     <div class="box"><h3>Ficha do imóvel</h3><div class="kv">${ficha.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div></div>
@@ -714,8 +721,9 @@ document.addEventListener('keydown',e=>{
 $('f-cx').addEventListener('click',()=>{st.cx=!st.cx;st.limite=12;render()});
 $('f-50').addEventListener('click',()=>{st.s50=!st.s50;st.limite=12;render()});
 $('f-fin').addEventListener('click',()=>{st.fin=!st.fin;st.limite=12;render()});
+$('f-disp').addEventListener('click',()=>{st.disp=!st.disp;st.limite=12;render()});
 $('mais').addEventListener('click',()=>{st.limite+=12;render()});
-$('limpar').addEventListener('click',()=>{$('f-regiao').value='minhas';$('f-uf').value='';$('f-tipo').value='';$('f-max').value='';$('f-pag').value='';$('f-desc').value=30;$('q').value='';Object.assign(st,{src:'',cat:'',cx:false,s50:false,fin:false,limite:12});opcoesCidade();$('f-cidade').value='';render()});
+$('limpar').addEventListener('click',()=>{$('f-regiao').value='minhas';$('f-uf').value='';$('f-tipo').value='';$('f-max').value='';$('f-pag').value='';$('f-desc').value=30;$('q').value='';Object.assign(st,{src:'',cat:'',cx:false,s50:false,fin:false,disp:false,limite:12});opcoesCidade();$('f-cidade').value='';render()});
 ['f-regiao','f-uf'].forEach(id=>$(id).addEventListener('input',()=>{opcoesCidade();st.limite=12;render()}));
 ['f-cidade','f-tipo','f-max','f-pag','f-desc','f-ord','q'].forEach(id=>$(id).addEventListener('input',()=>{st.limite=12;render()}));
 $('simf').addEventListener('input',simular);
