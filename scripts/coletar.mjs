@@ -96,8 +96,8 @@ function ofertaParaCarro(o, motivo) {
   const fipe = num((t.match(/FIPE[^\d]{0,40}([\d.]+,\d\d)/i) || [])[1]) || undefined;
   const fim = o.endDate ? new Date(o.endDate) : null;
   return {
-    id: 'sb-' + o.id, fonte: 'Superbid', modelo: o.product.shortDesc.replace(/,? ?Placa.*$/i, '').replace(/^VEÍCULO /i, '').slice(0, 60),
-    ano, condicao: motivo, doc: o.product.judicial ? 'Judicial' : 'Normal', km, fipe, lance: o.price || undefined,
+    id: 'sb-' + o.id, fonte: 'Superbid', modelo: titulo(o.product.shortDesc.replace(/,? ?Placa.*$/i, '').replace(/^VEÍCULO /i, '').replace(/,?\s*(ANO\s*)?\d{4}\/\d{2,4}.*$/i, '').replace(/[\/]/g, ' ').trim()).replace(/\bEv\b/g, 'EV').replace(/\bRs\b/g, 'RS').slice(0, 50),
+    ano, condicao: /SINISTR/i.test(o.product.shortDesc) ? 'Sinistrado' : motivo, doc: o.product.judicial ? 'Judicial' : 'Normal', km, fipe, lance: o.price || undefined,
     lanceLabel: o.totalBids ? `${o.totalBids} lances` : 'Lance inicial, sem lances ainda',
     patio: (o.product.location && o.product.location.city) || '', vendedor: o.seller && o.seller.name,
     obs: fim ? 'Termina ' + fim.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }) : undefined,
