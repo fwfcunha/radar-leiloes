@@ -2,7 +2,7 @@ name: Localizar imóveis no mapa
 on:
   push:
     branches: [main]
-    paths: [dados.js, scripts/geocode.py]
+    paths: [dados.js, dados-auto.js, scripts/geocode.py]
   workflow_dispatch:
 permissions:
   contents: write

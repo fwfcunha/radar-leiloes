@@ -6,7 +6,10 @@ UA = "radar-leiloes/1.0 (github.com/fwfcunha/radar-leiloes)"
 
 def carregar_dados():
     import subprocess
-    js = "global.window={};eval(require('fs').readFileSync('dados.js','utf8'));process.stdout.write(JSON.stringify(window.DADOS_BASE))"
+    js = ("global.window={};const fs=require('fs');eval(fs.readFileSync('dados.js','utf8'));"
+          "if(fs.existsSync('dados-auto.js'))eval(fs.readFileSync('dados-auto.js','utf8'));"
+          "const b=window.DADOS_BASE,a=window.DADOS_AUTO||{imoveis:[]};"
+          "process.stdout.write(JSON.stringify({imoveis:b.imoveis.concat(a.imoveis)}))")
     return json.loads(subprocess.check_output(["node", "-e", js], cwd=ROOT))
 
 def consulta(params):

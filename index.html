@@ -407,7 +407,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-h"><div class="scrim" data-close></div><div class="sheet" id="sheet"></div></div>
 
-<script>/* evita versão antiga em cache: renova a cada 5 minutos */var V=Math.floor(Date.now()/300000);document.write('<script src="dados.js?v='+V+'"><\/script><script src="coords.js?v='+V+'" onerror="window.COORDS={}"><\/script>')</script>
+<script>/* evita versão antiga em cache: renova a cada 5 minutos */var V=Math.floor(Date.now()/300000);document.write('<script src="dados.js?v='+V+'"><\/script><script src="dados-auto.js?v='+V+'" onerror="window.DADOS_AUTO=null"><\/script><script src="coords.js?v='+V+'" onerror="window.COORDS={}"><\/script>')</script>
 <script src="dados-caixa.js" onerror="void 0"></script>
 <script>
 {
@@ -462,11 +462,14 @@ let IMOVEIS=[],CARROS=[],stamp='';
 function carregar(extra){
   const base=window.DADOS_BASE||{imoveis:[],carros:[]};
   const map=new Map();
-  base.imoveis.forEach(x=>{const p=prep(x,'base');if(p)map.set(p.k,p)});
+  const auto=window.DADOS_AUTO,autoCx=auto&&auto.imoveis&&auto.imoveis.length?new Set(auto.imoveis.map(x=>x.id)):null;
+  base.imoveis.forEach(x=>{if(autoCx&&x.fonte==='Caixa'&&!autoCx.has(x.id))return;const p=prep(x,'base');if(p)map.set(p.k,p)});
+  if(autoCx)auto.imoveis.forEach(x=>{const p=prep(x,'auto');if(p){const b=map.get(p.k);map.set(p.k,b?{...b,...p,distrito:p.distrito||b.distrito,quartos:p.quartos||b.quartos}:p)}});
   const ex=extra||window.DADOS_CAIXA;
   if(ex&&ex.imoveis)ex.imoveis.forEach(x=>{const p=prep(x,'coletor');if(p)map.set(p.k,{...map.get(p.k),...p})});
   IMOVEIS=[...map.values()];CARROS=base.carros||[];
-  stamp='Atualizado em '+fmtData(ex&&ex.geradoEm||base.coletadoEm);
+  if(auto&&auto.carros&&auto.carros.length)CARROS=CARROS.filter(c=>c.fonte!=='Superbid').concat(auto.carros)
+  stamp='Atualizado em '+fmtData(ex&&ex.geradoEm||auto&&auto.geradoEm||base.coletadoEm);
   const ufs=[...new Set(IMOVEIS.map(i=>i.uf))].sort();
   const su=$('f-uf'),cu=su.value;
   su.innerHTML='<option value="">Todos os estados</option>'+ufs.map(u=>`<option>${esc(u)}</option>`).join('');
