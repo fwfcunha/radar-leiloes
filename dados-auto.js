@@ -7155,7 +7155,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145260",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET TRACKER 12T A RS, 2025/2026",
+   "modelo": "Chevrolet Tracker 12t A RS",
    "ano": 2026,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7171,7 +7171,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145259",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET SPARK EUV ACTIV (REMARCADO), 2024/2025",
+   "modelo": "Chevrolet Spark Euv Activ (remarcado)",
    "ano": 2025,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7187,7 +7187,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149428",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET SPIN 1.8L AT ACT, 2023/2024",
+   "modelo": "Chevrolet Spin 1.8l At Act",
    "ano": 2024,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7202,7 +7202,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149427",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET ONIX PLUS 10TAT PR2, 2025/2025",
+   "modelo": "Chevrolet Onix Plus 10tat Pr2",
    "ano": 2025,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7218,7 +7218,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145257",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET ONIX PLUS 10TAT PR2 2022/2022",
+   "modelo": "Chevrolet Onix Plus 10tat Pr2",
    "ano": 2022,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7234,7 +7234,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145258",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET BLAZER EV RS, 2023/2024",
+   "modelo": "Chevrolet Blazer EV RS",
    "ano": 2024,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7250,7 +7250,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145256",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET EQUINOX EV, 2024/2024",
+   "modelo": "Chevrolet Equinox EV",
    "ano": 2024,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7266,7 +7266,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149426",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET TRACKER 12T A PR, 2025/2026",
+   "modelo": "Chevrolet Tracker 12t A Pr",
    "ano": 2026,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7282,7 +7282,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149425",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET TRACKER 12T A PR, 2025/2026",
+   "modelo": "Chevrolet Tracker 12t A Pr",
    "ano": 2026,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7298,9 +7298,9 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145255",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET S10 HC DD4A (SINISTRADO), 2022/2023",
+   "modelo": "Chevrolet S10 Hc Dd4a (sinistrado)",
    "ano": 2023,
-   "condicao": "Frota GM",
+   "condicao": "Sinistrado",
    "doc": "Judicial",
    "lance": 110000,
    "lanceLabel": "Lance inicial, sem lances ainda",
@@ -7313,7 +7313,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145254",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET SPIN 18L AT PREMIER, 2024/2025",
+   "modelo": "Chevrolet Spin 18l At Premier",
    "ano": 2025,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7329,7 +7329,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149422",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET MONTANA T A PR, 2023/2024",
+   "modelo": "Chevrolet Montana T A Pr",
    "ano": 2024,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7345,7 +7345,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149424",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET SPIN 18L AT PREMIER, 2023/2024",
+   "modelo": "Chevrolet Spin 18l At Premier",
    "ano": 2024,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7361,7 +7361,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145253",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET S10 LS DS4, 2023/2024",
+   "modelo": "Chevrolet S10 Ls Ds4",
    "ano": 2024,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7377,7 +7377,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149423",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET ONIX PLUS 10TAT PR2, 2025/2025",
+   "modelo": "Chevrolet Onix Plus 10tat Pr2",
    "ano": 2025,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7393,7 +7393,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145252",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET ONIX PLUS 10TAT PR2, 2025/2025",
+   "modelo": "Chevrolet Onix Plus 10tat Pr2",
    "ano": 2025,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7409,7 +7409,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149421",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET ONIX PLUS 10TAT PR2, 2025/2025",
+   "modelo": "Chevrolet Onix Plus 10tat Pr2",
    "ano": 2025,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7425,7 +7425,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149883",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET TRACKER 12T A PR, 2024/2024",
+   "modelo": "Chevrolet Tracker 12t A Pr",
    "ano": 2024,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7441,7 +7441,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149884",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET ONIX PLUS 10TAT PR2, 2025/2025",
+   "modelo": "Chevrolet Onix Plus 10tat Pr2",
    "ano": 2025,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7457,7 +7457,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145687",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET EQUINOX EV, 2024/2024",
+   "modelo": "Chevrolet Equinox EV",
    "ano": 2024,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7473,7 +7473,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145688",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET ONIX 10MT HB, 2025/2026",
+   "modelo": "Chevrolet Onix 10mt Hb",
    "ano": 2026,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7489,7 +7489,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5149882",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET BOLT EUV PREMIER, 2023/2023",
+   "modelo": "Chevrolet Bolt Euv Premier",
    "ano": 2023,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7505,7 +7505,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145690",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET S10 HC DD4A, 2025/2025",
+   "modelo": "Chevrolet S10 Hc Dd4a",
    "ano": 2025,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7521,7 +7521,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145689",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET TRAILBLAZER HC D4A, 2025/2026",
+   "modelo": "Chevrolet Trailblazer Hc D4a",
    "ano": 2026,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7537,7 +7537,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145691",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET TRACKER T A LT, 2022/2023",
+   "modelo": "Chevrolet Tracker T A Lt",
    "ano": 2023,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7553,7 +7553,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145795",
    "fonte": "Superbid",
-   "modelo": "CHEVROLET S10 Z71, 2024/2025",
+   "modelo": "Chevrolet S10 Z71",
    "ano": 2025,
    "condicao": "Frota GM",
    "doc": "Judicial",
@@ -7569,9 +7569,9 @@ window.DADOS_AUTO={
   {
    "id": "sb-5145431",
    "fonte": "Superbid",
-   "modelo": "TOYOTA COROLLA CROSS  ANO 2025/2026  COM REGISTRO DE SINISTR",
+   "modelo": "Toyota Corolla Cross",
    "ano": 2025,
-   "condicao": "Uso normal",
+   "condicao": "Sinistrado",
    "doc": "Judicial",
    "lance": 92000,
    "lanceLabel": "Lance inicial, sem lances ainda",
@@ -7584,7 +7584,7 @@ window.DADOS_AUTO={
   {
    "id": "sb-5085475",
    "fonte": "Superbid",
-   "modelo": "TOYOTA/COROLLA CROSS XRH HYBRID 22/23",
+   "modelo": "Toyota Corolla Cross Xrh Hybrid 22 23",
    "condicao": "Uso normal",
    "doc": "Judicial",
    "lance": 89354.4,
