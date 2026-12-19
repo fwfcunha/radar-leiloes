@@ -1,0 +1,17 @@
+name: Testar fontes
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sonda.yml']
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testar acessos
+        run: |
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          for u in "https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_SP.csv" "https://venda-imoveis.caixa.gov.br/sistema/busca-imovel.asp" "https://leilaomap.com.br/imoveis/sao-paulo/osasco" "https://offer-query.superbid.net/offers/?locale=pt_BR&pageNumber=1&pageSize=1&portalId=%5B2,15%5D&requestOrigin=store&searchType=opened&filter=seller.id:397421" "https://www.portalzuk.com.br/leilao-de-imoveis/r/todos-imoveis/sp/grande-sao-paulo" "https://seuimovelbb.com.br/catalogo/estado/SP"; do
+            code=$(curl -s -o /tmp/o -w '%{http_code}' -A "$UA" -L --max-time 40 "$u"); echo "== $code $(wc -c </tmp/o) $u"; done
+          curl -s -A "$UA" -L https://leilaomap.com.br/imoveis/sao-paulo/osasco -o /tmp/lm.html
+          echo "--- leilaomap"; grep -oE 'src="[^"]+\.js"' /tmp/lm.html | head -10; grep -c '/imovel/' /tmp/lm.html
+          for js in $(grep -oE 'src="[^"]+\.js"' /tmp/lm.html | sed 's/src="//;s/"$//' | head -12); do case $js in http*) u=$js;; *) u="https://leilaomap.com.br$js";; esac; curl -s -A "$UA" "$u" | grep -oE '(https?:)?//[a-zA-Z0-9.-]+\.(supabase\.co|leilaomap\.com\.br)[a-zA-Z0-9/_.-]*|/api/[a-zA-Z0-9/_-]+' | sort -u | head -10; done
