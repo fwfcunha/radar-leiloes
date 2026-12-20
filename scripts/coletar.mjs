@@ -17,10 +17,12 @@ const titulo = s => s.toLowerCase().replace(/(^|\s|\/)(\S)/g, (m, a, b) => a + b
 const MODS = [[/LICITA/, 'Licitação aberta'], [/VENDA DIRETA ONLINE|COMPRA DIRETA/, 'Venda direta online'], [/VENDA ONLINE/, 'Venda online'], [/LEIL/, 'Leilão SFI']];
 
 const NOMES = Object.fromEntries(Object.values(CIDADES).map(n => [n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(), n]));
+const ACENTOS = { Sao: 'São', Joao: 'João', Jose: 'José', Ribeirao: 'Ribeirão', Andre: 'André', Conceicao: 'Conceição', Aracatuba: 'Araçatuba', Taubate: 'Taubaté', Jundiai: 'Jundiaí', Maua: 'Mauá', Guaruja: 'Guarujá', Itanhaem: 'Itanhaém', Peruibe: 'Peruíbe', Mongagua: 'Mongaguá', Sebastiao: 'Sebastião', Carapicuiba: 'Carapicuíba', Parnaiba: 'Parnaíba', Guacu: 'Guaçu', Mirim: 'Mirim', Braganca: 'Bragança', Paulinia: 'Paulínia', Hortolandia: 'Hortolândia', Sumare: 'Sumaré', Limeira: 'Limeira', Marilia: 'Marília', Assis: 'Assis', Botucatu: 'Botucatu', Itu: 'Itu', Tatui: 'Tatuí', Jacarei: 'Jacareí', Guaratingueta: 'Guaratinguetá', Lorena: 'Lorena', Ourinhos: 'Ourinhos', Avare: 'Avaré', Votuporanga: 'Votuporanga', Aracoiaba: 'Araçoiaba', Atibaia: 'Atibaia', Barretos: 'Barretos', Birigui: 'Birigui', Cacapava: 'Caçapava', Cosmopolis: 'Cosmópolis', Embu: 'Embu', Guaracai: 'Guaraçaí', Indaiatuba: 'Indaiatuba', Ilhabela: 'Ilhabela', Itapetininga: 'Itapetininga', Valinhos: 'Valinhos', Vinhedo: 'Vinhedo', Sertaozinho: 'Sertãozinho', Jaboticabal: 'Jaboticabal', Bebedouro: 'Bebedouro', Lencois: 'Lençóis', Pirassununga: 'Pirassununga', Santa: 'Santa', Barbara: 'Bárbara', Mogi: 'Mogi', Paulo: 'Paulo', Caraguatatuba: 'Caraguatatuba', Cubatao: 'Cubatão', Taboao: 'Taboão', Poa: 'Poá', Cajamar: 'Cajamar', Aruja: 'Arujá', Itaquaquecetuba: 'Itaquaquecetuba', Ribeirao: 'Ribeirão', Pires: 'Pires', Varzea: 'Várzea', Mairipora: 'Mairiporã', Aguas: 'Águas', Lindoia: 'Lindóia', Socorro: 'Socorro', Itatiba: 'Itatiba', Nova: 'Nova', Odessa: 'Odessa', Americana: 'Americana', Leme: 'Leme', Araras: 'Araras', Rio: 'Rio', Claro: 'Claro' };
+const acentuar = n => n.split(' ').map(w => ACENTOS[w] || w).join(' ');
 function cidadeDoCard(t) {
   const c = (t.match(/CEP: [\d-]+, (.+?) - SAO PAULO/) || [])[1];
   if (!c) return null;
-  return NOMES[c.trim()] || titulo(c.trim());
+  return NOMES[c.trim()] || acentuar(titulo(c.trim()));
 }
 function cardParaImovel(id, t, cidadeLista) {
   const cidade = cidadeDoCard(t) || cidadeLista;
