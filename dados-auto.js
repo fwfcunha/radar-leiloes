@@ -6756,6 +6756,75 @@ window.DADOS_AUTO={
    "obs": "Venda online em andamento"
   },
   {
+   "id": "00000010208099",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Terreno",
+   "cidade": "Embu das Artes",
+   "bairro": "Jardim Santa Rita",
+   "endereco": "Rua Peroba, Sn Qd 3, Lt A",
+   "preco": 671659.23,
+   "avaliacao": 1200000,
+   "area": 4617,
+   "modalidade": "Venda direta online",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   }
+  },
+  {
+   "id": "01600000198408",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Embu das Artes",
+   "bairro": "Jardim Itatiaia",
+   "endereco": "Alameda Harpia, 645 Quadra e Lotes 04 e Parte do Lote 05",
+   "preco": 1476657.23,
+   "avaliacao": 2317000,
+   "area": 589.11,
+   "quartos": 8,
+   "modalidade": "Licitação aberta",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": true,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita financiamento da Caixa"
+    ]
+   },
+   "data": "2027-01-08"
+  },
+  {
+   "id": "01555531877676",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Embu das Artes",
+   "bairro": "Jardim Vista Alegre",
+   "endereco": "Avenida Dona Cesaria Camargo de Oliveira, 314 Ap. 133",
+   "preco": 164047.27,
+   "avaliacao": 257404.03,
+   "area": 50.85,
+   "quartos": 2,
+   "modalidade": "Licitação aberta",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-13"
+  },
+  {
    "id": "01444420766130",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
