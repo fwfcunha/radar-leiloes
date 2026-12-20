@@ -262,7 +262,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
     <div>
       <p class="eyebrow">Seu radar de oportunidades</p>
       <h1 id="hero-h">Imóveis de leilão com grandes descontos nas suas regiões</h1>
-      <p class="lead">Casas, apartamentos e terrenos a partir de 30% abaixo da avaliação em São Paulo, Osasco, Carapicuíba, Santana de Parnaíba, Barueri, Cotia, Itapevi, Embu das Artes, Itapecerica da Serra, Guarulhos e no litoral (Santos, São Vicente, Bertioga, Guarujá, São Sebastião, Ilhabela, Peruíbe e outras), sem Mongaguá e Praia Grande. Na capital, foco em Pirituba, Butantã, Jaguaré e Vila São Francisco.</p>
+      <p class="lead">Casas, apartamentos e terrenos a partir de 30% abaixo da avaliação em São Paulo, Osasco, Carapicuíba, Santana de Parnaíba, Barueri, Cotia, Itapevi, Jandira, Embu das Artes, Itapecerica da Serra, Diadema, Guarulhos e no litoral (Santos, São Vicente, Bertioga, Guarujá, São Sebastião, Ilhabela, Peruíbe e outras), sem Mongaguá e Praia Grande. Na capital, foco em Pirituba, Butantã, Jaguaré e Vila São Francisco.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="mapbox">
@@ -422,7 +422,7 @@ const VIEWS=['inicio','mapa','carros','simulador','favoritos','fontes'];
 const CIDADES={
  'sao paulo':{n:'São Paulo',r:'gsp',lat:-23.55,lon:-46.63},'osasco':{n:'Osasco',r:'gsp',lat:-23.53,lon:-46.79},
  'carapicuiba':{n:'Carapicuíba',r:'gsp',lat:-23.52,lon:-46.84,esq:1},'santana de parnaiba':{n:'Santana de Parnaíba',r:'gsp',lat:-23.44,lon:-46.92},
- 'cotia':{n:'Cotia',r:'gsp',lat:-23.60,lon:-46.92},'barueri':{n:'Barueri',r:'gsp',lat:-23.51,lon:-46.88},'guarulhos':{n:'Guarulhos',r:'gsp',lat:-23.46,lon:-46.53,esq:1},'itapecerica da serra':{n:'Itapecerica da Serra',r:'gsp',lat:-23.72,lon:-46.85},'embu das artes':{n:'Embu das Artes',r:'gsp',lat:-23.65,lon:-46.85,esq:1},'embu':{n:'Embu das Artes',r:'gsp',lat:-23.65,lon:-46.85,esq:1},'itapevi':{n:'Itapevi',r:'gsp',lat:-23.55,lon:-46.93,esq:1},
+ 'cotia':{n:'Cotia',r:'gsp',lat:-23.60,lon:-46.92},'barueri':{n:'Barueri',r:'gsp',lat:-23.51,lon:-46.88},'guarulhos':{n:'Guarulhos',r:'gsp',lat:-23.46,lon:-46.53,esq:1},'itapecerica da serra':{n:'Itapecerica da Serra',r:'gsp',lat:-23.72,lon:-46.85},'embu das artes':{n:'Embu das Artes',r:'gsp',lat:-23.65,lon:-46.85,esq:1},'embu':{n:'Embu das Artes',r:'gsp',lat:-23.65,lon:-46.85,esq:1,alias:1},'diadema':{n:'Diadema',r:'gsp',lat:-23.69,lon:-46.62},'jandira':{n:'Jandira',r:'gsp',lat:-23.53,lon:-46.90},'itapevi':{n:'Itapevi',r:'gsp',lat:-23.55,lon:-46.93,esq:1},
  'ubatuba':{n:'Ubatuba',r:'lit',lat:-23.43,lon:-45.07},'caraguatatuba':{n:'Caraguatatuba',r:'lit',lat:-23.62,lon:-45.41},
  'ilhabela':{n:'Ilhabela',r:'lit',lat:-23.78,lon:-45.36,z:1},'sao sebastiao':{n:'São Sebastião',r:'lit',lat:-23.76,lon:-45.41,z:1},
  'bertioga':{n:'Bertioga',r:'lit',lat:-23.85,lon:-46.14,z:1},'guaruja':{n:'Guarujá',r:'lit',lat:-23.99,lon:-46.26},
@@ -574,6 +574,7 @@ function desenhaMapa(lista){
   s+=`<text x="${oc[0]}" y="${oc[1]}" style="fill:var(--mute);font-weight:500">Oceano Atlântico</text>`;
   s+=`<rect x="14" y="14" width="300" height="160" rx="12" style="fill:var(--panel);stroke:var(--line)"/><text x="28" y="36" style="fill:var(--mute)">Capital e Grande SP</text>`;
   Object.values(CIDADES).forEach(c=>{
+    if(c.alias)return;
     const l=por[c.n]||[];const [x,y]=c.r==='gsp'?pin(c.lat,c.lon):px(c.lat,c.lon);
     if(!l.length){s+=`<circle cx="${x}" cy="${y}" r="3" style="fill:var(--mute);opacity:.35"/>`;return}
     const mx=Math.max(...l.map(i=>i.desconto||0)),r=7+Math.sqrt(l.length)*3,col=mx>=50?'#d1243b':'#1d5bd8';

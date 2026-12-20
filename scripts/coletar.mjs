@@ -5,12 +5,12 @@ import fs from 'node:fs';
 
 const CIDADES = {
   'sao-paulo': 'São Paulo', 'osasco': 'Osasco', 'carapicuiba': 'Carapicuíba', 'santana-de-parnaiba': 'Santana de Parnaíba',
-  'cotia': 'Cotia', 'itapevi': 'Itapevi', 'barueri': 'Barueri', 'guarulhos': 'Guarulhos', 'itapecerica-da-serra': 'Itapecerica da Serra', 'embu-das-artes': 'Embu das Artes',
+  'cotia': 'Cotia', 'itapevi': 'Itapevi', 'barueri': 'Barueri', 'guarulhos': 'Guarulhos', 'itapecerica-da-serra': 'Itapecerica da Serra', 'embu-das-artes': 'Embu das Artes', 'diadema': 'Diadema', 'jandira': 'Jandira',
   'peruibe': 'Peruíbe', 'sao-sebastiao': 'São Sebastião', 'ilhabela': 'Ilhabela', 'santos': 'Santos', 'sao-vicente': 'São Vicente',
   'bertioga': 'Bertioga', 'guaruja': 'Guarujá', 'ubatuba': 'Ubatuba', 'caraguatatuba': 'Caraguatatuba', 'itanhaem': 'Itanhaém',
 };
 const DISTRITOS = [['Pirituba', /PIRITUBA/], ['Butantã', /BUTANT/], ['Jaguaré', /JAGUAR/], ['Vila São Francisco', /S(AO|ÃO) FRANCISCO/]];
-const DESC_MIN = 30;
+const DESC_MIN = 0; // traz tudo; o site filtra por desconto (padrão 30%)
 const hoje = new Date().toISOString().slice(0, 10);
 const num = s => s ? +s.replace(/\./g, '').replace(',', '.') : 0;
 const titulo = s => s.toLowerCase().replace(/(^|\s|\/)(\S)/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E)\b/g, w => w.toLowerCase());

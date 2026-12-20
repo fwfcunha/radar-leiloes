@@ -35,10 +35,16 @@ def main():
         t = saida_p.read_text(encoding="utf-8")
         antigos = json.loads(t[t.index("{"): t.rindex("}") + 1])
     coords = {}
+    novos, MAX_NOVOS, cache = 0, 250, {}
     for i in dados["imoveis"]:
         k = i["id"]
         if k in antigos:
             coords[k] = antigos[k]; continue
+        if k in coords:
+            continue
+        novos += 1
+        if novos > MAX_NOVOS:
+            continue  # o resto fica para a próxima execução
         cidade, bairro = i.get("cidade", ""), i.get("bairro", "")
         com_num, so_rua = limpar_rua(i.get("endereco", ""))
         generica = re.match(r"(rua|avenida|av\.?)\s+\d+\b", so_rua, re.I)
@@ -51,6 +57,11 @@ def main():
             ("cidade", {"city": cidade, "state": "São Paulo"}),
         ]
         for prec, p in tentativas:
+            ck = json.dumps(p, sort_keys=True) if prec in ("bairro", "cidade") else None
+            if ck and ck in cache:
+                r = cache[ck]
+                if r: coords[k] = {**r, "prec": prec}; break
+                continue
             try:
                 r = consulta(p)
             except Exception as e:
@@ -59,7 +70,10 @@ def main():
                 if prec == "numero" and not (r.get("addresstype") in ("building", "house") or r.get("display_name", "")[:1].isdigit() or r.get("address", {}).get("house_number")):
                     prec = "rua"
                 coords[k] = {"lat": round(float(r["lat"]), 6), "lng": round(float(r["lon"]), 6), "prec": prec}
+                if ck: cache[ck] = {"lat": coords[k]["lat"], "lng": coords[k]["lng"]}
                 print(k, prec, r.get("display_name", "")[:90]); break
+            elif ck:
+                cache[ck] = None
     saida_p.write_text("window.COORDS=" + json.dumps(coords, ensure_ascii=False, indent=0) + ";\n", encoding="utf-8")
 
 if __name__ == "__main__":
