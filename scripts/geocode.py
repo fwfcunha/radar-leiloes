@@ -35,7 +35,7 @@ def main():
         t = saida_p.read_text(encoding="utf-8")
         antigos = json.loads(t[t.index("{"): t.rindex("}") + 1])
     coords = {}
-    novos, MAX_NOVOS, cache = 0, 250, {}
+    novos, MAX_NOVOS, cache = 0, 600, {}
     for i in dados["imoveis"]:
         k = i["id"]
         if k in antigos:

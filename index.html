@@ -262,7 +262,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px}
     <div>
       <p class="eyebrow">Seu radar de oportunidades</p>
       <h1 id="hero-h">Imóveis de leilão com grandes descontos nas suas regiões</h1>
-      <p class="lead">Casas, apartamentos e terrenos a partir de 30% abaixo da avaliação em São Paulo, Osasco, Carapicuíba, Santana de Parnaíba, Barueri, Cotia, Itapevi, Jandira, Embu das Artes, Itapecerica da Serra, Diadema, Guarulhos e no litoral (Santos, São Vicente, Bertioga, Guarujá, São Sebastião, Ilhabela, Peruíbe e outras), sem Mongaguá e Praia Grande. Na capital, foco em Pirituba, Butantã, Jaguaré e Vila São Francisco.</p>
+      <p class="lead">Casas, apartamentos e terrenos de todo o estado de SP, com foco em São Paulo, Osasco, Carapicuíba, Santana de Parnaíba, Barueri, Cotia, Itapevi, Jandira, Embu das Artes, Itapecerica da Serra, Diadema, Guarulhos e o litoral (Santos, São Vicente, Bertioga, Guarujá, São Sebastião, Ilhabela, Peruíbe e outras), sem Mongaguá e Praia Grande. Na capital, foco em Pirituba, Butantã, Jaguaré e Vila São Francisco.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="mapbox">
@@ -495,7 +495,7 @@ const CXP=['total','condominio','iptu'];
 
 function filtrar(ignorar){
   const q=norm($('q').value),reg=$('f-regiao').value,uf=$('f-uf').value,cid=$('f-cidade').value,tipo=$('f-tipo').value,dmin=st.s50?50:+$('f-desc').value,max=+$('f-max').value||Infinity;
-  return IMOVEIS.filter(i=>noReg(i,reg)&&(!uf||i.uf===uf)&&(!cid||i.cidade===cid)&&(!$('f-bairro').value||i.distrito===$('f-bairro').value)&&(!tipo||i.tipo===tipo)&&(i.desconto==null||i.desconto>=dmin||(i.emDisputa&&!st.s50))&&i.preco<=max
+  return IMOVEIS.filter(i=>(noReg(i,reg)||(st.disp&&i.uf==='SP'))&&(!uf||i.uf===uf)&&(!cid||i.cidade===cid)&&(!$('f-bairro').value||i.distrito===$('f-bairro').value)&&(!tipo||i.tipo===tipo)&&(i.desconto==null||i.desconto>=dmin||(i.emDisputa&&!st.s50))&&i.preco<=max
     &&(!st.cx||CXP.includes(i.caixaPaga)||i.caixaPaga==='parcial')&&(!st.fin||aceitaPrazo(i))&&(!st.disp||disputa(i))&&temPag(i,$('f-pag').value)&&(!$('f-venda').value||tipoVenda(i)===$('f-venda').value)
     &&(!q||norm([i.cidade,i.distrito,i.bairro,i.endereco,i.tipo].join(' ')).includes(q))
     &&(ignorar==='src'||!st.src||i.vend===st.src)&&(ignorar==='cat'||!st.cat||i.cat===st.cat));

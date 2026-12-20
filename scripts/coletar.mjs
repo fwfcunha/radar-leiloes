@@ -16,7 +16,15 @@ const num = s => s ? +s.replace(/\./g, '').replace(',', '.') : 0;
 const titulo = s => s.toLowerCase().replace(/(^|\s|\/)(\S)/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E)\b/g, w => w.toLowerCase());
 const MODS = [[/LICITA/, 'Licitação aberta'], [/VENDA DIRETA ONLINE|COMPRA DIRETA/, 'Venda direta online'], [/VENDA ONLINE/, 'Venda online'], [/LEIL/, 'Leilão SFI']];
 
-function cardParaImovel(id, t, cidade) {
+const NOMES = Object.fromEntries(Object.values(CIDADES).map(n => [n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(), n]));
+function cidadeDoCard(t) {
+  const c = (t.match(/CEP: [\d-]+, (.+?) - SAO PAULO/) || [])[1];
+  if (!c) return null;
+  return NOMES[c.trim()] || titulo(c.trim());
+}
+function cardParaImovel(id, t, cidadeLista) {
+  const cidade = cidadeDoCard(t) || cidadeLista;
+  if (!cidade) return null;
   const tipoM = t.match(/— SP (APARTAMENTO|CASA|SOBRADO|TERRENO)/); if (!tipoM) return null;
   const av = num((t.match(/Avaliação: R\$ ([\d.,]+)/) || [])[1]);
   const pr = num((t.match(/Avaliação: R\$ [\d.,]+ R\$ ([\d.,]+)/) || [])[1]);
@@ -52,19 +60,19 @@ function cardParaImovel(id, t, cidade) {
 async function coletarLeilaoMap(browser) {
   const page = await browser.newPage();
   const imoveis = new Map(), resumo = {};
-  for (const [slug, cidade] of Object.entries(CIDADES)) {
+  for (const [slug, cidade] of [['', 'Estado de SP']]) {
     try {
-      await page.goto(`https://leilaomap.com.br/imoveis/sao-paulo/${slug}`, { waitUntil: 'networkidle', timeout: 60000 });
+      await page.goto(`https://leilaomap.com.br/imoveis/sao-paulo${slug ? '/' + slug : ''}`, { waitUntil: 'networkidle', timeout: 60000 });
       await page.waitForTimeout(2500);
       let n = 0;
-      for (let pg = 0; pg < 120; pg++) {
+      for (let pg = 0; pg < 600; pg++) {
         const cards = await page.$$eval('a[href*="/imovel/"]', as => as.map(a => {
           const c = a.closest('article,li,[class*="card"]') || a;
           return [(a.getAttribute('href').match(/(\d{11,14})/) || [])[1], c.innerText.replace(/\s+/g, ' ')];
         }));
         for (const [id, t] of cards) {
           if (!id) continue; n++;
-          const o = cardParaImovel(id, t, cidade);
+          const o = cardParaImovel(id, t, null);
           if (o) imoveis.set(id, o);
         }
         const prox = page.locator('button', { hasText: /^Próximo$/ });
@@ -126,5 +134,5 @@ const saida = { geradoEm: hoje, imoveis: lm.imoveis, carros: cr.carros };
 console.log('Cartões lidos por cidade:', JSON.stringify(lm.resumo));
 console.log(`Imóveis aproveitados: ${lm.imoveis.length} (em disputa: ${lm.imoveis.filter(i => i.emDisputa).length}). Carros: ${cr.carros.length} (GM: ${cr.gm}).`);
 const okCidades = Object.values(lm.resumo).filter(v => typeof v === 'number' && v > 0).length;
-if (okCidades < 3) { console.log('Poucas cidades lidas, mantendo o arquivo anterior.'); process.exit(0); }
-fs.writeFileSync('dados-auto.js', '// Gerado automaticamente por scripts/coletar.mjs\nwindow.DADOS_AUTO=' + JSON.stringify(saida, null, 1) + ';\n');
+if (lm.imoveis.length < 200) { console.log('Poucas cidades lidas, mantendo o arquivo anterior.'); process.exit(0); }
+fs.writeFileSync('dados-auto.js', '// Gerado automaticamente por scripts/coletar.mjs\nwindow.DADOS_AUTO=' + JSON.stringify(saida) + ';\n');
