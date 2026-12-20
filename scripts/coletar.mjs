@@ -5,7 +5,7 @@ import fs from 'node:fs';
 
 const CIDADES = {
   'sao-paulo': 'São Paulo', 'osasco': 'Osasco', 'carapicuiba': 'Carapicuíba', 'santana-de-parnaiba': 'Santana de Parnaíba',
-  'cotia': 'Cotia', 'itapevi': 'Itapevi', 'barueri': 'Barueri', 'guarulhos': 'Guarulhos',
+  'cotia': 'Cotia', 'itapevi': 'Itapevi', 'barueri': 'Barueri', 'guarulhos': 'Guarulhos', 'itapecerica-da-serra': 'Itapecerica da Serra', 'embu-das-artes': 'Embu das Artes',
   'peruibe': 'Peruíbe', 'sao-sebastiao': 'São Sebastião', 'ilhabela': 'Ilhabela', 'santos': 'Santos', 'sao-vicente': 'São Vicente',
   'bertioga': 'Bertioga', 'guaruja': 'Guarujá', 'ubatuba': 'Ubatuba', 'caraguatatuba': 'Caraguatatuba', 'itanhaem': 'Itanhaém',
 };
