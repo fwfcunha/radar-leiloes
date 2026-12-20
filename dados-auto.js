@@ -873,6 +873,1403 @@ window.DADOS_AUTO={
    }
   },
   {
+   "id": "08787713270695",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Arpoador",
+   "endereco": "Rua Adherbal Stresser, 247 Ap. 101 Tr 03",
+   "preco": 240000,
+   "avaliacao": 240000,
+   "area": 41.49,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787710110441",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Gleba do Pessego",
+   "endereco": "Rua Sho Yoshioka, 459 Ap. 1105 Pav 11 Torre 01 His 1 Itaquera",
+   "preco": 197000,
+   "avaliacao": 197000,
+   "area": 44.74,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787710515026",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Centro",
+   "endereco": "Rua Maua, 266 Ap. 201 Torre 02",
+   "preco": 352000,
+   "avaliacao": 352000,
+   "area": 49.65,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787709919267",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Carmosina",
+   "endereco": "Rua Sho Yoshioka, 524 Ap. A02 Pav Inferior Torre 01",
+   "preco": 209000,
+   "avaliacao": 209000,
+   "area": 48.39,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "01555500465015",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Santana",
+   "endereco": "R de Estoril Rua Voluntarios da Patria, 2840 Ap. 07-a, Gm-51",
+   "preco": 693000,
+   "avaliacao": 693000,
+   "area": 121.19,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "01444405327490",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Leopoldina",
+   "endereco": "R Rua Mergenthaler, 345 Ap. 242 Torre B Deposito 71b",
+   "preco": 1920000,
+   "avaliacao": 1920000,
+   "area": 138.94,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787707060366",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Taquaral",
+   "endereco": "Rua Jose Jardim da Silveira, 95 Ap. 202 2º Pv",
+   "preco": 350000,
+   "avaliacao": 350000,
+   "area": 34.15,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787712092300",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Sao Saverio",
+   "endereco": "Avenida dos Ourives, 951 Ap. 23 Pav 2 Bl 01",
+   "preco": 220000,
+   "avaliacao": 220000,
+   "area": 42.1,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08787715120984",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Casa Verde Alta",
+   "endereco": "Rua Domiciano Ribeiro, 165 Ap. 812 Pav 8 44 Subdistrito Limao",
+   "preco": 174000,
+   "avaliacao": 174000,
+   "area": 16.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "01444403459535",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Lourdes",
+   "endereco": "Rua Luis Augusto Paschoal, 111 Lt 10, Qd 06-a",
+   "preco": 560000,
+   "avaliacao": 560000,
+   "area": 284,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "01555521489525",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Loteamento City Jaragua",
+   "endereco": "Avenida Nelson Palma Travassos, 270 Ap. 21 Torre 03",
+   "preco": 430000,
+   "avaliacao": 430000,
+   "area": 67.17,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08555520306727",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Loteamento City Jaragua",
+   "endereco": "Avenida Nelson Palma Travassos, 270 Ap. 47 Torre 02 Edificio Murat",
+   "preco": 396000,
+   "avaliacao": 396000,
+   "area": 67.17,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787715397200",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Avenida Presidente Wilson, 620 Ap. 605 Tr 01 St 01 Subcond 01",
+   "preco": 320000,
+   "avaliacao": 320000,
+   "area": 33.88,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787709734038",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Gleba do Pessego",
+   "endereco": "Rua Sho Yoshioka, 511 Ap. 1107 Torre 2",
+   "preco": 236000,
+   "avaliacao": 236000,
+   "area": 44.74,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787715520079",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Fanganiello",
+   "endereco": "Rua Inacio de Oliveira Campos, 550 Ap. 402 Tr 03",
+   "preco": 207000,
+   "avaliacao": 207000,
+   "area": 34.72,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787712794690",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Sao Luis",
+   "endereco": "Rua Jorge Fares, 178 Ap. 1212 Torre 03",
+   "preco": 214095.36,
+   "avaliacao": 214095.36,
+   "area": 33.72,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787711739343",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Avenida Presidente Wilson, 620 Ap. 404 Torre 02",
+   "preco": 326062.68,
+   "avaliacao": 326062.68,
+   "area": 36.09,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "01555516205646",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Paulo",
+   "bairro": "Vila Nova Carolina",
+   "endereco": "Rua Igarite, 820 Lt 04",
+   "preco": 737000,
+   "avaliacao": 737000,
+   "area": 186,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08444415667039",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Tiradentes",
+   "endereco": "Rua Varzea Nova, 192 Ap. 44-a",
+   "preco": 191100,
+   "avaliacao": 191100,
+   "area": 42.28,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787711125272",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "29°subd Santo Amaro",
+   "endereco": "Rua Dom Salomao Ferraz, 4 Ap. 63 Pav06 Subcond01 Bl01",
+   "preco": 360297.11,
+   "avaliacao": 360297.11,
+   "area": 42.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08787716347354",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Veleiros",
+   "endereco": "Rua Canes, 68 Ap. 13 Subcond 03 Bl 01",
+   "preco": 291970,
+   "avaliacao": 291970,
+   "area": 33.19,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08555524203299",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Saude",
+   "endereco": "Rua Giacomo Cozzarelli, 250 Ap. 62 Tipo A2 Pav 6 Ed Palmeiras Bl B",
+   "preco": 205000,
+   "avaliacao": 205000,
+   "area": 47.04,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08023700880464",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Conjunto Residencial Jose Bonifacio",
+   "endereco": "Avinas Ii Rua Bernardo Leon, 84 Ap. 22-a",
+   "preco": 175000,
+   "avaliacao": 175000,
+   "area": 42.67,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "01026841600588",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Paulo",
+   "bairro": "Jaragua",
+   "endereco": "Rua Professor Nobil Marcacini, 39 Casa 32",
+   "preco": 453000,
+   "avaliacao": 453000,
+   "area": 67.78,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787718152453",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Palmeiras",
+   "endereco": "Rua Jose Benedito Mari, 30 Ap. 1607 Bl 01",
+   "preco": 245000,
+   "avaliacao": 245000,
+   "area": 31.42,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-11",
+   "distrito": "Pirituba"
+  },
+  {
+   "id": "08787711295976",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Andrade",
+   "endereco": "Rua Dom Salomao Ferraz, 04 Ap. 04 Subcondominio 02 Bl 02",
+   "preco": 354918.19,
+   "avaliacao": 354918.19,
+   "area": 43.31,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787716101754",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Colonial",
+   "endereco": "Rua Andre de Almeida, 2665 Ap. 806 Torre 01",
+   "preco": 267500,
+   "avaliacao": 267500,
+   "area": 34.19,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787707155456",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cangaiba",
+   "endereco": "Avenida Cangaiba, 3734 Ap. 101 Torre A",
+   "preco": 241638.66,
+   "avaliacao": 241638.66,
+   "area": 33.36,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787709919100",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Carmozina",
+   "endereco": "Rua Sho Yoshioka, 459 Ap. 808 Torre 02 His 1",
+   "preco": 200000,
+   "avaliacao": 200000,
+   "area": 44.74,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787714726110",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Paraisopolis",
+   "endereco": "Rua Leandro Teixeira, 115 Ap. 208 Qd M",
+   "preco": 245000,
+   "avaliacao": 245000,
+   "area": 35.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08555535877288",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Matilde",
+   "endereco": "Avenida Olga Fadel Abarca, 350 Ap. 1206",
+   "preco": 255000,
+   "avaliacao": 255000,
+   "area": 32.39,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787708528116",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianases",
+   "endereco": "Rua Agrimensor Sugaya, 1200 Ap. 63 Bl 05",
+   "preco": 274000,
+   "avaliacao": 274000,
+   "area": 48.77,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787709795916",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Chabilandia",
+   "endereco": "Rua Cruz do Espirito Santo, 528 Ap. 604 Pav 06 Bl 01",
+   "preco": 194000,
+   "avaliacao": 194000,
+   "area": 41.56,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "01404855000710",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Santa Clara",
+   "endereco": "Rua Val de Palmas, 179 Ap. 71 Torre 01",
+   "preco": 360000,
+   "avaliacao": 360000,
+   "area": 47.5,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787713855693",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Sao Luis",
+   "endereco": "Rua Jorge Fares, 178 Ap. 503 Subcond Griffe Clube 2 Tr 4 B",
+   "preco": 317000,
+   "avaliacao": 317000,
+   "area": 37.36,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08444401370098",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Liberdade",
+   "endereco": "Praca Ministro Costa Manso, 12 Ap. 701",
+   "preco": 140000,
+   "avaliacao": 140000,
+   "area": 24.49,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "01555511368032",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Aeroporto",
+   "endereco": "Rua Guaninas, 27 Parte Lts 37 e 38 Qd 168b",
+   "preco": 588000,
+   "avaliacao": 588000,
+   "area": 125,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787712924926",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Saude",
+   "endereco": "Rua Eugenio Falk, 524 Ap. 605 6º Pv",
+   "preco": 290000,
+   "avaliacao": 290000,
+   "area": 35.34,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787713551422",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Rua da Mooca, 1350 Ap. 1604 Pcd Torre 01 16º Pav",
+   "preco": 352000,
+   "avaliacao": 352000,
+   "area": 34.7,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787717682823",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Aricanduva",
+   "endereco": "Avenida Aricanduva, 1771 Ap. 1102 Pav 11 Bl 02 Subcondominio 03 His1",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 32.89,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "01555536173006",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Taquaral",
+   "endereco": "Avenida Doutor Silva Melo, 520 Ap. 1202 Bl 02",
+   "preco": 491000,
+   "avaliacao": 491000,
+   "area": 57.47,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08026800902774",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Sao Lourenco",
+   "endereco": "Avenida Ragueb Chohfi, 960 Ap. 65 Pav 7 Torre 2",
+   "preco": 300000,
+   "avaliacao": 300000,
+   "area": 49.86,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787710891460",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Chacara Maria Trindade",
+   "endereco": "Rua Eneas Camargo, 388 Ap. 33 3 Pv Bl 04",
+   "preco": 225000,
+   "avaliacao": 225000,
+   "area": 40.2,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787716224392",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Maria Duarte",
+   "endereco": "Estrada dos Mirandas, 531 Ap. 702 Tr B",
+   "preco": 265000,
+   "avaliacao": 265000,
+   "area": 40.03,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08100600392511",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Romano",
+   "endereco": "Rua Manuel Felix de Lima, 329 Lt 31 Qd 29",
+   "preco": 282500,
+   "avaliacao": 282500,
+   "area": 90,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787716561640",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Helian",
+   "endereco": "Avenida Adriano Bertozzi, 850 Ap. 27 Pav 2 Bl 04 Subcond 2 His2",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 40.2,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08787711107932",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Sao Saverio",
+   "endereco": "Avenida dos Ourives, 880 Ap. 604 Torre 03",
+   "preco": 330000,
+   "avaliacao": 330000,
+   "area": 34.65,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787715191261",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Sao Luis",
+   "endereco": "Rua Jorge Fares, 178 Ap. 2109 Tipo 12 Torre4b Pav 21 His1",
+   "preco": 317259.55,
+   "avaliacao": 317259.55,
+   "area": 37.36,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787709295018",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cambuci",
+   "endereco": "Rua Francois Coty, 124 Ap. 907",
+   "preco": 240000,
+   "avaliacao": 240000,
+   "area": 34.14,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "01555502780643",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Chacara California",
+   "endereco": "Rua Serra de Botucatu, 2627 Ap. 54 Bl Iv Ed Dallas",
+   "preco": 377000,
+   "avaliacao": 377000,
+   "area": 62.98,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787712884320",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Lourdes",
+   "endereco": "Praca Amianto, 30 Ap. 1702 Bl 02 Modulo Ii",
+   "preco": 220000,
+   "avaliacao": 220000,
+   "area": 42.09,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787712810351",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jaguare",
+   "endereco": "Avenida Alexandre Mackenzie, 357 Ap. 106 Pav 01 Torre 02 Bl C Subcond 2 His 2",
+   "preco": 300000,
+   "avaliacao": 300000,
+   "area": 34.91,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11",
+   "distrito": "Jaguaré"
+  },
+  {
+   "id": "08787702709720",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Bento Soares Mota, 65 Ap. 45 Bl 02",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 41.59,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787709929734",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Usina Piratininga",
+   "endereco": "Avenida Miguel Yunes, 717 Ap. 15 Bl 01",
+   "preco": 300000,
+   "avaliacao": 300000,
+   "area": 44.18,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787709897620",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Gleba do Pessego",
+   "endereco": "Rua Sho Yoshioka, 459 Ap. 601 Torre 01 Pav 06 Vila Carmozina",
+   "preco": 198000,
+   "avaliacao": 198000,
+   "area": 44.74,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08555516643056",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Santana",
+   "endereco": "Rua Vinte e Dois de Agosto, 505 Ap. 75 Bl 5",
+   "preco": 310000,
+   "avaliacao": 310000,
+   "area": 47.74,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787703338149",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Santa Cecilia",
+   "endereco": "Alameda Barao de Piracicaba, 30 Ap. 107",
+   "preco": 375000,
+   "avaliacao": 375000,
+   "area": 50.07,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08787710383901",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Gleba do Pessego",
+   "endereco": "Rua Sho Yoshioka, 524 Ap. 401 Torre 02",
+   "preco": 197000,
+   "avaliacao": 197000,
+   "area": 44.74,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787719834841",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Limao",
+   "endereco": "Rua Maestro Gabriel Migliori, 410 Ap. 2207 Bl 01 Sub 01 Hmp",
+   "preco": 290000,
+   "avaliacao": 290000,
+   "area": 32.89,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787709072868",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Barra Funda",
+   "endereco": "Rua Doutor Sergio Meira, 280 Ap. 706 Pav35 Tipob",
+   "preco": 294343.03,
+   "avaliacao": 294343.03,
+   "area": 26.49,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "01444414728605",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Butanta",
+   "endereco": "Avenida Joaquim de Santana, 294 Ap. 11 Edifício Tamuatá",
+   "preco": 265000,
+   "avaliacao": 265000,
+   "area": 61.11,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12",
+   "distrito": "Butantã"
+  },
+  {
    "id": "08444414896395",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -2724,6 +4121,29 @@ window.DADOS_AUTO={
     ]
    },
    "data": "2027-01-08"
+  },
+  {
+   "id": "01444422525416",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Bento Soares Mota, 65 Ap. 24 Pav 2 Bl 03",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 41.59,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
   },
   {
    "id": "08787716247490",
@@ -4590,6 +6010,52 @@ window.DADOS_AUTO={
    }
   },
   {
+   "id": "08787715295202",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "31º Subd Pirituba",
+   "endereco": "Avenida Jornalista Paulo Zingg, 1031 Ap. 912 9º Pavimento Torre 1",
+   "preco": 160000,
+   "avaliacao": 160000,
+   "area": 16.98,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20",
+   "distrito": "Pirituba"
+  },
+  {
+   "id": "08787716988813",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Conjunto Residencial Jose Bonifacio",
+   "endereco": "Avenida Nagib Farah Maluf, 2100 Ap. 420 Tr 03 Pav 04",
+   "preco": 208000,
+   "avaliacao": 208000,
+   "area": 26.43,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
    "id": "08444414708165",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -4657,6 +6123,52 @@ window.DADOS_AUTO={
    }
   },
   {
+   "id": "08787716033821",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Lapa",
+   "endereco": "Rua Marina Ciufuli Zanfelice, 176 Ap. 1213 Torre 02 His 2",
+   "preco": 380000,
+   "avaliacao": 380000,
+   "area": 41.54,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787709883491",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Salvador Gianetti, 498 Ap. 211 Bl 01 Subcond 01",
+   "preco": 277000,
+   "avaliacao": 277000,
+   "area": 43.33,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
    "id": "01787701577687",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -4702,6 +6214,29 @@ window.DADOS_AUTO={
      "Aceita usar FGTS (se você se enquadrar nas regras)"
     ]
    }
+  },
+  {
+   "id": "08787712546166",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Barra Funda",
+   "endereco": "Rua do Bosque, 804 Ap. 04 Bloco 02",
+   "preco": 308782.93,
+   "avaliacao": 308782.93,
+   "area": 43.33,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
   },
   {
    "id": "01787700420598",
@@ -5541,6 +7076,4372 @@ window.DADOS_AUTO={
    }
   },
   {
+   "id": "08787716112365",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Paraisopolis",
+   "endereco": "Rua Leandro Teixeira, 115 Ap. 808 Qd M",
+   "preco": 246000,
+   "avaliacao": 246000,
+   "area": 38.17,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787711498958",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Curuca",
+   "endereco": "Rua Guaracica, 341 Ap. 807 His 2",
+   "preco": 231160.04,
+   "avaliacao": 231160.04,
+   "area": 30.9,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787717122445",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Colonial",
+   "endereco": "Rua Andre de Almeida, 2625 Ap. 304 Torre 3",
+   "preco": 254229.84,
+   "avaliacao": 254229.84,
+   "area": 34.65,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787720596584",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Caravelas",
+   "endereco": "Rua Carmo do Rio Verde, 175 Ap. 1208 Pav 12 Bl 01 Subcond 01 His 2",
+   "preco": 341000,
+   "avaliacao": 341000,
+   "area": 31.67,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787715862069",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Helian",
+   "endereco": "Avenida Adriano Bertozzi, 850 Ap. 02 Bl 05 Subcond 01",
+   "preco": 233000,
+   "avaliacao": 233000,
+   "area": 40.2,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787713324469",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Conjunto Habitacional Santa Etelvin",
+   "endereco": "Rua Arroio Sarandi, 93 Ap. 202 His1",
+   "preco": 198400,
+   "avaliacao": 198400,
+   "area": 34.99,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787713637173",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Fazenda da Juta",
+   "endereco": "Rua Clenio Wanderley, 80 Ap. 06 Pne Bl 01",
+   "preco": 200000,
+   "avaliacao": 200000,
+   "area": 35.04,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787707782094",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Reboucas",
+   "endereco": "Rua Domingos Ataide, 60 Ap. 701 Torre 1",
+   "preco": 232000,
+   "avaliacao": 232000,
+   "area": 43.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787706673640",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Maria Estela",
+   "endereco": "Avenida Nossa Senhora da Encarnacao, 678 Ap. 203 Torre 02",
+   "preco": 370000,
+   "avaliacao": 370000,
+   "area": 50.39,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787713890740",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Ernesto",
+   "endereco": "Avenida das Belezas, 605 Ap. 1408 Subcond 01 Tr A",
+   "preco": 255000,
+   "avaliacao": 255000,
+   "area": 30.9,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787710697280",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "29°subd Santo Amaro",
+   "endereco": "Rua Miguel Yunes, 1030 Ap. 402 Pav04 Subcond02 Torre02",
+   "preco": 295000,
+   "avaliacao": 295000,
+   "area": 40.48,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08555534540549",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Ema",
+   "endereco": "R Residence Rua Curuena, 175 Ap. 71 Pav07",
+   "preco": 385009.58,
+   "avaliacao": 385009.58,
+   "area": 55.1,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08787713835501",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Rua Fernando Falcao, 881 Ap. 13 His 1",
+   "preco": 254700,
+   "avaliacao": 254700,
+   "area": 24.53,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787713857483",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jaguare",
+   "endereco": "Avenida Alexandre Mackenzie, 357 Ap. 113 Pav 1 Torre 3 Bl D Subcond 3 His2",
+   "preco": 275830,
+   "avaliacao": 275830,
+   "area": 34.99,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15",
+   "distrito": "Jaguaré"
+  },
+  {
+   "id": "08787716747484",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Carmozina",
+   "endereco": "Avenida Adriano Bertozzi, 850 Ap. 57 Bl 02 His 2",
+   "preco": 230000,
+   "avaliacao": 230000,
+   "area": 40.2,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787718086299",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Colonia (zona Leste)",
+   "endereco": "Rua Tomoichi Shimizu, 181 Ap. 1103 Tr B Pav 11",
+   "preco": 214000,
+   "avaliacao": 214000,
+   "area": 32.48,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787713590460",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Rua da Mooca, 1350 Ap. 1712 Pav 17 Torre 2 His1",
+   "preco": 290000,
+   "avaliacao": 290000,
+   "area": 35.06,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787711652531",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Andrade",
+   "endereco": "Rua Dom Salomao Ferraz, 4 Ap. 84 Bl 02",
+   "preco": 235000,
+   "avaliacao": 235000,
+   "area": 43.31,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787707893465",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Santa Emilia",
+   "endereco": "Rua Professor Arnaldo Joao Semeraro, 580 Ap. 601 Pav 6 Torre 1",
+   "preco": 227000,
+   "avaliacao": 227000,
+   "area": 37.53,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787718178380",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Gilda Maria",
+   "endereco": "Rua Marco Giannini, 240 Ap. 808 Bl 01 Pav 8 His2",
+   "preco": 234000,
+   "avaliacao": 234000,
+   "area": 31.66,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787716560449",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Lapa de Baixo",
+   "endereco": "Rua Antonio Fidelis, 353 Ap. 707 Torre 01 His 2",
+   "preco": 332000,
+   "avaliacao": 332000,
+   "area": 35.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787715942330",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Usina Piratininga",
+   "endereco": "Avenida Miguel Yunes, 910 Ap. 1102 Subcondominio 2 Torre 2",
+   "preco": 284000,
+   "avaliacao": 284000,
+   "area": 33.74,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": true,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita financiamento da Caixa",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787712912014",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Andrade",
+   "endereco": "Rua Dom Salomao Ferraz, 4 Ap. 122 Bl 03 Subcondominio 03",
+   "preco": 223000,
+   "avaliacao": 223000,
+   "area": 42.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787718223750",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Colonial",
+   "endereco": "Rua Andre de Almeida, 2625 Ap. 03 Torre 1",
+   "preco": 255615.07,
+   "avaliacao": 255615.07,
+   "area": 35.31,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787716949982",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Sao Luis",
+   "endereco": "Rua Jorge Fares, 178 Ap. 1909",
+   "preco": 332000,
+   "avaliacao": 332000,
+   "area": 37.36,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "01787701256210",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Matilde",
+   "endereco": "Avenida Antonio Estevao de Carvalho, 1226 Ap. 212 Tr A Subcondomínio 2 Neoconx",
+   "preco": 337000,
+   "avaliacao": 337000,
+   "area": 41.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787717707303",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jaguare",
+   "endereco": "Avenida Alexandre Mackenzie, 529 Ap. 08 Torre 02 Bl C",
+   "preco": 316000,
+   "avaliacao": 316000,
+   "area": 34.85,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01",
+   "distrito": "Jaguaré"
+  },
+  {
+   "id": "08444412939887",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Saturnino Pereira, 459 Ap. 302 Pavimento 3 Bloco 05",
+   "preco": 231000,
+   "avaliacao": 231000,
+   "area": 56.02,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787713184829",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Carmosina",
+   "endereco": "Avenida Jean Khoury Farah, 360 Ap. 613 Torre 01 6º Pav",
+   "preco": 268783.88,
+   "avaliacao": 268783.88,
+   "area": 36.09,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787710552991",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Nova Sao Miguel",
+   "endereco": "Avenida Nordestina, 2800 Ap. 112 Torre 01",
+   "preco": 220000,
+   "avaliacao": 220000,
+   "area": 35.51,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08555536487050",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Cosmopolita",
+   "endereco": "Rua Alto Beni, 110 Ap. 506 Bloco 03",
+   "preco": 250148,
+   "avaliacao": 250148,
+   "area": 44.69,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787713373982",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Sabrina",
+   "endereco": "Rua Balaio, 100 Ap. 904 Bl B Vg 36",
+   "preco": 306000,
+   "avaliacao": 306000,
+   "area": 40.55,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787708227256",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Pedra Branca",
+   "endereco": "Rua Jua Mirim, 350 Ap. 412 4 Pavimento Torre B",
+   "preco": 200000,
+   "avaliacao": 200000,
+   "area": 35330,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787713824143",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Rua da Mooca, 1350 Ap. 307 Torre 01 3º Pav",
+   "preco": 284000,
+   "avaliacao": 284000,
+   "area": 34.72,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787713595284",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Rua da Mooca, 1350 Ap. 710 7 Pav Torre 1",
+   "preco": 284000,
+   "avaliacao": 284000,
+   "area": 34.72,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787715228920",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Usina Piratininga",
+   "endereco": "Avenida Miguel Yunes, 910 Ap. 2005 Subcondominio 1 Torre 1",
+   "preco": 264000,
+   "avaliacao": 264000,
+   "area": 33.74,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08444416004173",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Tiradentes",
+   "endereco": "Rua Rei Davi, 216 Ap. 22-b",
+   "preco": 145000,
+   "avaliacao": 145000,
+   "area": 44,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "01444418257615",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Alto do Pari",
+   "endereco": "Rua Ferreira de Oliveira, 74 Ap. 103b Torre B",
+   "preco": 417431.84,
+   "avaliacao": 417431.84,
+   "area": 52.59,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787717133099",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Industrial Tomas Edson",
+   "endereco": "Rua Rubens Porta Nova, 166 Ap. 104 Torre 1a",
+   "preco": 253000,
+   "avaliacao": 253000,
+   "area": 27.17,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "01787701841252",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Usina Piratininga",
+   "endereco": "Avenida Miguel Yunes, 930 Ap. 503 Torre 03",
+   "preco": 295000,
+   "avaliacao": 295000,
+   "area": 35.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787715042134",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Pirituba",
+   "endereco": "R Lyne Pirituba Avenida Paula Ferreira, 3750 Ap. 1608 Pav 16 Torre A His2",
+   "preco": 280919.09,
+   "avaliacao": 280000,
+   "area": 35.23,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11",
+   "distrito": "Pirituba"
+  },
+  {
+   "id": "08787703075067",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Bento Soares Mota, 65 Ap. 86 Pav 8 Bl 02",
+   "preco": 227000,
+   "avaliacao": 227000,
+   "area": 40.23,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08787709029830",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Sao Saverio",
+   "endereco": "Avenida dos Ourives, 1103 Ap. 36 Bl 03",
+   "preco": 251821.62,
+   "avaliacao": 251821.62,
+   "area": 40.2,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787711296891",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Vitoria",
+   "endereco": "Rua Candiruacu, 16 Ap. 206 2 Pav Torre A",
+   "preco": 210000,
+   "avaliacao": 210000,
+   "area": 29.12,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787716791670",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Celeste",
+   "endereco": "Rua Edvard Carmilo, 520 Ap. 1003 Torre A",
+   "preco": 269000,
+   "avaliacao": 269000,
+   "area": 32.48,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11",
+   "distrito": "Butantã"
+  },
+  {
+   "id": "08787715190583",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Arpoador",
+   "endereco": "Rua Adherbal Stresser, 247 Ap. 602 Torre 01",
+   "preco": 287000,
+   "avaliacao": 287000,
+   "area": 41.24,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787709105898",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Sao Mateus",
+   "endereco": "Rua Ator Paulo Gustavo, 177 Ap. 908 Tr 02 Pav 09",
+   "preco": 277000,
+   "avaliacao": 277000,
+   "area": 43.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787713259500",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Sao Lourenco",
+   "endereco": "Rua Forte da Ribeira, 250 Ap. 52 Bloco 4 Subcondomínio 2",
+   "preco": 225000,
+   "avaliacao": 225000,
+   "area": 40.2,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787716713822",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Pirituba",
+   "endereco": "Avenida Jornalista Paulo Zingg, 1031 Ap. 906 Pav 9 Torre 1",
+   "preco": 172000,
+   "avaliacao": 172000,
+   "area": 16.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15",
+   "distrito": "Pirituba"
+  },
+  {
+   "id": "08787713568147",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Lapa",
+   "endereco": "Rua Marina Ciufuli Zanfelice, 176 Ap. 704 Torre 2",
+   "preco": 336000,
+   "avaliacao": 336000,
+   "area": 41,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787711133135",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Santo Amaro",
+   "endereco": "Rua Dom Salomao Ferraz, 4 Ap. 44 Pav04 Subcond01 Bl01",
+   "preco": 225000,
+   "avaliacao": 225000,
+   "area": 43.31,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08444434674053",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Conjunto Habitacional Santa Etelvin",
+   "endereco": "Rua Igarape Agua Azul, 487 Ap. 11-b 1 Pv",
+   "preco": 160000,
+   "avaliacao": 160000,
+   "area": 42.43,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787712629657",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Arariba",
+   "endereco": "Rua Carlos Leite dos Santos, 220 Ap. 41 Torre A",
+   "preco": 320000,
+   "avaliacao": 320000,
+   "area": 41.48,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787714345265",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Belenzinho",
+   "endereco": "Rua Siqueira Bueno, 656 Ap. 1007 Torre 1",
+   "preco": 200109.37,
+   "avaliacao": 200109.37,
+   "area": 24.63,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787718516919",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Jaragua (sao Domingos)",
+   "endereco": "Avenida Jornalista Paulo Zingg, 1031 Ap. 503 Torre 02",
+   "preco": 155000,
+   "avaliacao": 155000,
+   "area": 16.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787711957880",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parada Inglesa",
+   "endereco": "Rua Amandau, 77 Ap. 102 Pav 1",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 34.15,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787715640236",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Fanganiello",
+   "endereco": "Rua Inacio de Oliveira Campos, 550 Ap. 1004 Tr 02",
+   "preco": 225000,
+   "avaliacao": 225000,
+   "area": 33.9,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787721778171",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Lapa",
+   "endereco": "Rua Antonio Fidelis, 353 Ap. 1506 4º Pv Tr 02",
+   "preco": 322000,
+   "avaliacao": 322000,
+   "area": 33.78,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787717301684",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Limao",
+   "endereco": "Rua Domiciano Ribeiro, 165 Ap. 110",
+   "preco": 166500,
+   "avaliacao": 166500,
+   "area": 16.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08787716625370",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Sao Mateus",
+   "endereco": "Rua Andre de Almeida, 2207 Ap. 42 4 Pv Torre 02",
+   "preco": 309000,
+   "avaliacao": 309000,
+   "area": 45.58,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787714938380",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parada Xv de Novembro",
+   "endereco": "Avid Rua Goiata, 232 Ap. 502 Tr 04",
+   "preco": 220000,
+   "avaliacao": 220000,
+   "area": 41.3,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787712717157",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Fongaro",
+   "endereco": "Rua Antonio Gomes Ferreira, 89 Ap. 1802 Torre B",
+   "preco": 228435.49,
+   "avaliacao": 228435.49,
+   "area": 32.39,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787709609861",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Nova Sao Miguel",
+   "endereco": "Avenida Nordestina, 2800 Ap. 806 Torre 01",
+   "preco": 220000,
+   "avaliacao": 220000,
+   "area": 35.51,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787712569441",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Moreira",
+   "endereco": "Avenida Condessa Elisabeth de Robiano, 6000 Ap. 1108 Torre 01",
+   "preco": 214497.95,
+   "avaliacao": 214497.95,
+   "area": 24.42,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787712030208",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Helian",
+   "endereco": "Avenida Adriano Bertozzi, 700 Ap. 87 Pav 8 Bl 04",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 40.2,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08787708351984",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Andrade",
+   "endereco": "Rua Maria Jose da Conceicao, 791 Ap. 41",
+   "preco": 223034.77,
+   "avaliacao": 223000,
+   "area": 44.18,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787717769180",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Pirituba",
+   "endereco": "Avenida Jornalista Paulo Zingg, 1031 Ap. 703 Pav 7 Torre 2",
+   "preco": 172000,
+   "avaliacao": 172000,
+   "area": 16.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15",
+   "distrito": "Pirituba"
+  },
+  {
+   "id": "08787709452369",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Itaquera",
+   "endereco": "Rua Augusto Carlos Bauman, 206 Ap. 118 Pav 11 Torre A",
+   "preco": 235000,
+   "avaliacao": 235000,
+   "area": 40,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "01787702109270",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Parque Jabaquara",
+   "endereco": "Rua dos Jatobas, 44 Ap. 805 8º Pv",
+   "preco": 370000,
+   "avaliacao": 370000,
+   "area": 36.11,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787712602830",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Saude 21° Subdis",
+   "endereco": "Avenida dos Ourives, 840 Ap. 507 Pav05 Torre03 Lt2b",
+   "preco": 223000,
+   "avaliacao": 223000,
+   "area": 34.65,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "01444407804369",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jaguare",
+   "endereco": "Rua Tiagem, 401 Ap. 101",
+   "preco": 359000,
+   "avaliacao": 359000,
+   "area": 78.21,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01",
+   "distrito": "Jaguaré"
+  },
+  {
+   "id": "08787708633483",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Saude",
+   "endereco": "Rua Professor Arnaldo Joao Semeraro, 580 Ap. 506 5º Pv Tr 1",
+   "preco": 210000,
+   "avaliacao": 210000,
+   "area": 24.86,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787716001792",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Parque Jabaquara",
+   "endereco": "Rua dos Jatobas, 44 Ap. 314 Pavimento 3",
+   "preco": 318000,
+   "avaliacao": 318000,
+   "area": 33.88,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787717667166",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Helian",
+   "endereco": "Avenida Adriano Bertozzi, 850 Ap. 12 Bl 07",
+   "preco": 239000,
+   "avaliacao": 239000,
+   "area": 40.2,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787720265499",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Itaquera",
+   "endereco": "Rua Lagoa do Campelo, 461 Ap. 901 9º Pv Torre B",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 32.2,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "01787702548320",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Caravelas",
+   "endereco": "Rua Carmo do Rio Verde, 175 Ap. 1605 Bl 01 16 Pav",
+   "preco": 350000,
+   "avaliacao": 350000,
+   "area": 31.67,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08444424163587",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Paulo",
+   "bairro": "Chacara Dona Olivia",
+   "endereco": "Avenida Rio Massambu, 229 Casa 02",
+   "preco": 290000,
+   "avaliacao": 290000,
+   "area": 51.68,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787706265495",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Bras",
+   "endereco": "Rua Martim Burchard, 201 Ap. 1206 Torre Sky",
+   "preco": 275130,
+   "avaliacao": 275130,
+   "area": 44.68,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787711896090",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Santa Emilia",
+   "endereco": "Rua Professor Arnaldo Joao Semeraro, 580 Ap. 1010 Torre.01",
+   "preco": 192600,
+   "avaliacao": 192600,
+   "area": 24.86,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787713784532",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Usina Piratininga",
+   "endereco": "Rua Miguel Yunes, 930 Ap. 1109 Pav 11 Subcondominio 2 Torre 02 His1",
+   "preco": 300000,
+   "avaliacao": 300000,
+   "area": 35.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787719359540",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Tomoichi Shimizu, 181 Ap. 307 Torre A",
+   "preco": 209133.09,
+   "avaliacao": 208900,
+   "area": 32.75,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787712063483",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Belenzinho",
+   "endereco": "Rua Siqueira Bueno, 656 Ap. 503 Pav 05 Torre 02 Subcond 2",
+   "preco": 200000,
+   "avaliacao": 200000,
+   "area": 24.63,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787712494026",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Santo Amaro",
+   "endereco": "Rua Professor Soriano Magalhaes, 337 Ap. 911 Pav09 Subcond03 Bl03",
+   "preco": 290000,
+   "avaliacao": 290000,
+   "area": 34.99,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08787711021817",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Munhoz",
+   "endereco": "Rua Edith Junqueira de Azevedo Marques, 265 Ap. 101 10 º Pv Torre B",
+   "preco": 250000,
+   "avaliacao": 250000,
+   "area": 32.75,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787716583007",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jaguare",
+   "endereco": "Avenida Alexandre Mackenzie, 443 Ap. 408 Pav 4 Subcond 3 Torre 3 Bl D",
+   "preco": 300000,
+   "avaliacao": 300000,
+   "area": 34.91,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15",
+   "distrito": "Jaguaré"
+  },
+  {
+   "id": "08787716719103",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Pirituba",
+   "endereco": "Avenida Jornalista Paulo Zingg, 1031 Ap. 513 Tr 02",
+   "preco": 160000,
+   "avaliacao": 160000,
+   "area": 16.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18",
+   "distrito": "Pirituba"
+  },
+  {
+   "id": "08787714759086",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Capela do Socorro",
+   "endereco": "Rua Ferreira Viana, 715 Ap. 208 2º Pv Tr B",
+   "preco": 265000,
+   "avaliacao": 265000,
+   "area": 32.22,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "01787702943571",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Ibirapuera",
+   "endereco": "Rua Cacilda Becker, 96 Ap. 705",
+   "preco": 350000,
+   "avaliacao": 350000,
+   "area": 25.38,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787717009568",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Colonial",
+   "endereco": "Rua Andre de Almeida, 2625 Ap. 603 Pav 06 Subcond 2 Torre 2 His 2",
+   "preco": 283165.68,
+   "avaliacao": 283165.68,
+   "area": 42.17,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787713957194",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Rua da Mooca, 1300 Ap. 511 Torre 02",
+   "preco": 276102.2,
+   "avaliacao": 276102.2,
+   "area": 35.06,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787717156994",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Sao Mateus",
+   "endereco": "Rua Andre de Almeida, 2625 Ap. 106 Tr 02",
+   "preco": 265000,
+   "avaliacao": 265000,
+   "area": 34.65,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787717415221",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Itaquera",
+   "endereco": "Rua Baixada Santista, 586 Ap. 904 9º Pavimento",
+   "preco": 191231.59,
+   "avaliacao": 191231.59,
+   "area": 16.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "01787700867134",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Veleiros",
+   "endereco": "Rua Arnoldo Felmanas, 72 Ap. 2611 Pavimento 26",
+   "preco": 375000,
+   "avaliacao": 375000,
+   "area": 38.24,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787713833495",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Ernesto",
+   "endereco": "Avenida das Belezas, 605 Ap. 1304 Tr A Subcondominio 01",
+   "preco": 240000,
+   "avaliacao": 240000,
+   "area": 30.9,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787715052865",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Fanganiello",
+   "endereco": "Rua Inacio de Oliveira Campos, 550 Ap. 304 Torre 01",
+   "preco": 200000,
+   "avaliacao": 200000,
+   "area": 33.9,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787720182143",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Lapa de Baixo",
+   "endereco": "Rua Antonio Fidelis, 353 Ap. 703 Tr 02",
+   "preco": 270000,
+   "avaliacao": 270000,
+   "area": 33.78,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787718176409",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Tolstoi",
+   "endereco": "Rua Carolina Maria de Jesus, 88 Ap. 1611 Pavimento 16",
+   "preco": 297000,
+   "avaliacao": 297000,
+   "area": 34.32,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787712255404",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Praca Amianto, 30 Ap. 1203 Bl 01 Modulo 01 12º Pav",
+   "preco": 198000,
+   "avaliacao": 198000,
+   "area": 42.09,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01787702923864",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Vermelha",
+   "endereco": "Avenida Deputado Rubens Granja, 183 Ap. 2004 Torre 02",
+   "preco": 377882.13,
+   "avaliacao": 377882.13,
+   "area": 42,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08555535779685",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Colonia (zona Leste)",
+   "endereco": "Rua Agrimensor Sugaya, 1255 Ap. 01 Torre 10",
+   "preco": 217043,
+   "avaliacao": 216000,
+   "area": 38.72,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787718314763",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parada Xv de Novembro",
+   "endereco": "Avid Rua Goiata, 232 Ap. 203 Tr 02",
+   "preco": 254000,
+   "avaliacao": 254000,
+   "area": 41.16,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01444423097876",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Sao Mateus",
+   "endereco": "Rua Mucio Lopes Teixeira, 32",
+   "preco": 560000,
+   "avaliacao": 560000,
+   "area": 124,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787710557250",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Sao Mateus",
+   "endereco": "Rua Ator Paulo Gustavo, 380 Ap. 204 Torre 2 Vaga 288",
+   "preco": 253000,
+   "avaliacao": 253000,
+   "area": 43.4,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787716038637",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Sonia",
+   "endereco": "Rua Dias Vieira, 238 Ap. 1405 14º Pav",
+   "preco": 295000,
+   "avaliacao": 295000,
+   "area": 33.32,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08444414165633",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cambuci",
+   "endereco": "Rua Antonio Tavares, 81 Ap. 07",
+   "preco": 254000,
+   "avaliacao": 254000,
+   "area": 44.5,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787717224442",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jaguare",
+   "endereco": "Avenida Alexandre Mackenzie, 529 Ap. 712 Torre 4 Bl B",
+   "preco": 269999.31,
+   "avaliacao": 269999.31,
+   "area": 59.35,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19",
+   "distrito": "Jaguaré"
+  },
+  {
+   "id": "08787714414313",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Esmeralda",
+   "endereco": "Estrada Velha de Itapecerica, 27 Ap. 404 Torre 01 4º Pav",
+   "preco": 230000,
+   "avaliacao": 230000,
+   "area": 41.09,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787714331019",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Usina Piratininga",
+   "endereco": "Avenida Miguel Yunes, 930 Ap. 1801 Tr 03 Subcondomínio 03",
+   "preco": 275000,
+   "avaliacao": 275000,
+   "area": 34.05,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787717311094",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Santo Amaro",
+   "endereco": "Rua Joao de Araujo, 830 Ap. 812 Torre B His 1",
+   "preco": 263890,
+   "avaliacao": 263890,
+   "area": 32.8,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787712149205",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Pirituba",
+   "endereco": "Rua Laranjal do Jari, 100 Ap. 202 Torre B",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 41.65,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11",
+   "distrito": "Pirituba"
+  },
+  {
+   "id": "08787717041755",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Sao Mateus",
+   "endereco": "Rua Andre de Almeida, 2625 Ap. 319 Torre 01",
+   "preco": 251805.69,
+   "avaliacao": 251805.69,
+   "area": 34.02,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787713929646",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Chacara Seis de Outubro",
+   "endereco": "Avenida Marcondes de Brito, 378 Ap. 512",
+   "preco": 287000,
+   "avaliacao": 287000,
+   "area": 34.12,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787717055586",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila dos Andradas",
+   "endereco": "Rua Joao de Araujo, 830 Ap. 706 Pav 7 Torre B",
+   "preco": 261000,
+   "avaliacao": 261000,
+   "area": 37.27,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08787716025837",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Colonial",
+   "endereco": "Rua Andre de Almeida, 2665 Ap. 314 3º Pv Tr 03 Sb Cond 02",
+   "preco": 245900,
+   "avaliacao": 245900,
+   "area": 34.57,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "01787702234465",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Aricanduva",
+   "endereco": "Avenida Aricanduva, 1771 Ap. 1801 Bl 02 Subcondominio 03 Pav 18 Hmp",
+   "preco": 265000,
+   "avaliacao": 265000,
+   "area": 33.23,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "01444412893781",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Fonte do Morumbi",
+   "endereco": "Rua Ventura Ladalardo, 50 Ap. 144 Bl B",
+   "preco": 706000,
+   "avaliacao": 706000,
+   "area": 70.5,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787714071688",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Salvador Gianetti, 201 Ap. 812 Pav 08 Torre 04",
+   "preco": 170000,
+   "avaliacao": 170000,
+   "area": 24.56,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787709260133",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Sao Miguel Paulista",
+   "endereco": "Avenida Nordestina, 2800 Ap. 1104 Tr 1",
+   "preco": 200000,
+   "avaliacao": 200000,
+   "area": 35.17,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787715337983",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Pereira Barreto",
+   "endereco": "Rua Celso Vieira, 261 Ap. 514 Pavimento 5",
+   "preco": 188000,
+   "avaliacao": 188000,
+   "area": 16.15,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02",
+   "distrito": "Pirituba"
+  },
+  {
+   "id": "08787723824987",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Itaquera",
+   "endereco": "Rua Baixada Santista, 586 Ap. 1207 Pav 12",
+   "preco": 177500,
+   "avaliacao": 177500,
+   "area": 16.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08787710886288",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Piqueri",
+   "endereco": "Rua Jose Peres Campelo, 14 Ap. 101 Tr B",
+   "preco": 245000,
+   "avaliacao": 245000,
+   "area": 32.59,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787720709648",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Tomoichi Shimizu, 440 Ap. 104 Torre 01 His 2",
+   "preco": 240000,
+   "avaliacao": 240000,
+   "area": 36.93,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "01444408300186",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Nova Utinga",
+   "endereco": "Avanti Vida Rua Pascoal Ranieri Mazzilli, 233 Ap. 04 Torre 03 Ed Seringueira",
+   "preco": 302270.66,
+   "avaliacao": 302270.66,
+   "area": 46.09,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787713883646",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Rua da Mooca, 1350 Ap. 511 Torre 01 His 2",
+   "preco": 292148.51,
+   "avaliacao": 292148.51,
+   "area": 37.05,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "01444404088913",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Pedreira",
+   "endereco": "Rua Zike Tuma, 457 Ap. 82 Bl A Ed Los Angeles",
+   "preco": 375000,
+   "avaliacao": 375000,
+   "area": 71,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787713027367",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Campo Grande",
+   "endereco": "Avenida Nossa Senhora do Sabara, 1822 Ap. 1613 Tr 4 His2",
+   "preco": 308000,
+   "avaliacao": 308000,
+   "area": 37.39,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787717529227",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Colonial",
+   "endereco": "Rua Andre de Almeida, 2665 Ap. 004 Torre 03",
+   "preco": 246400,
+   "avaliacao": 246400,
+   "area": 34.97,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "01787703657041",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Pereira Barreto",
+   "endereco": "Rua Celso Vieira, 261 Ap. 811 8º Pv",
+   "preco": 315000,
+   "avaliacao": 315000,
+   "area": 63.65,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12",
+   "distrito": "Pirituba"
+  },
+  {
+   "id": "08787713785512",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Rua da Mooca, 1350 Ap. 712 Tr 01",
+   "preco": 295000,
+   "avaliacao": 295000,
+   "area": 37.05,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "01787701594832",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Rua da Mooca, 1350 Ap. 1902 Tr 01",
+   "preco": 309117.78,
+   "avaliacao": 309117.78,
+   "area": 40.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787713730769",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Prudente",
+   "endereco": "Avenida Sapopemba, 9771 Ap. 203 2º Pv Tr 02",
+   "preco": 230000,
+   "avaliacao": 230000,
+   "area": 34.9,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787711569758",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "29 Subdist Sto Amaro",
+   "endereco": "Rua Antonio do Campo, 883 Ap. 708 Pav07 Torreb",
+   "preco": 249500,
+   "avaliacao": 249500,
+   "area": 35.06,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "01787700712440",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Ipe",
+   "endereco": "Rua Saverio Quadrio, 615 Ap. 504 Bl 23",
+   "preco": 293000,
+   "avaliacao": 293000,
+   "area": 43.95,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787706403243",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Adelfiore",
+   "endereco": "Rua Dedalion, 576 Ap. 702 Pav 7 Torre B",
+   "preco": 280000,
+   "avaliacao": 280000,
+   "area": 40.75,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08787721586809",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Lapa de Baixo",
+   "endereco": "Rua Antonio Fidelis, 353 Ap. 1206 Torre 02",
+   "preco": 310000,
+   "avaliacao": 310000,
+   "area": 36.6,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "01444415474860",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Matilde",
+   "endereco": "Rua Demerval da Fonseca, 81 Ap. 32 Pav 3 Ed Agua Marinha",
+   "preco": 245000,
+   "avaliacao": 245000,
+   "area": 45.34,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787706223717",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Santa Emilia",
+   "endereco": "Rua Professor Arnaldo Joao Semeraro, 465 Ap. 104 Torre 1 Pav 10 Vg Moto",
+   "preco": 245000,
+   "avaliacao": 245000,
+   "area": 40.84,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787714314890",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Avenida Presidente Wilson, 620 Ap. 506 Pav05 Torre02 Setor01",
+   "preco": 296000,
+   "avaliacao": 296000,
+   "area": 33.88,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "01787702159021",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Fongaro",
+   "endereco": "Rua Antonio Gomes Ferreira, 89 Ap. 1810 Bl B",
+   "preco": 233000,
+   "avaliacao": 233000,
+   "area": 32.48,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787719293000",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Tomoichi Shimizu, 440 Ap. 1408 Torre 02",
+   "preco": 267000,
+   "avaliacao": 267000,
+   "area": 44.39,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787716487253",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Industrial Tomas Edson",
+   "endereco": "Rua Rubens Porta Nova, 166 Ap. 1214 Tr 3c Subcondominio3",
+   "preco": 258000,
+   "avaliacao": 258000,
+   "area": 26.85,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787714948547",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Socorro",
+   "endereco": "Rua Nora Ney, 80 Ap. 212 Pav 2 Torre B Sub Cond 2 His2",
+   "preco": 230000,
+   "avaliacao": 230000,
+   "area": 28.64,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787720187960",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Capela do Socorro",
+   "endereco": "Rua Nora Ney, 120 Ap. 1801 Pav18 Torreb",
+   "preco": 283000,
+   "avaliacao": 283000,
+   "area": 33.06,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08555538750343",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Noventa e Cinco, 275 Ap. 11 Bl 02",
+   "preco": 217000,
+   "avaliacao": 217000,
+   "area": 41.56,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "01181341822700",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Vazani",
+   "endereco": "Rua Doutor Luiz Migliano, 761 Ap. 61 Tipo A Pav 6 Ed Santa Margherita",
+   "preco": 553000,
+   "avaliacao": 553000,
+   "area": 75.45,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08444418646776",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Modelo",
+   "endereco": "Travessa do Mistico, 46 Casa 8",
+   "preco": 183534.56,
+   "avaliacao": 183000,
+   "area": 32.05,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "01787701924662",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Campos Eliseos",
+   "endereco": "Rua Barao de Campinas, 265 Ap. 1502",
+   "preco": 286000,
+   "avaliacao": 286000,
+   "area": 22.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787716025551",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Colonial",
+   "endereco": "Rua Andre de Almeida, 2665 Ap. 011 Torre 03",
+   "preco": 263533.53,
+   "avaliacao": 263533.53,
+   "area": 42.83,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787713740721",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Sabrina",
+   "endereco": "Rua Balaio, 100 Ap. 510 Bl B",
+   "preco": 297423,
+   "avaliacao": 297423,
+   "area": 40.95,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787718612730",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cambuci",
+   "endereco": "Rua Jose Bento, 410 Ap. 1108",
+   "preco": 320000,
+   "avaliacao": 320000,
+   "area": 31.78,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787714024752",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Sao Lourenco",
+   "endereco": "Rua Forte da Ribeira, 250 Ap. 73 Pav 7 Subcond 2 Bl 5",
+   "preco": 245000,
+   "avaliacao": 245000,
+   "area": 40.2,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "01787702917074",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Prudente",
+   "endereco": "Avenida Sapopemba, 9771 Ap. 1508 Torre 1 His 2",
+   "preco": 299000,
+   "avaliacao": 299000,
+   "area": 35.53,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787721617933",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Conjunto Residencial Jose Bonifacio",
+   "endereco": "Avenida Nagib Farah Maluf, 2100 Ap. 1402 Torre 01",
+   "preco": 270000,
+   "avaliacao": 270000,
+   "area": 35.68,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787719518621",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Dist de Itaquera",
+   "endereco": "Avenida Adelia Chohfi, 615 Ap. 1502 Pav15",
+   "preco": 275000,
+   "avaliacao": 275000,
+   "area": 33.43,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08787711812423",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Tatuape",
+   "endereco": "Avenida Celso Garcia, 6011 Ap. 106 Torre 01",
+   "preco": 265123.96,
+   "avaliacao": 265123.96,
+   "area": 34.99,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787716636992",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Socorro",
+   "endereco": "Rua Nora Ney, 120 Ap. 805 Torre B His2",
+   "preco": 279500,
+   "avaliacao": 279500,
+   "area": 32.46,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787711971343",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Barra Funda",
+   "endereco": "Rua do Bosque, 130 Ap. 211 Torre B",
+   "preco": 242444.9,
+   "avaliacao": 242444.9,
+   "area": 43.25,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787714268368",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Robru",
+   "endereco": "Rua Doutor Jose Gravonski, 383 Ap. 65",
+   "preco": 247000,
+   "avaliacao": 247000,
+   "area": 44.53,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08555538389632",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Santana do Rio Preto, 440 Ap. 301 Bl 01",
+   "preco": 206000,
+   "avaliacao": 206000,
+   "area": 44.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787708360738",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Mooca",
+   "endereco": "Rua Conselheiro Lafaiette, 200 Ap. 210 Torre 01 2º Pav",
+   "preco": 248900,
+   "avaliacao": 248900,
+   "area": 29.54,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01787701186475",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Paraiso do Morumbi",
+   "endereco": "Rua Coronel Francisco de Oliveira Simoes, 70 Ap. 1003 Torre 1 Vg 146",
+   "preco": 414305.5,
+   "avaliacao": 414305.5,
+   "area": 51.69,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787708699646",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Planalto",
+   "endereco": "Avenida Sapopemba, 9988 Ap. 304 Torre B",
+   "preco": 226638.27,
+   "avaliacao": 226638.27,
+   "area": 41.21,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787711544151",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Taquari",
+   "endereco": "Avenida Pires do Rio, 4711 Ap. 109b Torre B",
+   "preco": 245000,
+   "avaliacao": 245000,
+   "area": 37.24,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08787709485933",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Nova Sao Miguel",
+   "endereco": "Avenida Nordestina, 2800 Ap. 706 Torre 2",
+   "preco": 220000,
+   "avaliacao": 220000,
+   "area": 39.99,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "01787701914519",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Tatuape",
+   "endereco": "Rua Cesario Galero, Sn Ap. 508 Torre 1 Subcond 01",
+   "preco": 426607.09,
+   "avaliacao": 425000,
+   "area": 43.43,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787710243417",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Saude",
+   "endereco": "Avenida dos Ourives, 1001 Ap. 74 Pav07 Bl02",
+   "preco": 225000,
+   "avaliacao": 225000,
+   "area": 41.56,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08787702340964",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim das Gracas",
+   "endereco": "Alameda Freguesia Rua Coronel Euclides Machado, 185 Ap. 72 Bl 03",
+   "preco": 250000,
+   "avaliacao": 250000,
+   "area": 40.19,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787711100164",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Tatuape",
+   "endereco": "Rua Pastor Agenor Caldeira Diniz, 1174 Ap. 91 Bl 02",
+   "preco": 205000,
+   "avaliacao": 205000,
+   "area": 41.56,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787714377116",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Tolstoi",
+   "endereco": "Rua Carolina Maria de Jesus, 88 Ap. 303 Bl 01",
+   "preco": 245265.16,
+   "avaliacao": 245265.16,
+   "area": 47.09,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787710204730",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Satelite Santa Barbara",
+   "endereco": "Rua das Estrelas, 920 Ap. 311 Pav 03",
+   "preco": 165000,
+   "avaliacao": 165000,
+   "area": 24.15,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787710841365",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Fongaro",
+   "endereco": "Rua Antonio Gomes Ferreira, 65 Ap. 411 Torre B",
+   "preco": 205000,
+   "avaliacao": 205000,
+   "area": 32.39,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "01787701432522",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Maria",
+   "endereco": "Rua Curuca, 684 Ap. 1312 Pavimento 13 Torre 1",
+   "preco": 378700,
+   "avaliacao": 378700,
+   "area": 51.41,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787709141088",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Nova Sao Miguel",
+   "endereco": "Avenida Nordestina, 2780 Ap. 1403 Torre 1",
+   "preco": 230000,
+   "avaliacao": 230000,
+   "area": 37.9,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787711723404",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Jardim Prudencia",
+   "endereco": "Avenida Vereador Joao de Luca, 1790 Ap. 709 Torre 1 Pav 7 His2",
+   "preco": 198000,
+   "avaliacao": 198000,
+   "area": 24.46,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "01787701478514",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Guaianazes",
+   "endereco": "Rua Tomoichi Shimizu, 380 Ap. 1102 Pav 11 Torre 02 Vg 224",
+   "preco": 257000,
+   "avaliacao": 257000,
+   "area": 43.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "01787701225713",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Parque Esmeralda",
+   "endereco": "Estrada Velha de Itapecerica, 27 Ap. 504 Pav 5 Torre 1",
+   "preco": 228000,
+   "avaliacao": 228000,
+   "area": 41.1,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "01787702110170",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Lider",
+   "endereco": "Rua Serrana, 511 Ap. 1608 16 Pv Tr C",
+   "preco": 275000,
+   "avaliacao": 275000,
+   "area": 41.6,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "01787700706491",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Cidade Ademar",
+   "endereco": "Avenida Cupece, 1877 Ap. 1402 Pav 14 Torre 1",
+   "preco": 267000,
+   "avaliacao": 267000,
+   "area": 33.75,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "01787700764190",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Nova Cachoeirinha",
+   "endereco": "Rua Franklin do Amaral, 424 Ap. 37 Pav 3 Torre A",
+   "preco": 274000,
+   "avaliacao": 274000,
+   "area": 41.09,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "01444402753472",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Bela Vista",
+   "endereco": "Rua Major Diogo, 218 Ap. 12",
+   "preco": 196500,
+   "avaliacao": 196500,
+   "area": 29.58,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08555534360346",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Loteamento City Jaragua",
+   "endereco": "Avenida Nelson Palma Travassos, 374 Ap. 304 2º Pv Tr 06 Ed Primavera",
+   "preco": 233000,
+   "avaliacao": 233000,
+   "area": 44.1,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787706672171",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Matilde",
+   "endereco": "Avenida Osvaldo Valle Cordeiro, 1240 Ap. 97 Pav09 Torre02",
+   "preco": 210000,
+   "avaliacao": 210000,
+   "area": 41.19,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08444404921966",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Conjunto Habitacional Teotonio Vile",
+   "endereco": "Rua Teodoro Riccio, 151 Ap. 32c",
+   "preco": 211000,
+   "avaliacao": 211000,
+   "area": 40.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "01787701029442",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Itaquera",
+   "endereco": "Rua Ator Paulo Gustavo, 380 Ap. 1208 Pav 12 Torre 02 Vg 137",
+   "preco": 235000,
+   "avaliacao": 235000,
+   "area": 43.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08787706061067",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Olimpia",
+   "endereco": "Rua Dedalion, 576 Ap. 1610 Pav16 Torrea",
+   "preco": 248768.67,
+   "avaliacao": 248768.67,
+   "area": 40.75,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "01444405244382",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "29°subd Santo Amaro",
+   "endereco": "Avenida Giovanni Gronchi, 6675 Ap. 26",
+   "preco": 424752.8,
+   "avaliacao": 424752.8,
+   "area": 68.14,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "01444406167497",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Andrade",
+   "endereco": "Rua Maria Jose da Conceicao, 75 Ap. 122 Edifício A, Vg 164 e 165",
+   "preco": 400000,
+   "avaliacao": 400000,
+   "area": 58.1,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "01555532112509",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Vila Gustavo",
+   "endereco": "Avenida Julio Buono, 2351 Ap. 33",
+   "preco": 298000,
+   "avaliacao": 298000,
+   "area": 42.54,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "00000010006977",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Paulo",
+   "bairro": "Tatuape",
+   "endereco": "Rua Melo Peixoto, 120 Ap. 74 Bloco A - Ed Florenza, Vaga Não Especificada",
+   "preco": 388000,
+   "avaliacao": 388000,
+   "area": 46,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": true,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita financiamento da Caixa"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08555515854134",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Osasco",
+   "bairro": "Conceicao",
+   "endereco": "Rua Joao Alves Pedroso, 67 Ap. 33 Bl 04",
+   "preco": 205000,
+   "avaliacao": 205000,
+   "area": 50.04,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
    "id": "08787712524790",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -5753,6 +11654,234 @@ window.DADOS_AUTO={
    "data": "2027-01-07"
   },
   {
+   "id": "08555504061405",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Osasco",
+   "bairro": "Bussocaba",
+   "endereco": "Avenida Valter Boveri, 720 Ap. 1202 Pav 12 Torre 02",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 50.15,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08444424913381",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Osasco",
+   "bairro": "Padroeira",
+   "endereco": "Avenida Jose Barbosa de Siqueira, 1805 Ap. 151 Tr 02 Pav 15",
+   "preco": 280000,
+   "avaliacao": 280000,
+   "area": 44.13,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787703108860",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Osasco",
+   "bairro": "Presidente Altino",
+   "endereco": "Rua Jubair Celestino, 195 Ap. 146 Torre 4",
+   "preco": 254000,
+   "avaliacao": 254000,
+   "area": 35,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "08555537194935",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Osasco",
+   "bairro": "Recanto das Rosas",
+   "endereco": "Estrada das Rosas, 1770 Ap. 12 Bl A",
+   "preco": 210000,
+   "avaliacao": 210000,
+   "area": 32.78,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787718949009",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Osasco",
+   "bairro": "Veloso",
+   "endereco": "Avenida Sarah Veloso, 1681 Ap. 706 7 Pavimento Torre 02",
+   "preco": 255000,
+   "avaliacao": 255000,
+   "area": 36.38,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787702139193",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Osasco",
+   "bairro": "Presidente Altino",
+   "endereco": "Rua Jubair Celestino, 195 Ap. 32 Pav03 Torre04",
+   "preco": 255000,
+   "avaliacao": 255000,
+   "area": 35,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08555536409300",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Osasco",
+   "bairro": "Conceicao",
+   "endereco": "Rua Pernambucana, 350 Ap. 207 Tr 01 Pav 20",
+   "preco": 270000,
+   "avaliacao": 270000,
+   "area": 43.94,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "01444403678555",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Osasco",
+   "bairro": "Centro",
+   "endereco": "Rua Machado de Assis, 225 Ap. 105 .",
+   "preco": 710000,
+   "avaliacao": 710000,
+   "area": 80,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08555505451053",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Carapicuíba",
+   "bairro": "Conjunto Habitacional Presidente Ca",
+   "endereco": "R Sebastião Ferreira Dias Rua Belem, 69 Ap. 26 2 Pavimento Lt 01 Qd 02",
+   "preco": 207000,
+   "avaliacao": 207000,
+   "area": 42.82,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08555524620388",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Carapicuíba",
+   "bairro": "Vila Merces",
+   "endereco": "Estrada Tambory, 1395 Ap. 52 Bl03",
+   "preco": 265000,
+   "avaliacao": 265000,
+   "area": 49.96,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
    "id": "08787716739902",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -5942,6 +12071,167 @@ window.DADOS_AUTO={
     ]
    },
    "data": "2027-01-08"
+  },
+  {
+   "id": "08787708950527",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Carapicuíba",
+   "bairro": "Jardim Maria Rita",
+   "endereco": "Estrada da Gabiroba, 310 Ap. 268 Bl 04",
+   "preco": 243854.2,
+   "avaliacao": 243854.2,
+   "area": 36.19,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08444427649952",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Carapicuíba",
+   "bairro": "Vila Sylviania",
+   "endereco": "Estrada do Copiuva, 1220 Ap. 26 Bl 03",
+   "preco": 222000,
+   "avaliacao": 222000,
+   "area": 43.91,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787716421465",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Carapicuíba",
+   "bairro": "Vila Sul Americana",
+   "endereco": "Rua Ferrucio Brinatti, 445 Ap. 2004 20 Pavimento Vaga 533",
+   "preco": 282500,
+   "avaliacao": 282500,
+   "area": 35.23,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "01787701884067",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Carapicuíba",
+   "bairro": "Jardim Santa Tereza",
+   "endereco": "Rua Catagua, 802 Ap. 14 Bl A Andar 1",
+   "preco": 283865.82,
+   "avaliacao": 283865.82,
+   "area": 45.72,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08787711253335",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Carapicuíba",
+   "bairro": "Jardim Santa Tereza",
+   "endereco": "Avenida Catagua, 802 Ap. 54 Bl C",
+   "preco": 251000,
+   "avaliacao": 251000,
+   "area": 42.41,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787714157566",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Carapicuíba",
+   "bairro": "Jardim Santa Tereza",
+   "endereco": "Avenida Catagua, 802 Ap. 67 Bl A",
+   "preco": 246000,
+   "avaliacao": 246000,
+   "area": 41.4,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "01444407416865",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Carapicuíba",
+   "bairro": "Conjunto Habitacional Presidente Ca",
+   "endereco": "Rua Niteroi, 26 Ap. 21",
+   "preco": 185577.59,
+   "avaliacao": 185577.59,
+   "area": 42.82,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
   },
   {
    "id": "08787709785759",
@@ -6150,6 +12440,75 @@ window.DADOS_AUTO={
      "À vista com recursos próprios"
     ]
    }
+  },
+  {
+   "id": "08555507592444",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Jardim Rio das Pedras",
+   "endereco": "Rua Potengi, 121 Ap. 31 Pav03",
+   "preco": 175000,
+   "avaliacao": 175000,
+   "area": 55.28,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08787714337653",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Cotia",
+   "bairro": "Centro (caucaia do Alto)",
+   "endereco": "Rua Jose Manoel de Oliveira, 713 52",
+   "preco": 325000,
+   "avaliacao": 325000,
+   "area": 67.78,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08555535053021",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Furquim",
+   "endereco": "Estrada Morro Grande, 3400 Ap. 25 Bl 03 Ed Trivor",
+   "preco": 200000,
+   "avaliacao": 200000,
+   "area": 45.73,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
   },
   {
    "id": "08555539174028",
@@ -6381,6 +12740,29 @@ window.DADOS_AUTO={
    }
   },
   {
+   "id": "08444425976565",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Graca",
+   "endereco": "Rua Doutora Aparecida Fernandes de Jesus Domimgues, 640 Ap. 01 Bl 10",
+   "preco": 229000,
+   "avaliacao": 229000,
+   "area": 45.11,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
    "id": "08444412528321",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -6569,6 +12951,464 @@ window.DADOS_AUTO={
    "data": "2027-01-07"
   },
   {
+   "id": "08555537791763",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Graca",
+   "endereco": "Rua Doutora Aparecida Fernandes de Jesus, 583 Ap. 11 Bl18",
+   "preco": 200000,
+   "avaliacao": 200000,
+   "area": 38.72,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08555504867507",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Cotia",
+   "bairro": "Outeiro de Passargada",
+   "endereco": "Rua Malgaxie, 535 Lt 134b Qd 10",
+   "preco": 201000,
+   "avaliacao": 201000,
+   "area": 56.97,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08555524838804",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Cotia",
+   "bairro": "Graca",
+   "endereco": "Rua Porto Alegre, 82 Cs 134",
+   "preco": 205000,
+   "avaliacao": 205000,
+   "area": 54.24,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787707325394",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Recanto Vista Alegre",
+   "endereco": "Rua Nelson Raineri, 702 Ap. 03 Bl 02",
+   "preco": 240000,
+   "avaliacao": 240000,
+   "area": 42.69,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08444433967839",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Jardim Central",
+   "endereco": "Rua Graciano Soares de Araujo, 156 Ap. G4 Tipo 1a Tr 04",
+   "preco": 245000,
+   "avaliacao": 245000,
+   "area": 48.64,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08555531043889",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Jardim Isis",
+   "endereco": "Estrada Morro Grande, 3500 Ap. T5",
+   "preco": 175000,
+   "avaliacao": 175000,
+   "area": 45.73,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08444408702878",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Graca",
+   "endereco": "Rua Treze, 55 Ap. 21 Torre 02 Andar 2",
+   "preco": 187000,
+   "avaliacao": 187000,
+   "area": 43.7,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-11"
+  },
+  {
+   "id": "08787713686344",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Maranhao",
+   "endereco": "Avenida Doutor Odair Pacheco Pedroso, 1393 Ap. 23 Bl 01",
+   "preco": 225000,
+   "avaliacao": 225000,
+   "area": 45.24,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01444414702703",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Cotia",
+   "bairro": "Parque Santa Rita de Cassia",
+   "endereco": "Rua Brasilia, 267 Cs02",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 81.33,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08555527303723",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Jardim Isis",
+   "endereco": "Estrada Morro Grande, Sn Ap. 02 Torre 01 Ruas 08 19 e 20",
+   "preco": 180000,
+   "avaliacao": 180000,
+   "area": 44.33,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787714049860",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Caucaia do Alto",
+   "endereco": "Rua Jose Manoel de Oliveira, 743 Ap. 109 Bl D",
+   "preco": 190000,
+   "avaliacao": 190000,
+   "area": 45.18,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08555537635559",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Jardim Petropolis",
+   "endereco": "Rua Doutora Aparecida Fernandes de Jesus, 583 Ap. 43 Bl 31",
+   "preco": 177545.91,
+   "avaliacao": 177545.91,
+   "area": 38.72,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08555538595020",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Jardim Petropolis",
+   "endereco": "Rua Doutora Aparecida Fernandes de Jesus, 391 Ap. 31 Bl 01",
+   "preco": 182164.44,
+   "avaliacao": 182164.44,
+   "area": 38.72,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "01787703165939",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Lageado",
+   "endereco": "Rua Vereador Nelson Joaquim da Silva, 970 Ap. Pi36 Bl 02 3º Subsolo",
+   "preco": 270686.59,
+   "avaliacao": 270000,
+   "area": 50.04,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08787704350541",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Recanto Vista Alegre",
+   "endereco": "Rua Nelson Raineri, 702 Ap. 32 Bl 35",
+   "preco": 235000,
+   "avaliacao": 235000,
+   "area": 42.69,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787701814008",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Cotia",
+   "bairro": "Nakamura Park",
+   "endereco": "Rua Geraldo Otaviano de Almeida, 1025 Ap. 01 Bl 04",
+   "preco": 255000,
+   "avaliacao": 255000,
+   "area": 61.68,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08444408425750",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Itapevi",
+   "bairro": "Jardim Briquet",
+   "endereco": "Rua Maxaranguape, 92 Ap. 05 Lt 28 29 Qd 05",
+   "preco": 195000,
+   "avaliacao": 195000,
+   "area": 55,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "01444413608819",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Barueri",
+   "bairro": "Jardim Belval",
+   "endereco": "Avenida Henrique Goncalves Baptista, 2245 Ap. 51 Tipo 1 Edificio 3 Felicitá",
+   "preco": 439000,
+   "avaliacao": 439000,
+   "area": 59.32,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01444419056575",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Barueri",
+   "bairro": "Jardim Tupanci",
+   "endereco": "Avenida Sebastiao Davino dos Reis, 999 Ap. 206 20º Pv 272 Rua do Sol",
+   "preco": 1359271.63,
+   "avaliacao": 1354000,
+   "area": 142.54,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "08555526658730",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Barueri",
+   "bairro": "Votupoca",
+   "endereco": "Avenida Anibal Correia, 297 Ap. 144 Bl B",
+   "preco": 325000,
+   "avaliacao": 325000,
+   "area": 53.67,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
    "id": "08444429584858",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -6590,6 +13430,143 @@ window.DADOS_AUTO={
     ]
    },
    "data": "2027-01-07"
+  },
+  {
+   "id": "01219841660190",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Centro",
+   "endereco": "Avenida Salgado Filho, 503 Ap. 26, Vg 26",
+   "preco": 240000,
+   "avaliacao": 240000,
+   "area": 60.17,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787705496639",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Jardim Iv Centenario",
+   "endereco": "Avenida Jose Brumatti, 2856 Ap. 28 Bl 02",
+   "preco": 230000,
+   "avaliacao": 230000,
+   "area": 41.59,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "01555521863508",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Galvao",
+   "endereco": "R Guarulhos Avenida Jose Antonio Cabral, Sn Ap. 183 Bla2 Pav18",
+   "preco": 620000,
+   "avaliacao": 620000,
+   "area": 76.29,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
+   "id": "08787711114955",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Nova Bonsucesso",
+   "endereco": "Rua Turvolandia, 839 Ap. 86 Bl 01",
+   "preco": 220000,
+   "avaliacao": 220000,
+   "area": 42.09,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08787713469890",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Galvao",
+   "endereco": "Rua Amazonas, 391 Ap. 46 Tr 01",
+   "preco": 240000,
+   "avaliacao": 240000,
+   "area": 34.47,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08444413755666",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Guarulhos",
+   "bairro": "Cidade Parque Brasilia",
+   "endereco": "Viela Cabrobo, 7 Lt 09 Qd 2",
+   "preco": 420000,
+   "avaliacao": 420000,
+   "area": 98,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
   },
   {
    "id": "08787707621333",
@@ -6756,6 +13733,461 @@ window.DADOS_AUTO={
    "obs": "Venda online em andamento"
   },
   {
+   "id": "08444406975940",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Nova Bonsucesso",
+   "endereco": "Rua Cordeiros, 821 Cs 36 Vg 39p",
+   "preco": 191000,
+   "avaliacao": 191000,
+   "area": 45.75,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08787705895487",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Sao Joao",
+   "endereco": "Estrada Joao Pannocchia Molina, Sn Ap. 108 Bl 07 Terreo",
+   "preco": 235000,
+   "avaliacao": 235000,
+   "area": 38.42,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787712339772",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Nova Bonsucesso",
+   "endereco": "Rua Turvolandia, 839 Ap. 66 Bl 03",
+   "preco": 230000,
+   "avaliacao": 230000,
+   "area": 42.09,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08555528603860",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Parque Industrial Cumbica",
+   "endereco": "Rua Jose Miguel Ackel, Sn Ap. 43 Bl 08",
+   "preco": 210000,
+   "avaliacao": 210000,
+   "area": 43.65,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787706373549",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Sao Joao",
+   "endereco": "Estrada Joao Pannocchia Molina, 414 Ap. 203 Bl 04 Pav 01",
+   "preco": 223000,
+   "avaliacao": 223000,
+   "area": 38.42,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "01787702143940",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Alzira",
+   "endereco": "Estrada Pimentassao Miguel, Sn Ap. 33 4 Pavimento Bl 20",
+   "preco": 310000,
+   "avaliacao": 310000,
+   "area": 42.24,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787713968986",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Jardim Novo Portugal",
+   "endereco": "Rua Celso Rodrigues Salgueiro, 30 Ap. 401 Bl 18",
+   "preco": 182000,
+   "avaliacao": 182000,
+   "area": 38.4,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
+  },
+  {
+   "id": "08787711245154",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Jardim Silvestre",
+   "endereco": "R das Tulipas Rua Murutu, 479 Ap. 21 Bl B",
+   "preco": 230000,
+   "avaliacao": 230000,
+   "area": 42.24,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787708452349",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Jardim Adriana",
+   "endereco": "Rua Floro de Oliveira, 491 Ap. 410 Torre 04",
+   "preco": 289000,
+   "avaliacao": 289000,
+   "area": 42.88,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787716844072",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Centro",
+   "endereco": "Rua Padre Celestino, 579 Ap. 209 Torre 2",
+   "preco": 293488.06,
+   "avaliacao": 293488.06,
+   "area": 34.19,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787703664224",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Guarulhos",
+   "endereco": "Avenida River, 465 Ap. 508 Bl 42 4 Andar",
+   "preco": 204000,
+   "avaliacao": 204000,
+   "area": 40.32,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "08787701715212",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Nova Bonsucesso",
+   "endereco": "Rua Turvolandia, 615 Ap. 24 Tr 15",
+   "preco": 188000,
+   "avaliacao": 188000,
+   "area": 39.61,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08555536566120",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Jardim Ansalca",
+   "endereco": "Rua Ita, 55 Ap. 103 Bl 02",
+   "preco": 188000,
+   "avaliacao": 188000,
+   "area": 40.32,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "01787702152175",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Alzira",
+   "endereco": "Estrada Pimentas Sao Miguel, Sn Ap. 12 Bl 34 Pav 02",
+   "preco": 247800.91,
+   "avaliacao": 247000,
+   "area": 42.24,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
+  },
+  {
+   "id": "08787704390616",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Agua Chata",
+   "endereco": "Avenida River, 465 Ap. 103 Bl 44",
+   "preco": 220000,
+   "avaliacao": 220000,
+   "area": 40.32,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-06"
+  },
+  {
+   "id": "08555537093950",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Jardim Guilhermino",
+   "endereco": "Rua Jose Miguel Ackel, 2637 Ap. 43 Bl 01",
+   "preco": 195000,
+   "avaliacao": 195000,
+   "area": 44.77,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "01444408079382",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Guarulhos",
+   "bairro": "Jardim Celia",
+   "endereco": "Rua Salgado, 217 Casa 21a",
+   "preco": 391475.38,
+   "avaliacao": 391475.38,
+   "area": 59.22,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08787713455113",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Jardim Novo Portugal",
+   "endereco": "Rua Celso Rodrigues Salgueiro, 30 Ap. 502 Bl 09",
+   "preco": 182006.73,
+   "avaliacao": 182000,
+   "area": 38.4,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "08787707015646",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarulhos",
+   "bairro": "Vila Augusta",
+   "endereco": "Rua Santa Izabel, 637 Ap. 608",
+   "preco": 171565.2,
+   "avaliacao": 171565.2,
+   "area": 32.4,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "01444407353979",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Terreno",
+   "cidade": "Itapecerica da Serra",
+   "bairro": "Palmeiras",
+   "endereco": "Estrada Joaquim Cardoso Filho, 41 Lt05 Qd01",
+   "preco": 215000,
+   "avaliacao": 215000,
+   "area": 1970.25,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
    "id": "00000010208099",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -6825,6 +14257,76 @@ window.DADOS_AUTO={
    "data": "2027-01-13"
   },
   {
+   "id": "08787707529933",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Diadema",
+   "bairro": "Centro",
+   "endereco": "Rua Arthur Sampaio Moreira, 170 Ap. 167",
+   "preco": 345000,
+   "avaliacao": 345000,
+   "area": 45,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "01555538602443",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Diadema",
+   "bairro": "Centro",
+   "endereco": "Avenida Alda, 858 Ap. 116 Torre 2",
+   "preco": 369642.29,
+   "avaliacao": 580000,
+   "area": 66.8,
+   "quartos": 2,
+   "modalidade": "Licitação aberta",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": true,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita financiamento da Caixa",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-08"
+  },
+  {
+   "id": "08787715927144",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Diadema",
+   "bairro": "Vila Odete",
+   "endereco": "Rua Annita, 225 Ap. 1302 Pav13 Torre01",
+   "preco": 322000,
+   "avaliacao": 322000,
+   "area": 45.54,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-26"
+  },
+  {
    "id": "01444420766130",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -6869,6 +14371,29 @@ window.DADOS_AUTO={
      "À vista com recursos próprios"
     ]
    }
+  },
+  {
+   "id": "08444416261958",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Peruíbe",
+   "bairro": "Cidade Nova Peruibe",
+   "endereco": "Rua Barao do Rio Branco, 439 Cs B Qd 118 Lt 06 Parte B",
+   "preco": 215000,
+   "avaliacao": 215000,
+   "area": 69.89,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-18"
   },
   {
    "id": "08555538683301",
@@ -6916,6 +14441,97 @@ window.DADOS_AUTO={
     ]
    },
    "data": "2027-01-07"
+  },
+  {
+   "id": "01444412707252",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Santos",
+   "bairro": "Vila Mathias",
+   "endereco": "Rua Julio de Mesquita, 158 Ap. 108",
+   "preco": 225000,
+   "avaliacao": 225000,
+   "area": 75,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
+   "id": "01555529675034",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Santos",
+   "bairro": "Marape",
+   "endereco": "Avenida Prefeito Doutor Antonio Manoel de Carvalho, 530 Ap. 143 Pav 14º Bl Porto",
+   "preco": 270000,
+   "avaliacao": 270000,
+   "area": 52.39,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01444407372051",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Santos",
+   "bairro": "Sao Jorge",
+   "endereco": "Rua Eduardo Alves, 592",
+   "preco": 369772.74,
+   "avaliacao": 369772.74,
+   "area": 95.3,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01555519056978",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Santos",
+   "bairro": "Embare",
+   "endereco": "Rua Galeao Coutinho, 331 Ap. 02",
+   "preco": 459759,
+   "avaliacao": 459759,
+   "area": 94,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-06"
   },
   {
    "id": "08444427278393",
@@ -7106,6 +14722,52 @@ window.DADOS_AUTO={
    "data": "2027-01-13"
   },
   {
+   "id": "01444418461301",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Vicente",
+   "bairro": "Vila Nossa Senhora de Fatima",
+   "endereco": "Rua Curacao, 344 8",
+   "preco": 260000,
+   "avaliacao": 260000,
+   "area": 59.11,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08444430129875",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Vicente",
+   "bairro": "Catiapoa",
+   "endereco": "Rua Roberto de Campos Bicudo, 67 Ap. 33",
+   "preco": 235000,
+   "avaliacao": 235000,
+   "area": 62.94,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-01"
+  },
+  {
    "id": "01787702386613",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -7127,6 +14789,122 @@ window.DADOS_AUTO={
      "Aceita usar FGTS (se você se enquadrar nas regras)"
     ]
    }
+  },
+  {
+   "id": "08444429981555",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Vicente",
+   "bairro": "Parque Bitaru",
+   "endereco": "Rua Santa Cruz, 589",
+   "preco": 350000,
+   "avaliacao": 350000,
+   "area": 109.28,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": true,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita financiamento da Caixa",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-02"
+  },
+  {
+   "id": "08787725289698",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Vicente",
+   "bairro": "Catiapoa",
+   "endereco": "Rua Aleixo Garcia, 30 Ap. 511 6º Pav",
+   "preco": 355372,
+   "avaliacao": 355372,
+   "area": 47.34,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01444415882616",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Vicente",
+   "bairro": "Parque Sao Vicente",
+   "endereco": "Rua Guarany, 500 Ap. 37 Pav 4 Bl D Ed Tessalonica",
+   "preco": 245000,
+   "avaliacao": 245000,
+   "area": 68.33,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-02-15"
+  },
+  {
+   "id": "08444436626390",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "São Vicente",
+   "bairro": "Vila Cascatinha",
+   "endereco": "Rua General Etchgoyen, 64 Ap. 09 1 º Pav",
+   "preco": 320000,
+   "avaliacao": 320000,
+   "area": 45.24,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01444407882009",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "São Vicente",
+   "bairro": "Parque Sao Vicente",
+   "endereco": "Rua Alves do Bugre, 379 Cs 01",
+   "preco": 292000,
+   "avaliacao": 292000,
+   "area": 95.1,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-11"
   },
   {
    "id": "00000010217508",
@@ -7174,6 +14952,51 @@ window.DADOS_AUTO={
    "data": "2027-01-08"
   },
   {
+   "id": "08787710175365",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarujá",
+   "bairro": "Mar e Ceu",
+   "endereco": "Rua Allan Kardec, 175 Ap. 12 1 Pavimento Bl C",
+   "preco": 272000,
+   "avaliacao": 272000,
+   "area": 45.25,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01444401628771",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Apartamento",
+   "cidade": "Guarujá",
+   "bairro": "Enseada",
+   "endereco": "Rua Dois de Junho, 155 Ap. 24 Bl Ii",
+   "preco": 391000,
+   "avaliacao": 391000,
+   "area": 73.18,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
    "id": "01444419006632",
    "fonte": "Caixa",
    "caixaPaga": "parcial",
@@ -7218,6 +15041,142 @@ window.DADOS_AUTO={
     ]
    },
    "data": "2027-01-13"
+  },
+  {
+   "id": "08444432104330",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Caraguatatuba",
+   "bairro": "Jardim Britania",
+   "endereco": "R Avenida Ivo Goncalves Relva, 1477 Casa 02",
+   "preco": 345000,
+   "avaliacao": 345000,
+   "area": 46.57,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "01444414405610",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Itanhaém",
+   "bairro": "Cibratel Ii",
+   "endereco": "Avenida Padre Joao Daniel, 1330 Casa 06",
+   "preco": 202000,
+   "avaliacao": 202000,
+   "area": 40.03,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-12"
+  },
+  {
+   "id": "01444424567965",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Itanhaém",
+   "bairro": "Cibratel Ii",
+   "endereco": "Rua Mato Grosso, 1055 Casa 01",
+   "preco": 167000,
+   "avaliacao": 167000,
+   "area": 42.26,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-19"
+  },
+  {
+   "id": "08444409403017",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Itanhaém",
+   "bairro": "Jardim Suarao (interior)",
+   "endereco": "Rua Dom Jose Varani, 1233 Lt 02 Qd 46",
+   "preco": 227000,
+   "avaliacao": 227000,
+   "area": 66,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": true,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios",
+     "Aceita usar FGTS (se você se enquadrar nas regras)"
+    ]
+   },
+   "data": "2027-01-20"
+  },
+  {
+   "id": "01444422309845",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Itanhaém",
+   "bairro": "Tupy",
+   "endereco": "Rua Aimores, 108 Lt 04 Qd 39 Cs 02",
+   "preco": 285000,
+   "avaliacao": 285000,
+   "area": 59.87,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-25"
+  },
+  {
+   "id": "01444405921368",
+   "fonte": "Caixa",
+   "caixaPaga": "parcial",
+   "tipo": "Casa",
+   "cidade": "Itanhaém",
+   "bairro": "Marrocos",
+   "endereco": "Avenida Verde Mar, 24 Casa 03",
+   "preco": 323000,
+   "avaliacao": 323000,
+   "area": 100.45,
+   "modalidade": "Leilão SFI",
+   "pag": {
+    "av": "À vista",
+    "fgts": false,
+    "fin": false,
+    "det": [
+     "À vista com recursos próprios"
+    ]
+   },
+   "data": "2027-01-19"
   }
  ],
  "carros": [
@@ -7435,8 +15394,8 @@ window.DADOS_AUTO={
    "condicao": "Frota GM",
    "doc": "Judicial",
    "km": 26671,
-   "lance": 101500,
-   "lanceLabel": "4 lances",
+   "lance": 102000,
+   "lanceLabel": "5 lances",
    "patio": "Alvorada - RS - RS",
    "vendedor": "General Motors do Brasil Ltda",
    "obs": "Termina 23/12/2026",
