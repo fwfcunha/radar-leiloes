@@ -2,10 +2,11 @@ name: Localizar imóveis no mapa
 on:
   push:
     branches: [main]
-    paths: [dados.js, dados-auto.js, scripts/geocode.py]
+    paths: [dados.js]
   workflow_dispatch:
 permissions:
   contents: write
+concurrency: { group: dados, cancel-in-progress: false }
 jobs:
   geocode:
     runs-on: ubuntu-latest
@@ -19,4 +20,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add coords.js
-          git diff --cached --quiet || (git commit -m "Atualiza coordenadas dos imóveis" && git push)
+          git diff --cached --quiet || (git commit -m "Atualiza coordenadas dos imóveis" && git pull --rebase -X theirs && git push)
