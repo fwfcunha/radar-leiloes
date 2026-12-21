@@ -23,13 +23,14 @@ const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUppe
 const NOMES_IBGE = {};
 async function carregarNomesIbge(uf) {
   if (NOMES_IBGE[uf]) return;
-  for (let t = 0; t < 5; t++) {
+  NOMES_IBGE[uf] = {}; // tenta uma vez só por estado; se falhar, usa o mapa de acentos
+  for (let t = 0; t < 4; t++) {
     try {
       const r = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios`);
       const j = await r.json();
       NOMES_IBGE[uf] = Object.fromEntries(j.map(m => [semAcento(m.nome), m.nome]));
       console.log(`IBGE: ${j.length} municípios em ${uf}`); return;
-    } catch (e) { console.log('IBGE falhou:', e.message); await new Promise(r => setTimeout(r, 5000 * (t + 1))); }
+    } catch (e) { console.log('IBGE falhou:', e.message); await new Promise(r => setTimeout(r, 3000 * (t + 1))); }
   }
 }
 const DISTRITOS = [['Pirituba', /PIRITUBA/], ['Butantã', /BUTANT/], ['Jaguaré', /JAGUAR/], ['Vila São Francisco', /S(AO|ÃO) FRANCISCO/]];
