@@ -36,6 +36,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # pega os dados mais recentes, não os do momento em que a coleta começou
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-python@v5

@@ -20,13 +20,14 @@ export const UFS = {
   SE: ['sergipe', 'SERGIPE'], TO: ['tocantins', 'TOCANTINS'],
 };
 const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-let NOMES_IBGE = {};
+const NOMES_IBGE = {};
 async function carregarNomesIbge(uf) {
+  if (NOMES_IBGE[uf]) return;
   for (let t = 0; t < 5; t++) {
     try {
       const r = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios`);
       const j = await r.json();
-      NOMES_IBGE = Object.fromEntries(j.map(m => [semAcento(m.nome), m.nome]));
+      NOMES_IBGE[uf] = Object.fromEntries(j.map(m => [semAcento(m.nome), m.nome]));
       console.log(`IBGE: ${j.length} municípios em ${uf}`); return;
     } catch (e) { console.log('IBGE falhou:', e.message); await new Promise(r => setTimeout(r, 5000 * (t + 1))); }
   }
@@ -45,9 +46,12 @@ function cidadeDoCard(t, uf) {
   const c = (t.match(new RegExp('CEP: [\\d-]+, (.+?) - ' + UFS[uf][1] + '\\b')) || [])[1];
   if (!c) return null;
   const k = semAcento(c);
-  return NOMES_IBGE[k] || (uf === 'SP' && NOMES[c.trim()]) || acentuar(titulo(c.trim()));
+  return (NOMES_IBGE[uf] || {})[k] || (uf === 'SP' && NOMES[c.trim()]) || acentuar(titulo(c.trim()));
 }
-export function cardParaImovel(id, t, uf) {
+export function cardParaImovel(id, t, ufPagina) {
+  // a página de um estado às vezes traz cartões de outros (ex.: a do Pará traz Paraná e Paraíba)
+  const uf = ((t.match(/— ([A-Z]{2}) (?:APARTAMENTO|CASA|SOBRADO|TERRENO)/) || [])[1]) || ufPagina;
+  if (!UFS[uf]) return null;
   const cidade = cidadeDoCard(t, uf);
   if (!cidade) return null;
   const tipoM = t.match(new RegExp('— ' + uf + ' (APARTAMENTO|CASA|SOBRADO|TERRENO)')); if (!tipoM) return null;
@@ -101,6 +105,8 @@ async function coletarLeilaoMap(browser, uf) {
         }));
         for (const [id, t] of cards) {
           if (!id) continue; n++;
+          const ufc = (t.match(/— ([A-Z]{2}) /) || [])[1];
+          if (ufc && UFS[ufc] && !NOMES_IBGE[ufc]) await carregarNomesIbge(ufc);
           const o = cardParaImovel(id, t, uf);
           if (o) imoveis.set(id, o);
           else if (ruins++ < 4) console.log('Cartão não aproveitado:', t.slice(0, 300));
@@ -175,10 +181,13 @@ if (modo === 'estado') {
 } else if (modo === 'juntar') {
   fs.mkdirSync('dados-uf', { recursive: true });
   const anterior = fs.existsSync('dados-auto.js') ? (() => { global.window = {}; eval(fs.readFileSync('dados-auto.js', 'utf8')); return window.DADOS_AUTO; })() : null;
-  const porUF = {}, ufs = {}, log = [];
+  const porUF = {}, ufs = {}, log = [], novos = {};
+  if (fs.existsSync('parte')) for (const f of fs.readdirSync('parte').filter(f => f.endsWith('.json'))) {
+    const ufArq = f.slice(0, 2);
+    for (const i of JSON.parse(fs.readFileSync('parte/' + f, 'utf8'))) { const u = i.uf || ufArq; (novos[u] = novos[u] || new Map()).set(i.id, { ...i, uf: u }); }
+  }
   for (const uf of Object.keys(UFS)) {
-    let lista = null, origem = 'nova';
-    if (fs.existsSync(`parte/${uf}.json`)) lista = JSON.parse(fs.readFileSync(`parte/${uf}.json`, 'utf8'));
+    let lista = novos[uf] ? [...novos[uf].values()] : null, origem = 'nova';
     const antigo = uf === 'SP' ? (anterior && anterior.imoveis || null) : (fs.existsSync(`dados-uf/${uf}.js`) ? lerUF(`dados-uf/${uf}.js`) : null);
     // se a leitura falhou ou veio muito menor que a anterior, mantém a anterior
     if (!lista || (antigo && antigo.length > 50 && lista.length < antigo.length * 0.5)) { lista = antigo; origem = 'anterior'; }
