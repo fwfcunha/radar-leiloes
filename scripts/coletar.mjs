@@ -167,7 +167,7 @@ async function coletarCarros() {
 //   node scripts/coletar.mjs juntar      -> junta parte/*.json (ou o arquivo anterior do estado), lê carros
 //                                           e grava dados-auto.js (SP, carros, resumo) e dados-uf/<UF>.js
 const [modo, arg] = process.argv.slice(2);
-const lerUF = f => { const t = fs.readFileSync(f, 'utf8'); return JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1)); };
+const lerUF = f => { const t = fs.readFileSync(f, 'utf8'); return JSON.parse(t.slice(t.indexOf(']=') + 2, t.lastIndexOf(']') + 1)); };
 
 if (modo === 'estado') {
   const uf = arg.toUpperCase();
