@@ -22,12 +22,14 @@ export const UFS = {
 const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 let NOMES_IBGE = {};
 async function carregarNomesIbge(uf) {
-  try {
-    const r = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios`);
-    const j = await r.json();
-    NOMES_IBGE = Object.fromEntries(j.map(m => [semAcento(m.nome), m.nome]));
-    console.log(`IBGE: ${j.length} municípios em ${uf}`);
-  } catch (e) { console.log('IBGE falhou:', e.message); }
+  for (let t = 0; t < 5; t++) {
+    try {
+      const r = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios`);
+      const j = await r.json();
+      NOMES_IBGE = Object.fromEntries(j.map(m => [semAcento(m.nome), m.nome]));
+      console.log(`IBGE: ${j.length} municípios em ${uf}`); return;
+    } catch (e) { console.log('IBGE falhou:', e.message); await new Promise(r => setTimeout(r, 5000 * (t + 1))); }
+  }
 }
 const DISTRITOS = [['Pirituba', /PIRITUBA/], ['Butantã', /BUTANT/], ['Jaguaré', /JAGUAR/], ['Vila São Francisco', /S(AO|ÃO) FRANCISCO/]];
 const DESC_MIN = 0; // traz tudo; o site filtra por desconto (padrão 30%)
@@ -87,7 +89,11 @@ async function coletarLeilaoMap(browser, uf) {
     try {
       await page.goto(`https://leilaomap.com.br/imoveis/${UFS[uf][0]}`, { waitUntil: 'networkidle', timeout: 90000 });
       await page.waitForTimeout(2500);
-      let n = 0;
+      if (!(await page.$('a[href*="/imovel/"]'))) {
+        console.log('Nenhum cartão. Endereço:', page.url(), 'Título:', await page.title());
+        console.log((await page.innerText('body')).replace(/\s+/g, ' ').slice(0, 600));
+      }
+      let n = 0, ruins = 0;
       for (let pg = 0; pg < 1500; pg++) {
         const cards = await page.$$eval('a[href*="/imovel/"]', as => as.map(a => {
           const c = a.closest('article,li,[class*="card"]') || a;
@@ -97,6 +103,7 @@ async function coletarLeilaoMap(browser, uf) {
           if (!id) continue; n++;
           const o = cardParaImovel(id, t, uf);
           if (o) imoveis.set(id, o);
+          else if (ruins++ < 4) console.log('Cartão não aproveitado:', t.slice(0, 300));
         }
         const prox = page.locator('button', { hasText: /^Próximo$/ });
         if (!(await prox.count()) || await prox.first().isDisabled()) break;

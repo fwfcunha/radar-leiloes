@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '17 8 * * *'   # 05:17 em São Paulo
   workflow_dispatch:
+    inputs:
+      ufs: { description: 'Só estes estados, em JSON (ex.: ["PR","PB"]). Vazio = todos', required: false, default: '' }
   push:
     branches: [main]
     paths: [scripts/coletar.mjs, .github/workflows/coletar.yml]
@@ -18,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        uf: [SP, RJ, MG, PR, RS, SC, GO, BA, PE, CE, DF, ES, MT, MS, PA, PB, RN, AL, SE, PI, MA, TO, RO, AM, AC, AP, RR]
+        uf: ${{ fromJSON(inputs.ufs || '["SP","RJ","MG","PR","RS","SC","GO","BA","PE","CE","DF","ES","MT","MS","PA","PB","RN","AL","SE","PI","MA","TO","RO","AM","AC","AP","RR"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
