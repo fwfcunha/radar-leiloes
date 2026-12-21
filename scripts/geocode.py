@@ -8,9 +8,15 @@ def carregar_dados():
     import subprocess
     js = ("global.window={};const fs=require('fs');eval(fs.readFileSync('dados.js','utf8'));"
           "if(fs.existsSync('dados-auto.js'))eval(fs.readFileSync('dados-auto.js','utf8'));"
-          "const b=window.DADOS_BASE,a=window.DADOS_AUTO||{imoveis:[]};"
-          "process.stdout.write(JSON.stringify({imoveis:b.imoveis.concat(a.imoveis)}))")
+          "if(fs.existsSync('dados-uf'))for(const f of fs.readdirSync('dados-uf').sort())eval(fs.readFileSync('dados-uf/'+f,'utf8'));"
+          "const b=window.DADOS_BASE,a=window.DADOS_AUTO||{imoveis:[]},o=Object.values(window.RADAR_UF||{}).flat();"
+          "process.stdout.write(JSON.stringify({imoveis:b.imoveis.concat(a.imoveis,a.disputas||[],o)}))")
     return json.loads(subprocess.check_output(["node", "-e", js], cwd=ROOT))
+
+ESTADOS = {"AC": "Acre", "AL": "Alagoas", "AP": "Amapá", "AM": "Amazonas", "BA": "Bahia", "CE": "Ceará", "DF": "Distrito Federal",
+    "ES": "Espírito Santo", "GO": "Goiás", "MA": "Maranhão", "MT": "Mato Grosso", "MS": "Mato Grosso do Sul", "MG": "Minas Gerais",
+    "PA": "Pará", "PB": "Paraíba", "PR": "Paraná", "PE": "Pernambuco", "PI": "Piauí", "RJ": "Rio de Janeiro", "RN": "Rio Grande do Norte",
+    "RS": "Rio Grande do Sul", "RO": "Rondônia", "RR": "Roraima", "SC": "Santa Catarina", "SP": "São Paulo", "SE": "Sergipe", "TO": "Tocantins"}
 
 def consulta(params):
     url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode({**params, "format": "jsonv2", "limit": 1, "addressdetails": 1, "countrycodes": "br"})
@@ -35,7 +41,7 @@ def main():
         t = saida_p.read_text(encoding="utf-8")
         antigos = json.loads(t[t.index("{"): t.rindex("}") + 1])
     coords = {}
-    novos, MAX_NOVOS, cache = 0, 600, {}
+    novos, MAX_NOVOS, cache = 0, 900, {}
     for i in dados["imoveis"]:
         k = i["id"]
         if k in antigos:
@@ -46,15 +52,16 @@ def main():
         if novos > MAX_NOVOS:
             continue  # o resto fica para a próxima execução
         cidade, bairro = i.get("cidade", ""), i.get("bairro", "")
+        estado = ESTADOS.get(str(i.get("uf") or "SP").upper(), "São Paulo")
         com_num, so_rua = limpar_rua(i.get("endereco", ""))
         generica = re.match(r"(rua|avenida|av\.?)\s+\d+\b", so_rua, re.I)
         tentativas = [] if generica else [
-            ("numero", {"street": com_num, "city": cidade, "state": "São Paulo"}),
-            ("rua", {"street": so_rua, "city": cidade, "state": "São Paulo"}),
+            ("numero", {"street": com_num, "city": cidade, "state": estado}),
+            ("rua", {"street": so_rua, "city": cidade, "state": estado}),
         ]
         tentativas += [
-            ("bairro", {"q": f"{bairro}, {cidade}, São Paulo"}),
-            ("cidade", {"city": cidade, "state": "São Paulo"}),
+            ("bairro", {"q": f"{bairro}, {cidade}, {estado}"}),
+            ("cidade", {"city": cidade, "state": estado}),
         ]
         for prec, p in tentativas:
             ck = json.dumps(p, sort_keys=True) if prec in ("bairro", "cidade") else None
@@ -74,7 +81,7 @@ def main():
                 print(k, prec, r.get("display_name", "")[:90]); break
             elif ck:
                 cache[ck] = None
-    saida_p.write_text("window.COORDS=" + json.dumps(coords, ensure_ascii=False, indent=0) + ";\n", encoding="utf-8")
+    saida_p.write_text("window.COORDS=" + json.dumps(coords, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
 if __name__ == "__main__":
     main()

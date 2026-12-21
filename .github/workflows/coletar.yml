@@ -1,7 +1,7 @@
 name: Atualizar dados todo dia
 on:
   schedule:
-    - cron: '17 9 * * *'   # 06:17 em São Paulo
+    - cron: '17 8 * * *'   # 05:17 em São Paulo
   workflow_dispatch:
   push:
     branches: [main]
@@ -10,7 +10,26 @@ permissions:
   contents: write
 concurrency: { group: dados, cancel-in-progress: false }
 jobs:
-  coletar:
+  estados:
+    # um robô por estado, alguns ao mesmo tempo
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        uf: [SP, RJ, MG, PR, RS, SC, GO, BA, PE, CE, DF, ES, MT, MS, PA, PB, RN, AL, SE, PI, MA, TO, RO, AM, AC, AP, RR]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node scripts/coletar.mjs estado ${{ matrix.uf }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'parte-${{ matrix.uf }}', path: parte/, if-no-files-found: ignore, retention-days: 3 }
+  juntar:
+    needs: estados
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -19,12 +38,14 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
-      - run: node scripts/coletar.mjs
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'parte-*', path: parte, merge-multiple: true }
+        continue-on-error: true
+      - run: node scripts/coletar.mjs juntar
       - run: python scripts/geocode.py
       - name: Salvar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dados-auto.js coords.js
+          git add dados-auto.js dados-uf coords.js
           git diff --cached --quiet || (git commit -m "Atualização automática dos dados" && git pull --rebase -X theirs && git push)

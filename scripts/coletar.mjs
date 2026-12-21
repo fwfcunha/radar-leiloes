@@ -1,6 +1,6 @@
 // Coleta diária automática: imóveis da Caixa (pelas páginas públicas do LeilãoMap)
 // e carros da Superbid/Sold. Gera dados-auto.js, que o index.html junta com dados.js.
-import { chromium } from 'playwright';
+// playwright só é carregado no modo estado
 import fs from 'node:fs';
 
 const CIDADES = {
@@ -9,6 +9,26 @@ const CIDADES = {
   'peruibe': 'Peruíbe', 'sao-sebastiao': 'São Sebastião', 'ilhabela': 'Ilhabela', 'santos': 'Santos', 'sao-vicente': 'São Vicente',
   'bertioga': 'Bertioga', 'guaruja': 'Guarujá', 'ubatuba': 'Ubatuba', 'caraguatatuba': 'Caraguatatuba', 'itanhaem': 'Itanhaém',
 };
+// Estados: sigla -> [endereço no LeilãoMap, nome como aparece no cartão]
+export const UFS = {
+  AC: ['acre', 'ACRE'], AL: ['alagoas', 'ALAGOAS'], AP: ['amapa', 'AMAPA'], AM: ['amazonas', 'AMAZONAS'], BA: ['bahia', 'BAHIA'],
+  CE: ['ceara', 'CEARA'], DF: ['distrito-federal', 'DISTRITO FEDERAL'], ES: ['espirito-santo', 'ESPIRITO SANTO'], GO: ['goias', 'GOIAS'],
+  MA: ['maranhao', 'MARANHAO'], MT: ['mato-grosso', 'MATO GROSSO'], MS: ['mato-grosso-do-sul', 'MATO GROSSO DO SUL'], MG: ['minas-gerais', 'MINAS GERAIS'],
+  PA: ['para', 'PARA'], PB: ['paraiba', 'PARAIBA'], PR: ['parana', 'PARANA'], PE: ['pernambuco', 'PERNAMBUCO'], PI: ['piaui', 'PIAUI'],
+  RJ: ['rio-de-janeiro', 'RIO DE JANEIRO'], RN: ['rio-grande-do-norte', 'RIO GRANDE DO NORTE'], RS: ['rio-grande-do-sul', 'RIO GRANDE DO SUL'],
+  RO: ['rondonia', 'RONDONIA'], RR: ['roraima', 'RORAIMA'], SC: ['santa-catarina', 'SANTA CATARINA'], SP: ['sao-paulo', 'SAO PAULO'],
+  SE: ['sergipe', 'SERGIPE'], TO: ['tocantins', 'TOCANTINS'],
+};
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+let NOMES_IBGE = {};
+async function carregarNomesIbge(uf) {
+  try {
+    const r = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios`);
+    const j = await r.json();
+    NOMES_IBGE = Object.fromEntries(j.map(m => [semAcento(m.nome), m.nome]));
+    console.log(`IBGE: ${j.length} municípios em ${uf}`);
+  } catch (e) { console.log('IBGE falhou:', e.message); }
+}
 const DISTRITOS = [['Pirituba', /PIRITUBA/], ['Butantã', /BUTANT/], ['Jaguaré', /JAGUAR/], ['Vila São Francisco', /S(AO|ÃO) FRANCISCO/]];
 const DESC_MIN = 0; // traz tudo; o site filtra por desconto (padrão 30%)
 const hoje = new Date().toISOString().slice(0, 10);
@@ -19,15 +39,16 @@ const MODS = [[/LICITA/, 'Licitação aberta'], [/VENDA DIRETA ONLINE|COMPRA DIR
 const NOMES = Object.fromEntries(Object.values(CIDADES).map(n => [n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(), n]));
 const ACENTOS = { Sao: 'São', Joao: 'João', Jose: 'José', Ribeirao: 'Ribeirão', Andre: 'André', Conceicao: 'Conceição', Aracatuba: 'Araçatuba', Taubate: 'Taubaté', Jundiai: 'Jundiaí', Maua: 'Mauá', Guaruja: 'Guarujá', Itanhaem: 'Itanhaém', Peruibe: 'Peruíbe', Mongagua: 'Mongaguá', Sebastiao: 'Sebastião', Carapicuiba: 'Carapicuíba', Parnaiba: 'Parnaíba', Guacu: 'Guaçu', Mirim: 'Mirim', Braganca: 'Bragança', Paulinia: 'Paulínia', Hortolandia: 'Hortolândia', Sumare: 'Sumaré', Limeira: 'Limeira', Marilia: 'Marília', Assis: 'Assis', Botucatu: 'Botucatu', Itu: 'Itu', Tatui: 'Tatuí', Jacarei: 'Jacareí', Guaratingueta: 'Guaratinguetá', Lorena: 'Lorena', Ourinhos: 'Ourinhos', Avare: 'Avaré', Votuporanga: 'Votuporanga', Aracoiaba: 'Araçoiaba', Atibaia: 'Atibaia', Barretos: 'Barretos', Birigui: 'Birigui', Cacapava: 'Caçapava', Cosmopolis: 'Cosmópolis', Embu: 'Embu', Guaracai: 'Guaraçaí', Indaiatuba: 'Indaiatuba', Ilhabela: 'Ilhabela', Itapetininga: 'Itapetininga', Valinhos: 'Valinhos', Vinhedo: 'Vinhedo', Sertaozinho: 'Sertãozinho', Jaboticabal: 'Jaboticabal', Bebedouro: 'Bebedouro', Lencois: 'Lençóis', Pirassununga: 'Pirassununga', Santa: 'Santa', Barbara: 'Bárbara', Mogi: 'Mogi', Paulo: 'Paulo', Caraguatatuba: 'Caraguatatuba', Cubatao: 'Cubatão', Taboao: 'Taboão', Poa: 'Poá', Cajamar: 'Cajamar', Aruja: 'Arujá', Itaquaquecetuba: 'Itaquaquecetuba', Ribeirao: 'Ribeirão', Pires: 'Pires', Varzea: 'Várzea', Mairipora: 'Mairiporã', Aguas: 'Águas', Lindoia: 'Lindóia', Socorro: 'Socorro', Itatiba: 'Itatiba', Nova: 'Nova', Odessa: 'Odessa', Americana: 'Americana', Leme: 'Leme', Araras: 'Araras', Rio: 'Rio', Claro: 'Claro' };
 const acentuar = n => n.split(' ').map(w => ACENTOS[w] || w).join(' ');
-function cidadeDoCard(t) {
-  const c = (t.match(/CEP: [\d-]+, (.+?) - SAO PAULO/) || [])[1];
+function cidadeDoCard(t, uf) {
+  const c = (t.match(new RegExp('CEP: [\\d-]+, (.+?) - ' + UFS[uf][1] + '\\b')) || [])[1];
   if (!c) return null;
-  return NOMES[c.trim()] || acentuar(titulo(c.trim()));
+  const k = semAcento(c);
+  return NOMES_IBGE[k] || (uf === 'SP' && NOMES[c.trim()]) || acentuar(titulo(c.trim()));
 }
-function cardParaImovel(id, t, cidadeLista) {
-  const cidade = cidadeDoCard(t) || cidadeLista;
+export function cardParaImovel(id, t, uf) {
+  const cidade = cidadeDoCard(t, uf);
   if (!cidade) return null;
-  const tipoM = t.match(/— SP (APARTAMENTO|CASA|SOBRADO|TERRENO)/); if (!tipoM) return null;
+  const tipoM = t.match(new RegExp('— ' + uf + ' (APARTAMENTO|CASA|SOBRADO|TERRENO)')); if (!tipoM) return null;
   const av = num((t.match(/Avaliação: R\$ ([\d.,]+)/) || [])[1]);
   const pr = num((t.match(/Avaliação: R\$ [\d.,]+ R\$ ([\d.,]+)/) || [])[1]);
   if (!av || !pr) return null;
@@ -38,7 +59,7 @@ function cardParaImovel(id, t, cidadeLista) {
   const end = ((t.match(/(?:RUA|AVENIDA|AV|ESTRADA|ALAMEDA|TRAVESSA|PRACA|RODOVIA|VIELA|LARGO|R )[^]*?CEP/) || [''])[0]).replace(/ - CEP$/, '');
   const partes = end.split(',');
   const bairro = partes.length > 1 ? titulo(partes.pop().trim()) : '';
-  const cab = (t.match(/imóvel (?:EM DISPUTA )?(.*?)— SP/) || [])[1] || '';
+  const cab = (t.match(new RegExp('imóvel (?:EM DISPUTA )?(.*?)— ' + uf)) || [])[1] || '';
   const modalidade = (MODS.find(([re]) => re.test(cab)) || [, 'Venda'])[1];
   const area = num((t.match(/([\d.,]+) m² priv/) || t.match(/([\d.,]+) m²/) || [])[1]) || undefined;
   const quartos = +((t.match(/% (\d) /) || [])[1] || 0) || undefined;
@@ -48,7 +69,7 @@ function cardParaImovel(id, t, cidadeLista) {
   if (fgts) det.push('Aceita usar FGTS (se você se enquadrar nas regras)');
   const praca = (t.match(/1ª Praça: (\d\d)\/(\d\d)\/(\d{4})/) || []);
   const o = {
-    id, fonte: 'Caixa', caixaPaga: 'parcial', tipo: titulo(tipoM[1]).replace('Sobrado', 'Casa'), cidade, bairro,
+    id, uf, fonte: 'Caixa', caixaPaga: 'parcial', tipo: titulo(tipoM[1]).replace('Sobrado', 'Casa'), cidade, bairro,
     endereco: titulo(partes.join(',').replace(/,N\. /, ', ').replace(/APTO\./, 'ap.')), preco: pr, avaliacao: av, area, quartos, modalidade,
     pag: { av: 'À vista', fgts, fin, det },
   };
@@ -59,22 +80,22 @@ function cardParaImovel(id, t, cidadeLista) {
   return o;
 }
 
-async function coletarLeilaoMap(browser) {
+async function coletarLeilaoMap(browser, uf) {
   const page = await browser.newPage();
   const imoveis = new Map(), resumo = {};
-  for (const [slug, cidade] of [['', 'Estado de SP']]) {
+  for (const cidade of [uf]) {
     try {
-      await page.goto(`https://leilaomap.com.br/imoveis/sao-paulo${slug ? '/' + slug : ''}`, { waitUntil: 'networkidle', timeout: 60000 });
+      await page.goto(`https://leilaomap.com.br/imoveis/${UFS[uf][0]}`, { waitUntil: 'networkidle', timeout: 90000 });
       await page.waitForTimeout(2500);
       let n = 0;
-      for (let pg = 0; pg < 600; pg++) {
+      for (let pg = 0; pg < 1500; pg++) {
         const cards = await page.$$eval('a[href*="/imovel/"]', as => as.map(a => {
           const c = a.closest('article,li,[class*="card"]') || a;
           return [(a.getAttribute('href').match(/(\d{11,14})/) || [])[1], c.innerText.replace(/\s+/g, ' ')];
         }));
         for (const [id, t] of cards) {
           if (!id) continue; n++;
-          const o = cardParaImovel(id, t, null);
+          const o = cardParaImovel(id, t, uf);
           if (o) imoveis.set(id, o);
         }
         const prox = page.locator('button', { hasText: /^Próximo$/ });
@@ -127,14 +148,47 @@ async function coletarCarros() {
   return { carros: [...carros.values()], gm: gm.length };
 }
 
-const browser = await chromium.launch();
-const lm = await coletarLeilaoMap(browser);
-await browser.close();
-let cr = { carros: [], gm: 0 };
-try { cr = await coletarCarros(); } catch (e) { console.log('Superbid falhou:', e.message); }
-const saida = { geradoEm: hoje, imoveis: lm.imoveis, carros: cr.carros };
-console.log('Cartões lidos por cidade:', JSON.stringify(lm.resumo));
-console.log(`Imóveis aproveitados: ${lm.imoveis.length} (em disputa: ${lm.imoveis.filter(i => i.emDisputa).length}). Carros: ${cr.carros.length} (GM: ${cr.gm}).`);
-const okCidades = Object.values(lm.resumo).filter(v => typeof v === 'number' && v > 0).length;
-if (lm.imoveis.length < 200) { console.log('Poucas cidades lidas, mantendo o arquivo anterior.'); process.exit(0); }
-fs.writeFileSync('dados-auto.js', '// Gerado automaticamente por scripts/coletar.mjs\nwindow.DADOS_AUTO=' + JSON.stringify(saida) + ';\n');
+// Uso:
+//   node scripts/coletar.mjs estado SP   -> lê um estado e grava parte/SP.json
+//   node scripts/coletar.mjs juntar      -> junta parte/*.json (ou o arquivo anterior do estado), lê carros
+//                                           e grava dados-auto.js (SP, carros, resumo) e dados-uf/<UF>.js
+const [modo, arg] = process.argv.slice(2);
+const lerUF = f => { const t = fs.readFileSync(f, 'utf8'); return JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1)); };
+
+if (modo === 'estado') {
+  const uf = arg.toUpperCase();
+  await carregarNomesIbge(uf);
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch();
+  const lm = await coletarLeilaoMap(browser, uf);
+  await browser.close();
+  console.log(`${uf}: cartões lidos ${JSON.stringify(lm.resumo[uf])}, imóveis aproveitados ${lm.imoveis.length}, em disputa ${lm.imoveis.filter(i => i.emDisputa).length}`);
+  fs.mkdirSync('parte', { recursive: true });
+  if (typeof lm.resumo[uf] === 'number' && lm.resumo[uf] > 0) fs.writeFileSync(`parte/${uf}.json`, JSON.stringify(lm.imoveis));
+} else if (modo === 'juntar') {
+  fs.mkdirSync('dados-uf', { recursive: true });
+  const anterior = fs.existsSync('dados-auto.js') ? (() => { global.window = {}; eval(fs.readFileSync('dados-auto.js', 'utf8')); return window.DADOS_AUTO; })() : null;
+  const porUF = {}, ufs = {}, log = [];
+  for (const uf of Object.keys(UFS)) {
+    let lista = null, origem = 'nova';
+    if (fs.existsSync(`parte/${uf}.json`)) lista = JSON.parse(fs.readFileSync(`parte/${uf}.json`, 'utf8'));
+    const antigo = uf === 'SP' ? (anterior && anterior.imoveis || null) : (fs.existsSync(`dados-uf/${uf}.js`) ? lerUF(`dados-uf/${uf}.js`) : null);
+    // se a leitura falhou ou veio muito menor que a anterior, mantém a anterior
+    if (!lista || (antigo && antigo.length > 50 && lista.length < antigo.length * 0.5)) { lista = antigo; origem = 'anterior'; }
+    if (!lista) { log.push(`${uf}: sem dados`); continue; }
+    lista.forEach(i => { i.uf = i.uf || uf; });
+    porUF[uf] = lista; ufs[uf] = lista.length; log.push(`${uf}: ${lista.length} (${origem})`);
+  }
+  console.log(log.join(' | '));
+  let cr = { carros: [], gm: 0 };
+  try { cr = await coletarCarros(); } catch (e) { console.log('Superbid falhou:', e.message); }
+  if (!cr.carros.length && anterior && anterior.carros) cr.carros = anterior.carros;
+  const disputas = Object.entries(porUF).filter(([uf]) => uf !== 'SP').flatMap(([, l]) => l.filter(i => i.emDisputa));
+  for (const [uf, lista] of Object.entries(porUF)) if (uf !== 'SP')
+    fs.writeFileSync(`dados-uf/${uf}.js`, `// Gerado automaticamente por scripts/coletar.mjs\n(window.RADAR_UF=window.RADAR_UF||{})[${JSON.stringify(uf)}]=${JSON.stringify(lista)};\n`);
+  const saida = { geradoEm: hoje, imoveis: porUF.SP || [], ufs, disputas, carros: cr.carros };
+  console.log(`Brasil: ${Object.values(ufs).reduce((a, b) => a + b, 0)} imóveis em ${Object.keys(ufs).length} estados. Em disputa fora de SP: ${disputas.length}. Carros: ${cr.carros.length} (GM: ${cr.gm}).`);
+  fs.writeFileSync('dados-auto.js', '// Gerado automaticamente por scripts/coletar.mjs\nwindow.DADOS_AUTO=' + JSON.stringify(saida) + ';\n');
+} else {
+  console.log('Uso: node scripts/coletar.mjs estado <UF> | juntar');
+}
