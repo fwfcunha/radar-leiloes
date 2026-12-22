@@ -471,7 +471,7 @@ function carregar(extra){
   const ex=extra||window.DADOS_CAIXA;
   if(ex&&ex.imoveis)ex.imoveis.forEach(x=>{const p=prep(x,'coletor');if(p)map.set(p.k,{...map.get(p.k),...p})});
   IMOVEIS=[...map.values()];CARROS=base.carros||[];
-  if(auto&&auto.carros&&auto.carros.length)CARROS=CARROS.filter(c=>c.fonte!=='Superbid').concat(auto.carros)
+  if(auto&&auto.carros&&auto.carros.length){const temCopart=auto.carros.some(c=>c.fonte==='Copart');CARROS=CARROS.filter(c=>c.fonte!=='Superbid'&&!(temCopart&&(!c.fonte||c.fonte==='Copart'))).concat(auto.carros)}
   stamp='Atualizado em '+fmtData(ex&&ex.geradoEm||auto&&auto.geradoEm||base.coletadoEm);
   const au=auto&&auto.ufs||{},cntUf={};Object.keys(au).forEach(u=>{if(u!=='SP')cntUf[u]=au[u]});
   IMOVEIS.forEach(i=>{if(i.uf==='SP'||!(i.uf in au))cntUf[i.uf]=(cntUf[i.uf]||0)+1});

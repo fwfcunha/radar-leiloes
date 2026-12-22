@@ -162,6 +162,44 @@ async function coletarCarros() {
   return { carros: [...carros.values()], gm: gm.length };
 }
 
+// Copart: a lista vem de POST /public/lots/search (o mesmo que a página de busca usa), com filtros por faceta.
+const CONDICOES_TOYOTA = ['CONSÓRCIO', 'AVARIAS EM TRANSPORTE', 'USO NORMAL', 'FINANCIAMENTO'];
+const tituloCond = s => s.charAt(0) + s.slice(1).toLowerCase();
+function loteCopart(x) {
+  const modelo = titulo(String(x.ld || '').replace(/^\d{4}\s+/, '')).replace(/\bSw4\b/, 'SW4').replace(/\bHilux SW4\b/, 'Hilux SW4');
+  return {
+    id: String(x.ln), fonte: 'Copart', modelo, ano: +x.lcy || undefined, condicao: tituloCond(x.lossType || ''),
+    doc: x.td || undefined, fipe: +x.la || undefined, lance: +x.hb || undefined,
+    lanceLabel: +x.hb ? 'Maior lance' : 'Sem lances ainda', km: +x.orr || undefined,
+    patio: x.yn || '', obs: [x.dd && !/^(NORMAL|NÃO AVALIÁVEL)$/.test(x.dd) ? 'Avaria: ' + titulo(x.dd).toLowerCase() : '', x.ad === 'Copart Select' ? 'Copart Select (venda direta)' : ''].filter(Boolean).join(' · ') || undefined,
+    url: 'https://www.copart.com.br/lot/' + x.ln, foto: (x.tims || '').split('?')[0] || undefined,
+  };
+}
+async function coletarCopart() {
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ locale: 'pt-BR', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });
+  let corpo = null;
+  page.on('request', r => { if (r.url().includes('/public/lots/search') && r.method() === 'POST' && !corpo) corpo = r.postData(); });
+  await page.goto('https://www.copart.com.br/lotSearchResults/?free=true&query=sw4', { waitUntil: 'networkidle', timeout: 90000 });
+  for (let i = 0; i < 20 && !corpo; i++) await page.waitForTimeout(1000);
+  if (!corpo) { console.log('Copart: a página não fez a busca. Título:', await page.title()); await browser.close(); return null; }
+  const buscar = filtros => page.evaluate(async ([corpo, filtros]) => {
+    const b = new URLSearchParams(corpo); b.set('query', '*'); b.set('freeFormSearch', 'false'); b.set('length', '500'); b.set('size', '500'); b.set('start', '0'); b.set('page', '0');
+    for (const [k, v] of Object.entries(filtros)) b.set('filter[' + k + ']', v);
+    const r = await fetch('/public/lots/search', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' }, body: b });
+    return JSON.parse(await r.text()).data.results.content;
+  }, [corpo, filtros]);
+  const lotes = new Map();
+  const avaria = await buscar({ condicao: 'condicao:"AVARIAS EM TRANSPORTE"' });
+  avaria.forEach(x => lotes.set(x.ln, x));
+  const toyota = await buscar({ marca: 'marca:"TOYOTA"', modelo: 'modelo:"SW4",modelo:"HILUX SW4",modelo:"COROLLA CROSS"' });
+  toyota.filter(x => CONDICOES_TOYOTA.includes(x.lossType)).forEach(x => lotes.set(x.ln, x));
+  await browser.close();
+  console.log(`Copart: ${avaria.length} com avaria de transporte, ${toyota.length} SW4/Corolla Cross (todas as condições), ${lotes.size} no site.`);
+  return [...lotes.values()].map(loteCopart);
+}
+
 // Uso:
 //   node scripts/coletar.mjs estado SP   -> lê um estado e grava parte/SP.json
 //   node scripts/coletar.mjs juntar      -> junta parte/*.json (ou o arquivo anterior do estado), lê carros
@@ -179,11 +217,15 @@ if (modo === 'estado') {
   console.log(`${uf}: cartões lidos ${JSON.stringify(lm.resumo[uf])}, imóveis aproveitados ${lm.imoveis.length}, em disputa ${lm.imoveis.filter(i => i.emDisputa).length}`);
   fs.mkdirSync('parte', { recursive: true });
   if (typeof lm.resumo[uf] === 'number' && lm.resumo[uf] > 0) fs.writeFileSync(`parte/${uf}.json`, JSON.stringify(lm.imoveis));
+} else if (modo === 'copart') {
+  const carros = await coletarCopart();
+  fs.mkdirSync('parte', { recursive: true });
+  if (carros && carros.length) fs.writeFileSync('parte/copart.json', JSON.stringify(carros));
 } else if (modo === 'juntar') {
   fs.mkdirSync('dados-uf', { recursive: true });
   const anterior = fs.existsSync('dados-auto.js') ? (() => { global.window = {}; eval(fs.readFileSync('dados-auto.js', 'utf8')); return window.DADOS_AUTO; })() : null;
   const porUF = {}, ufs = {}, log = [], novos = {};
-  if (fs.existsSync('parte')) for (const f of fs.readdirSync('parte').filter(f => f.endsWith('.json'))) {
+  if (fs.existsSync('parte')) for (const f of fs.readdirSync('parte').filter(f => /^[A-Z]{2}\.json$/.test(f))) {
     const ufArq = f.slice(0, 2);
     for (const i of JSON.parse(fs.readFileSync('parte/' + f, 'utf8'))) { const u = i.uf || ufArq; (novos[u] = novos[u] || new Map()).set(i.id, { ...i, uf: u }); }
   }
@@ -199,7 +241,10 @@ if (modo === 'estado') {
   console.log(log.join(' | '));
   let cr = { carros: [], gm: 0 };
   try { cr = await coletarCarros(); } catch (e) { console.log('Superbid falhou:', e.message); }
-  if (!cr.carros.length && anterior && anterior.carros) cr.carros = anterior.carros;
+  if (!cr.carros.length && anterior && anterior.carros) cr.carros = anterior.carros.filter(c => c.fonte === 'Superbid');
+  let copart = fs.existsSync('parte/copart.json') ? JSON.parse(fs.readFileSync('parte/copart.json', 'utf8')) : null;
+  if (!copart) { copart = (anterior && anterior.carros || []).filter(c => c.fonte === 'Copart'); console.log('Copart: mantendo a lista anterior (' + copart.length + ')'); }
+  cr.carros = cr.carros.filter(c => c.fonte !== 'Copart').concat(copart);
   const disputas = Object.entries(porUF).filter(([uf]) => uf !== 'SP').flatMap(([, l]) => l.filter(i => i.emDisputa));
   for (const [uf, lista] of Object.entries(porUF)) if (uf !== 'SP')
     fs.writeFileSync(`dados-uf/${uf}.js`, `// Gerado automaticamente por scripts/coletar.mjs\n(window.RADAR_UF=window.RADAR_UF||{})[${JSON.stringify(uf)}]=${JSON.stringify(lista)};\n`);
