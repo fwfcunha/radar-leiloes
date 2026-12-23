@@ -256,8 +256,10 @@ async function coletarBB() {
   const lista = new Map();
   for (const uf of Object.keys(UFS)) {
     try {
-      await page.goto(`https://seuimovelbb.com.br/catalogo/estado/${uf}`, { waitUntil: 'networkidle', timeout: 60000 });
-      await page.waitForTimeout(1500);
+      await page.goto(`https://seuimovelbb.com.br/catalogo/estado/${uf}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      const achou = await page.waitForSelector('a[href*="/imovel/id/"]', { timeout: 20000 }).then(() => true).catch(() => false);
+      if (!achou) { const t = (await page.innerText('body').catch(() => '')).replace(/\s+/g, ' '); console.log('BB', uf, 'sem imóveis.', (await page.title()), t.slice(0, 160)); continue; }
+      await page.waitForTimeout(1000);
       for (let pg = 0; pg < 10; pg++) {
         const cards = await page.$$eval('a[href*="/imovel/id/"]', as => as.map(a => [a.getAttribute('href'), (a.closest('.card') || a).innerText.replace(/\s+/g, ' ')]));
         for (const [href, t] of cards) {
@@ -270,8 +272,9 @@ async function coletarBB() {
         }
         const prox = page.locator('a.page-link, button', { hasText: /^(Próxima|›|»|Next)$/ });
         if (!(await prox.count())) break;
-        await prox.first().click().catch(() => {}); await page.waitForTimeout(2000);
+        await prox.first().click().catch(() => {}); await page.waitForTimeout(2500);
       }
+      console.log('BB', uf, 'ok, total até agora', lista.size);
     } catch (e) { console.log('BB', uf, e.message.slice(0, 80)); }
   }
   // página de cada imóvel: avaliação, endereço e área
@@ -280,7 +283,8 @@ async function coletarBB() {
     const o = { id: 'bb-' + i.id, uf: i.uf, fonte: 'Banco do Brasil', vendedor: 'Banco do Brasil', tipo: titulo(i.tipo).replace('Sobrado', 'Casa'), cidade: titulo(i.cidade).replace(/ (De|Da|Do|Das|Dos) /g, m => m.toLowerCase()), bairro: '', endereco: '', preco: i.preco, modalidade: i.modalidade,
       foto: `https://seuimovelbb.com.br/imagem/imovel/${i.id}_1.jpg`, url: `https://seuimovelbb.com.br/imovel/id/${i.id}`, pag: { av: 'À vista', det: ['Condições de pagamento na página do imóvel no Seu Imóvel BB'] } };
     try {
-      await page.goto(o.url, { waitUntil: 'networkidle', timeout: 45000 }); await page.waitForTimeout(800);
+      await page.goto(o.url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await page.waitForFunction(() => /avalia|R\$/i.test(document.body.innerText), null, { timeout: 12000 }).catch(() => {});
       if (page.url().includes('/imovel/')) {
         const t = (await page.innerText('body')).replace(/\s+/g, ' ');
         const av = num((t.match(/[Aa]valia[çc][ãa]o[^R]{0,30}R\$ ?([\d.,]+)/) || [])[1]);
