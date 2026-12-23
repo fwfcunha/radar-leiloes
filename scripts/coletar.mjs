@@ -212,14 +212,15 @@ async function coletarZuk() {
   const { browser, page } = await abrirNavegador();
   await page.goto('https://www.portalzuk.com.br/leilao-de-imoveis', { waitUntil: 'domcontentloaded', timeout: 90000 });
   await page.waitForTimeout(3000);
-  let antes = 0;
-  for (let i = 0; i < 300; i++) {
+  // clica em "Carregar mais" pelo próprio JS da página (um aviso na tela pode cobrir o botão) e espera os novos cartões
+  for (let i = 0; i < 400; i++) {
     const n = await page.locator('.card-property').count();
-    const btn = page.locator('#btn_carregarMais');
-    if (n === antes && i > 0) { await page.waitForTimeout(2500); if (await page.locator('.card-property').count() === n) break; }
-    antes = n;
-    if (!(await btn.count()) || !(await btn.isVisible())) break;
-    await btn.click().catch(() => {}); await page.waitForTimeout(1500);
+    const ok = await page.evaluate(() => { const b = document.getElementById('btn_carregarMais'); if (!b || b.offsetParent === null || b.disabled) return false; b.click(); return true; });
+    if (!ok) break;
+    let cresceu = false;
+    for (let t = 0; t < 30; t++) { await page.waitForTimeout(500); if (await page.locator('.card-property').count() > n) { cresceu = true; break; } }
+    if (!cresceu) break;
+    if (i % 20 === 0) console.log('Zuk: ' + (await page.locator('.card-property').count()) + ' cartões carregados');
   }
   const cards = await page.$$eval('.card-property', cs => cs.map(c => {
     const a = c.querySelector('a[href*="/imovel/"]'); const sp = [...c.querySelectorAll('.card-property-address span')].map(e => e.textContent.trim());
