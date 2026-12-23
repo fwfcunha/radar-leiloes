@@ -200,6 +200,104 @@ async function coletarCopart() {
   return [...lotes.values()].map(loteCopart);
 }
 
+// Zuk (portalzuk.com.br/leilao-de-imoveis, Brasil inteiro, botão "Carregar mais") e Banco do Brasil (seuimovelbb.com.br)
+const TIPOS_OK = /^(Apartamento|Casa|Sobrado|Terreno)/i;
+async function abrirNavegador() {
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ locale: 'pt-BR', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });
+  return { browser, page };
+}
+async function coletarZuk() {
+  const { browser, page } = await abrirNavegador();
+  await page.goto('https://www.portalzuk.com.br/leilao-de-imoveis', { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.waitForTimeout(3000);
+  let antes = 0;
+  for (let i = 0; i < 300; i++) {
+    const n = await page.locator('.card-property').count();
+    const btn = page.locator('#btn_carregarMais');
+    if (n === antes && i > 0) { await page.waitForTimeout(2500); if (await page.locator('.card-property').count() === n) break; }
+    antes = n;
+    if (!(await btn.count()) || !(await btn.isVisible())) break;
+    await btn.click().catch(() => {}); await page.waitForTimeout(1500);
+  }
+  const cards = await page.$$eval('.card-property', cs => cs.map(c => {
+    const a = c.querySelector('a[href*="/imovel/"]'); const sp = [...c.querySelectorAll('.card-property-address span')].map(e => e.textContent.trim());
+    return { href: a && a.getAttribute('href'), tipo: (c.querySelector('.card-property-price-lote') || {}).textContent, end: sp, precos: [...c.querySelectorAll('.card-property-price')].map(e => e.innerText.replace(/\s+/g, ' ').trim()),
+      infos: [...c.querySelectorAll('.card-property-info')].map(e => e.innerText.replace(/\s+/g, ' ').trim()), foto: (c.querySelector('img') || {}).src, texto: c.innerText.replace(/\s+/g, ' ') };
+  }));
+  await browser.close();
+  const hojeD = new Date(hoje), out = new Map();
+  for (const c of cards) {
+    if (!c.href || !TIPOS_OK.test((c.tipo || '').trim())) continue;
+    const id = 'zuk-' + (c.href.match(/-(\d+)\/?$/) || [])[1];
+    const [cid, uf, bairro] = ((c.end[0] || '').match(/^(.+?) \/ ([A-Z]{2})(?: - (.*))?$/) || []).slice(1);
+    if (!uf || !UFS[uf]) continue;
+    const pracas = c.precos.map(t => { const m = t.match(/(\d)º leilão R\$ ([\d.,]+)(?: (\d+))? (\d\d)\/(\d\d)\/(\d{4})/); return m && { n: +m[1], v: num(m[2]), pct: m[3] ? +m[3] : null, data: `${m[6]}-${m[5]}-${m[4]}` }; }).filter(Boolean);
+    if (!pracas.length) { const v = num((c.texto.match(/R\$ ([\d.,]+)/) || [])[1]); if (v) pracas.push({ n: 0, v, pct: +((c.texto.match(/(\d+)% /) || [])[1] || 0) || null, data: '' }); }
+    if (!pracas.length) continue;
+    const atual = pracas.find(p => !p.data || new Date(p.data) >= hojeD) || pracas[pracas.length - 1];
+    const aval = pracas.length > 1 ? pracas[0].v : (atual.pct ? atual.v / (1 - atual.pct / 100) : undefined);
+    const area = num(((c.infos.join(' ')).match(/([\d.,]+)m²/) || [])[1]) || undefined;
+    const quartos = +((c.infos.find(t => /^\d+$/.test(t))) || 0) || undefined;
+    out.set(id, {
+      id, uf, fonte: 'Zuk', vendedor: 'Zuk', tipo: titulo(c.tipo.trim()).replace('Sobrado', 'Casa'), cidade: cid, bairro: bairro || '', endereco: c.end[c.end.length - 1] || '',
+      preco: atual.v, avaliacao: aval ? Math.round(aval * 100) / 100 : undefined, desconto: atual.pct ?? undefined, area, quartos,
+      modalidade: atual.n ? `${atual.n}º leilão` : 'Venda direta', data: atual.data || undefined, foto: c.foto || undefined,
+      url: new URL(c.href, 'https://www.portalzuk.com.br').href, pag: { av: 'Ver edital', det: ['Condições de pagamento no edital do lote, na página da Zuk'] },
+    });
+  }
+  console.log(`Zuk: ${cards.length} cartões, ${out.size} casas/apartamentos/terrenos.`);
+  return [...out.values()];
+}
+async function coletarBB() {
+  const { browser, page } = await abrirNavegador();
+  const lista = new Map();
+  for (const uf of Object.keys(UFS)) {
+    try {
+      await page.goto(`https://seuimovelbb.com.br/catalogo/estado/${uf}`, { waitUntil: 'networkidle', timeout: 60000 });
+      await page.waitForTimeout(1500);
+      for (let pg = 0; pg < 10; pg++) {
+        const cards = await page.$$eval('a[href*="/imovel/id/"]', as => as.map(a => [a.getAttribute('href'), (a.closest('.card') || a).innerText.replace(/\s+/g, ' ')]));
+        for (const [href, t] of cards) {
+          const id = (href.match(/id\/(\d+)/) || [])[1]; if (!id || lista.has(id)) continue;
+          const tipo = (t.match(/^(?:Novidade )?(\S+)/) || [])[1] || '';
+          if (!TIPOS_OK.test(tipo)) continue;
+          const m = t.match(/R\$ ([\d.,]+).*?Valor para proposta (.+?)\s*[-,] ([A-Z]{2})\b/);
+          if (!m) continue;
+          lista.set(id, { id, uf: m[3], tipo, preco: num(m[1]), cidade: m[2].trim(), modalidade: /Leilão/.test(t) ? 'Leilão' : 'Venda direta' });
+        }
+        const prox = page.locator('a.page-link, button', { hasText: /^(Próxima|›|»|Next)$/ });
+        if (!(await prox.count())) break;
+        await prox.first().click().catch(() => {}); await page.waitForTimeout(2000);
+      }
+    } catch (e) { console.log('BB', uf, e.message.slice(0, 80)); }
+  }
+  // página de cada imóvel: avaliação, endereço e área
+  const out = [];
+  for (const i of lista.values()) {
+    const o = { id: 'bb-' + i.id, uf: i.uf, fonte: 'Banco do Brasil', vendedor: 'Banco do Brasil', tipo: titulo(i.tipo).replace('Sobrado', 'Casa'), cidade: titulo(i.cidade).replace(/ (De|Da|Do|Das|Dos) /g, m => m.toLowerCase()), bairro: '', endereco: '', preco: i.preco, modalidade: i.modalidade,
+      foto: `https://seuimovelbb.com.br/imagem/imovel/${i.id}_1.jpg`, url: `https://seuimovelbb.com.br/imovel/id/${i.id}`, pag: { av: 'À vista', det: ['Condições de pagamento na página do imóvel no Seu Imóvel BB'] } };
+    try {
+      await page.goto(o.url, { waitUntil: 'networkidle', timeout: 45000 }); await page.waitForTimeout(800);
+      if (page.url().includes('/imovel/')) {
+        const t = (await page.innerText('body')).replace(/\s+/g, ' ');
+        const av = num((t.match(/[Aa]valia[çc][ãa]o[^R]{0,30}R\$ ?([\d.,]+)/) || [])[1]);
+        if (av && av > o.preco) o.avaliacao = av;
+        const area = num((t.match(/([\d.,]+) ?m²/) || [])[1]); if (area) o.area = area;
+        const end = (t.match(/Endereço:? (.{10,140}?)(?: CEP| Bairro|$)/) || [])[1]; if (end) o.endereco = titulo(end.trim());
+        const b = (t.match(/Bairro:? (.{3,60}?)(?: Cidade| CEP| Estado|$)/) || [])[1]; if (b) o.bairro = titulo(b.trim());
+        if (/[Oo]cupado/.test(t) && !/[Dd]esocupado/.test(t)) o.obs = 'Ocupado';
+        if (/FGTS/.test(t)) { o.pag.fgts = true; } if (/[Ff]inanciamento/.test(t)) { o.pag.fin = true; }
+      }
+    } catch (e) { /* fica só com os dados do catálogo */ }
+    out.push(o);
+  }
+  await browser.close();
+  console.log(`Banco do Brasil: ${out.length} casas/apartamentos/terrenos, ${out.filter(o => o.avaliacao).length} com avaliação.`);
+  return out;
+}
+
 // Uso:
 //   node scripts/coletar.mjs estado SP   -> lê um estado e grava parte/SP.json
 //   node scripts/coletar.mjs juntar      -> junta parte/*.json (ou o arquivo anterior do estado), lê carros
@@ -217,6 +315,11 @@ if (modo === 'estado') {
   console.log(`${uf}: cartões lidos ${JSON.stringify(lm.resumo[uf])}, imóveis aproveitados ${lm.imoveis.length}, em disputa ${lm.imoveis.filter(i => i.emDisputa).length}`);
   fs.mkdirSync('parte', { recursive: true });
   if (typeof lm.resumo[uf] === 'number' && lm.resumo[uf] > 0) fs.writeFileSync(`parte/${uf}.json`, JSON.stringify(lm.imoveis));
+} else if (modo === 'zuk' || modo === 'bb') {
+  let l = null;
+  try { l = modo === 'zuk' ? await coletarZuk() : await coletarBB(); } catch (e) { console.log(modo, 'falhou:', e.message); }
+  fs.mkdirSync('parte', { recursive: true });
+  if (l && l.length) fs.writeFileSync(`parte/${modo}.json`, JSON.stringify(l));
 } else if (modo === 'copart') {
   const carros = await coletarCopart();
   fs.mkdirSync('parte', { recursive: true });
@@ -224,14 +327,16 @@ if (modo === 'estado') {
 } else if (modo === 'juntar') {
   fs.mkdirSync('dados-uf', { recursive: true });
   const anterior = fs.existsSync('dados-auto.js') ? (() => { global.window = {}; eval(fs.readFileSync('dados-auto.js', 'utf8')); return window.DADOS_AUTO; })() : null;
-  const porUF = {}, ufs = {}, log = [], novos = {};
+  const porUF = {}, ufs = {}, log = [], novos = {}, outrosAntigos = {};
   if (fs.existsSync('parte')) for (const f of fs.readdirSync('parte').filter(f => /^[A-Z]{2}\.json$/.test(f))) {
     const ufArq = f.slice(0, 2);
     for (const i of JSON.parse(fs.readFileSync('parte/' + f, 'utf8'))) { const u = i.uf || ufArq; (novos[u] = novos[u] || new Map()).set(i.id, { ...i, uf: u }); }
   }
   for (const uf of Object.keys(UFS)) {
     let lista = novos[uf] ? [...novos[uf].values()] : null, origem = 'nova';
-    const antigo = uf === 'SP' ? (anterior && anterior.imoveis || null) : (fs.existsSync(`dados-uf/${uf}.js`) ? lerUF(`dados-uf/${uf}.js`) : null);
+    const antigoTudo = uf === 'SP' ? (anterior && anterior.imoveis || null) : (fs.existsSync(`dados-uf/${uf}.js`) ? lerUF(`dados-uf/${uf}.js`) : null);
+    if (antigoTudo) antigoTudo.forEach(i => { if (i.fonte !== 'Caixa') (outrosAntigos[i.fonte] = outrosAntigos[i.fonte] || []).push(i); });
+    const antigo = antigoTudo && antigoTudo.filter(i => i.fonte === 'Caixa');
     // se a leitura falhou ou veio muito menor que a anterior, mantém a anterior
     if (!lista || (antigo && antigo.length > 50 && lista.length < antigo.length * 0.5)) { lista = antigo; origem = 'anterior'; }
     if (!lista) { log.push(`${uf}: sem dados`); continue; }
@@ -239,6 +344,14 @@ if (modo === 'estado') {
     porUF[uf] = lista; ufs[uf] = lista.length; log.push(`${uf}: ${lista.length} (${origem})`);
   }
   console.log(log.join(' | '));
+  // Zuk e Banco do Brasil: lista nova se veio, senão a anterior
+  for (const [arq, fonte] of [['zuk', 'Zuk'], ['bb', 'Banco do Brasil']]) {
+    let l = fs.existsSync(`parte/${arq}.json`) ? JSON.parse(fs.readFileSync(`parte/${arq}.json`, 'utf8')) : null;
+    const ant = outrosAntigos[fonte] || [];
+    if (!l || (ant.length > 20 && l.length < ant.length * 0.5)) { l = ant; console.log(`${fonte}: mantendo a lista anterior (${l.length})`); } else console.log(`${fonte}: ${l.length} novos`);
+    for (const i of l) { if (!porUF[i.uf]) porUF[i.uf] = []; porUF[i.uf].push(i); }
+  }
+  for (const uf of Object.keys(porUF)) ufs[uf] = porUF[uf].length;
   let cr = { carros: [], gm: 0 };
   try { cr = await coletarCarros(); } catch (e) { console.log('Superbid falhou:', e.message); }
   if (!cr.carros.length && anterior && anterior.carros) cr.carros = anterior.carros.filter(c => c.fonte === 'Superbid');
@@ -248,7 +361,8 @@ if (modo === 'estado') {
   const disputas = Object.entries(porUF).filter(([uf]) => uf !== 'SP').flatMap(([, l]) => l.filter(i => i.emDisputa));
   for (const [uf, lista] of Object.entries(porUF)) if (uf !== 'SP')
     fs.writeFileSync(`dados-uf/${uf}.js`, `// Gerado automaticamente por scripts/coletar.mjs\n(window.RADAR_UF=window.RADAR_UF||{})[${JSON.stringify(uf)}]=${JSON.stringify(lista)};\n`);
-  const saida = { geradoEm: hoje, imoveis: porUF.SP || [], ufs, disputas, carros: cr.carros };
+  const fontes = [...new Set(Object.values(porUF).flat().map(i => i.fonte))];
+  const saida = { geradoEm: hoje, fontes, imoveis: porUF.SP || [], ufs, disputas, carros: cr.carros };
   console.log(`Brasil: ${Object.values(ufs).reduce((a, b) => a + b, 0)} imóveis em ${Object.keys(ufs).length} estados. Em disputa fora de SP: ${disputas.length}. Carros: ${cr.carros.length} (GM: ${cr.gm}).`);
   fs.writeFileSync('dados-auto.js', '// Gerado automaticamente por scripts/coletar.mjs\nwindow.DADOS_AUTO=' + JSON.stringify(saida) + ';\n');
 } else {

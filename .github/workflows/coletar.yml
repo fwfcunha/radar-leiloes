@@ -4,6 +4,11 @@ on:
     - cron: '17 8 * * *'   # 05:17 em São Paulo
   workflow_dispatch:
     inputs:
+      parte:
+        description: 'O que atualizar'
+        type: choice
+        options: [tudo, veiculos, imoveis]
+        default: tudo
       ufs: { description: 'Só estes estados, em JSON (ex.: ["PR","PB"]). Vazio = todos', required: false, default: '' }
   push:
     branches: [main]
@@ -14,6 +19,7 @@ concurrency: { group: dados, cancel-in-progress: false }
 jobs:
   estados:
     # um robô por estado, alguns ao mesmo tempo
+    if: inputs.parte != 'veiculos'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -29,7 +35,26 @@ jobs:
       - run: node scripts/coletar.mjs estado ${{ matrix.uf }}
       - uses: actions/upload-artifact@v4
         with: { name: 'parte-${{ matrix.uf }}', path: parte/, if-no-files-found: ignore, retention-days: 3 }
+  outros:
+    # Zuk e Banco do Brasil
+    if: inputs.parte != 'veiculos'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        fonte: [zuk, bb]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node scripts/coletar.mjs ${{ matrix.fonte }}
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: 'parte-${{ matrix.fonte }}', path: parte/, if-no-files-found: ignore, retention-days: 3 }
   copart:
+    if: inputs.parte != 'imoveis'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -42,7 +67,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: 'parte-copart', path: parte/, if-no-files-found: ignore, retention-days: 3 }
   juntar:
-    needs: [estados, copart]
+    needs: [estados, outros, copart]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -58,6 +83,7 @@ jobs:
         continue-on-error: true
       - run: node scripts/coletar.mjs juntar
       - run: python scripts/geocode.py
+        if: inputs.parte != 'veiculos'
       - name: Salvar
         run: |
           git config user.name "github-actions[bot]"
