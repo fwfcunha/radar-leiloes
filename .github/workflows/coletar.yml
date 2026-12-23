@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fonte: [zuk, bb]
+        fonte: [zuk]   # bb: o Seu Imóvel BB bloqueia o GitHub (verificação anti-robô), segue manual
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
